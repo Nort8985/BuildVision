@@ -1,0 +1,38 @@
+
+> Configure project :
+Fabric Loom: 1.19.6
+
+> Task :compileJava FROM-CACHE
+> Task :processResources
+> Task :classes
+> Task :jar
+> Task :processIncludeJars
+> Task :remapJar FROM-CACHE
+> Task :sourcesJar
+> Task :remapSourcesJar FROM-CACHE
+> Task :assemble
+> Task :compileTestJava FROM-CACHE
+> Task :processTestResources NO-SOURCE
+> Task :testClasses UP-TO-DATE
+> Task :test FROM-CACHE
+> Task :validateAccessWidener NO-SOURCE
+> Task :check UP-TO-DATE
+> Task :build
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1795887791991.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/BuildVision/BuildVision/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 2s
+9 actionable tasks: 4 executed, 5 from cache
+--- build/libs ---
+total 244
+drwxr-xr-x  2 runner runner   4096 Nov 28 17:43 .
+drwxr-xr-x 12 runner runner   4096 Nov 28 17:43 ..
+-rw-r--r--  1 runner runner  83157 Nov 28 17:43 buildvision-1.0.2-sources.jar
+-rw-r--r--  1 runner runner 153652 Nov 28 17:43 buildvision-1.0.2.jar

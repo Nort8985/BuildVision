@@ -1,0 +1,28 @@
+{
+	"schemaVersion": 1,
+	"id": "buildvision",
+	"version": "${version}",
+	"name": "BuildVision",
+	"description": "Client-side building assistant: loads .schematic, .schem and .litematic files and renders them as translucent ghost blocks in the world, with live progress tracking and material lists.",
+	"authors": [
+		"Nort8985"
+	],
+	"contact": {
+		"homepage": "https://github.com/Nort8985/BuildVision",
+		"sources": "https://github.com/Nort8985/BuildVision"
+	},
+	"license": "MIT",
+	"icon": "assets/buildvision/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.nort8985.buildvision.BuildVisionClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

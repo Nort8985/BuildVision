@@ -1,0 +1,18 @@
+Starting a Gradle Daemon (subsequent builds will be faster)
+
+> Configure project :
+Fabric Loom: 1.19.6
+
+Cannot remap modifiers because it does not exist in any of the targets [] or their parents.
+
+> Task :compileToolsJava FROM-CACHE
+> Task :processToolsResources NO-SOURCE
+> Task :toolsClasses UP-TO-DATE
+
+> Task :dumpApi
+wrote /home/runner/work/BuildVision/BuildVision/ci/api.txt
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1795887777084.json
+
+BUILD SUCCESSFUL in 19s
+2 actionable tasks: 1 executed, 1 from cache
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
