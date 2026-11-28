@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-import com.nort8985.buildvision.schematic.SchematicFormats;
+import com.nort8985.buildvision.schematic.SchematicParsers;
 import com.nort8985.buildvision.util.Text;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -112,7 +112,7 @@ public final class SchematicBrowserScreen extends BvScreen {
 		this.status = "";
 		try (DirectoryStream<Path> stream = Files.newDirectoryStream(this.directory)) {
 			for (Path entry : stream) {
-				if (Files.isDirectory(entry) || SchematicFormats.isSupportedFile(entry.getFileName().toString())) {
+				if (Files.isDirectory(entry) || SchematicParsers.isSupportedFile(entry.getFileName().toString())) {
 					this.entries.add(entry);
 				}
 			}

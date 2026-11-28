@@ -183,6 +183,33 @@ class SchematicParsingTest {
 		assertTrue(exception.getMessage().contains("Supported"), exception.getMessage());
 	}
 
+	// --------------------------------------------------------------- examples
+
+	@Test
+	void shippedExampleFilesLoad() throws Exception {
+		for (String name : new String[]{"examples/demo-house.schem", "examples/demo-house-legacy.schematic"}) {
+			Schematic loaded = SchematicLoader.load(Path.of(name));
+			assertEquals(9, loaded.sizeX(), name);
+			assertEquals(6, loaded.sizeY(), name);
+			assertEquals(9, loaded.sizeZ(), name);
+			assertTrue(loaded.blockCount() > 150, name + " only has " + loaded.blockCount() + " blocks");
+			int air = 0;
+			for (int i = 0; i < loaded.paletteSize(); i++) {
+				if (loaded.isAirPalette(i)) {
+					air += loaded.paletteCount(i);
+				}
+			}
+			assertEquals(loaded.volume(), loaded.blockCount() + air, name + " palette counts must add up");
+			assertEquals(Blocks.OAK_PLANKS.defaultBlockState(), loaded.state(1, 1, 1), name + " wall");
+			assertEquals(Blocks.OAK_STAIRS.defaultBlockState()
+					.setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.EAST)
+					.setValue(BlockStateProperties.HALF, net.minecraft.world.level.block.state.properties.Half.BOTTOM),
+					loaded.state(0, 4, 1), name + " roof stairs must keep their orientation");
+			assertEquals(Blocks.STONE_BRICKS.defaultBlockState(), loaded.state(0, 0, 0), name);
+			assertEquals(Blocks.AIR.defaultBlockState(), loaded.state(4, 1, 0), name + " door");
+		}
+	}
+
 	// ---------------------------------------------------------------- helpers
 
 	private static Path write(String name, CompoundTag tag) throws Exception {

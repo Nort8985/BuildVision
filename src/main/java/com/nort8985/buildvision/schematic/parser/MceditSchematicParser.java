@@ -8,7 +8,7 @@ import com.nort8985.buildvision.schematic.LegacyBlockMapper;
 import com.nort8985.buildvision.schematic.Nbt;
 import com.nort8985.buildvision.schematic.PaletteResolver;
 import com.nort8985.buildvision.schematic.Schematic;
-import com.nort8985.buildvision.schematic.SchematicFormat;
+import com.nort8985.buildvision.schematic.SchematicParser;
 import com.nort8985.buildvision.schematic.SchematicLoadException;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.state.BlockState;
@@ -23,7 +23,7 @@ import net.minecraft.world.level.block.state.BlockState;
  *     <li>WorldEdit's palette dialect: a {@code Palette} compound plus varint encoded {@code BlockData}.</li>
  * </ul>
  */
-public final class MceditSchematicFormat implements SchematicFormat {
+public final class MceditSchematicParser implements SchematicParser {
 	@Override
 	public String id() {
 		return "mcedit";
@@ -55,9 +55,9 @@ public final class MceditSchematicFormat implements SchematicFormat {
 		int sizeZ = Nbt.getDimension(schematic, "Length");
 
 		try {
-			Schematic.Builder builder = Schematic.builder(SpongeSchematicFormat.stripExtension(file), file.toString(),
+			Schematic.Builder builder = Schematic.builder(SpongeSchematicParser.stripExtension(file), file.toString(),
 					displayName(), sizeX, sizeY, sizeZ);
-			builder.fileSize(SpongeSchematicFormat.fileSize(file));
+			builder.fileSize(SpongeSchematicParser.fileSize(file));
 
 			if (schematic.contains("Palette")) {
 				parsePaletteDialect(builder, schematic, sizeX, sizeY, sizeZ);

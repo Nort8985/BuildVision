@@ -7,39 +7,39 @@ import java.util.List;
 import java.util.Locale;
 
 import com.nort8985.buildvision.BuildVision;
-import com.nort8985.buildvision.schematic.parser.LitematicaSchematicFormat;
-import com.nort8985.buildvision.schematic.parser.MceditSchematicFormat;
-import com.nort8985.buildvision.schematic.parser.SpongeSchematicFormat;
+import com.nort8985.buildvision.schematic.parser.LitematicaSchematicParser;
+import com.nort8985.buildvision.schematic.parser.MceditSchematicParser;
+import com.nort8985.buildvision.schematic.parser.SpongeSchematicParser;
 import net.minecraft.nbt.CompoundTag;
 
 /**
  * Registry of all known schematic formats. Registration order defines priority when two formats claim a file.
  */
-public final class SchematicFormats {
-	private static final List<SchematicFormat> FORMATS = new ArrayList<>();
+public final class SchematicParsers {
+	private static final List<SchematicParser> FORMATS = new ArrayList<>();
 
 	static {
-		register(new SpongeSchematicFormat());
-		register(new MceditSchematicFormat());
-		register(new LitematicaSchematicFormat());
+		register(new SpongeSchematicParser());
+		register(new MceditSchematicParser());
+		register(new LitematicaSchematicParser());
 	}
 
-	private SchematicFormats() {
+	private SchematicParsers() {
 	}
 
-	public static void register(SchematicFormat format) {
+	public static void register(SchematicParser format) {
 		FORMATS.add(format);
 		BuildVision.LOGGER.debug("Registered schematic format '{}' ({})", format.id(), format.extensions());
 	}
 
-	public static List<SchematicFormat> all() {
+	public static List<SchematicParser> all() {
 		return Collections.unmodifiableList(FORMATS);
 	}
 
 	/** Every extension the file browser should show. */
 	public static List<String> allExtensions() {
 		List<String> extensions = new ArrayList<>();
-		for (SchematicFormat format : FORMATS) {
+		for (SchematicParser format : FORMATS) {
 			extensions.addAll(format.extensions());
 		}
 		return extensions;
@@ -47,7 +47,7 @@ public final class SchematicFormats {
 
 	public static boolean isSupportedFile(String fileName) {
 		String lower = fileName.toLowerCase(Locale.ROOT);
-		for (SchematicFormat format : FORMATS) {
+		for (SchematicParser format : FORMATS) {
 			for (String extension : format.extensions()) {
 				if (lower.endsWith(extension)) {
 					return true;
@@ -58,8 +58,8 @@ public final class SchematicFormats {
 	}
 
 	/** Finds the format for a file based on its name and NBT root. */
-	public static SchematicFormat find(String fileName, CompoundTag root) throws SchematicLoadException {
-		for (SchematicFormat format : FORMATS) {
+	public static SchematicParser find(String fileName, CompoundTag root) throws SchematicLoadException {
+		for (SchematicParser format : FORMATS) {
 			if (format.matches(fileName, root)) {
 				return format;
 			}

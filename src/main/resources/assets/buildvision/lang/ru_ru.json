@@ -65,7 +65,6 @@
   "buildvision.setting.highlight": "Подсветка следующего блока: %s",
   "buildvision.setting.overlay": "Оверлей: %s",
   "buildvision.setting.distance_label": "Показывать расстояние: %s",
-  "buildvision.value:on": "вкл",
   "buildvision.value.on": "вкл",
   "buildvision.value.off": "выкл",
   "buildvision.value.shown": "показано",

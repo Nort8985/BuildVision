@@ -7,7 +7,7 @@ import java.util.Locale;
 import com.nort8985.buildvision.schematic.Nbt;
 import com.nort8985.buildvision.schematic.PaletteResolver;
 import com.nort8985.buildvision.schematic.Schematic;
-import com.nort8985.buildvision.schematic.SchematicFormat;
+import com.nort8985.buildvision.schematic.SchematicParser;
 import com.nort8985.buildvision.schematic.SchematicLoadException;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -21,7 +21,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * The regions are merged into a single schematic, which keeps the rest of the mod (one placement, one progress
  * tracker) simple.
  */
-public final class LitematicaSchematicFormat implements SchematicFormat {
+public final class LitematicaSchematicParser implements SchematicParser {
 	@Override
 	public String id() {
 		return "litematica";
@@ -79,9 +79,9 @@ public final class LitematicaSchematicFormat implements SchematicFormat {
 		}
 
 		try {
-			Schematic.Builder builder = Schematic.builder(SpongeSchematicFormat.stripExtension(file), file.toString(),
+			Schematic.Builder builder = Schematic.builder(SpongeSchematicParser.stripExtension(file), file.toString(),
 					displayName(), totalX, totalY, totalZ);
-			builder.fileSize(SpongeSchematicFormat.fileSize(file));
+			builder.fileSize(SpongeSchematicParser.fileSize(file));
 
 			for (String name : regions.keySet()) {
 				CompoundTag region = regions.getCompoundOrEmpty(name);
@@ -131,7 +131,7 @@ public final class LitematicaSchematicFormat implements SchematicFormat {
 		for (int i = 0; i < paletteTag.size(); i++) {
 			CompoundTag entry = paletteTag.getCompoundOrEmpty(i);
 			String name = Nbt.getString(entry, "Name", "");
-			String raw = SpongeSchematicFormat.withProperties(name, Nbt.getCompound(entry, "Properties"));
+			String raw = SpongeSchematicParser.withProperties(name, Nbt.getCompound(entry, "Properties"));
 			BlockState state = PaletteResolver.resolve(raw);
 			lookup[i] = builder.addPaletteEntry(state, raw);
 		}

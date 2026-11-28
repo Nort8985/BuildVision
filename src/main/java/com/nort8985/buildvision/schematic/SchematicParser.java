@@ -8,10 +8,10 @@ import net.minecraft.nbt.CompoundTag;
 /**
  * Extension point: one implementation per supported schematic file format.
  *
- * <p>New formats only have to implement this interface and register themselves in {@link SchematicFormats};
+ * <p>New formats only have to implement this interface and register themselves in {@link SchematicParsers};
  * the loader, the manager, the GUI and the renderer never need to know about them.
  */
-public interface SchematicFormat {
+public interface SchematicParser {
 	/** Stable id, e.g. {@code sponge}. */
 	String id();
 

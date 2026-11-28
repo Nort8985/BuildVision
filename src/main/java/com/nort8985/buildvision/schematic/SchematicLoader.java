@@ -51,7 +51,7 @@ public final class SchematicLoader {
 		if (root.isEmpty()) {
 			throw new SchematicLoadException("File contains no data: " + path.getFileName());
 		}
-		SchematicFormat format = SchematicFormats.find(path.getFileName().toString(), root);
+		SchematicParser format = SchematicParsers.find(path.getFileName().toString(), root);
 		BuildVision.LOGGER.info("Loading {} as {} ({})", path.getFileName(), format.displayName(), format.id());
 		Schematic schematic = format.parse(path, root);
 		BuildVision.LOGGER.info("Loaded '{}' - {}x{}x{}, {} blocks, {} palette entries",

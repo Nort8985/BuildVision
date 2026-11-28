@@ -7,7 +7,7 @@ import java.util.Locale;
 import com.nort8985.buildvision.schematic.Nbt;
 import com.nort8985.buildvision.schematic.PaletteResolver;
 import com.nort8985.buildvision.schematic.Schematic;
-import com.nort8985.buildvision.schematic.SchematicFormat;
+import com.nort8985.buildvision.schematic.SchematicParser;
 import com.nort8985.buildvision.schematic.SchematicLoadException;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -20,7 +20,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * v3 moved the block data into a {@code Blocks} compound. The block data is a run of unsigned varints, ordered
  * {@code index = (y * Length + z) * Width + x}.
  */
-public final class SpongeSchematicFormat implements SchematicFormat {
+public final class SpongeSchematicParser implements SchematicParser {
 	private static final int FORMAT_VERSION_MAX = 3;
 
 	@Override
