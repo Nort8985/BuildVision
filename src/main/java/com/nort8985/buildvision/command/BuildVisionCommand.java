@@ -7,11 +7,14 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.nort8985.buildvision.BuildVisionClient;
+import com.nort8985.buildvision.helper.MaterialReport;
 import com.nort8985.buildvision.placement.MirrorAxis;
+import com.nort8985.buildvision.placement.SchematicPlacement;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Player;
 
 /**
  * Client side {@code /buildvision} command. It only ever runs on the client, so it works on servers where the mod
@@ -27,6 +30,7 @@ public final class BuildVisionCommand {
 						.then(ClientCommandManager.argument("path", StringArgumentType.greedyString())
 								.executes(ctx -> load(ctx.getSource(), StringArgumentType.getString(ctx, "path")))))
 				.then(ClientCommandManager.literal("list").executes(ctx -> list(ctx.getSource())))
+				.then(ClientCommandManager.literal("export").executes(ctx -> export(ctx.getSource())))
 				.then(ClientCommandManager.literal("toggle").executes(ctx -> toggle(ctx.getSource())))
 				.then(ClientCommandManager.literal("rotate")
 						.then(ClientCommandManager.argument("degrees", IntegerArgumentType.integer())
@@ -44,6 +48,23 @@ public final class BuildVisionCommand {
 														IntegerArgumentType.getInteger(ctx, "dx"),
 														IntegerArgumentType.getInteger(ctx, "dy"),
 														IntegerArgumentType.getInteger(ctx, "dz"))))))));
+	}
+
+	/** Prints what is still missing and copies the full list to the clipboard. */
+	private static int export(FabricClientCommandSource source) {
+		BuildVisionClient client = BuildVisionClient.get();
+		SchematicPlacement placement = client.placementManager().placement();
+		if (placement == null) {
+			source.sendError(Component.translatable("buildvision.export.nothing"));
+			return 0;
+		}
+		Player player = source.getPlayer();
+		if (player == null) {
+			return 0;
+		}
+		MaterialReport.send(player, placement, client.progressTracker().stats(),
+				client.buildHelper().materials(player));
+		return 1;
 	}
 
 	private static int load(FabricClientCommandSource source, String rawPath) {

@@ -46,6 +46,8 @@ stall the game, and all statistics update live.
 * Shows distance to that block and which block is required.
 * Material list: how many of each block are still needed, how many you already carry, how many are missing.
 * Click any material row to hide/show that block type in the world; filter by status; hide correctly placed blocks.
+* **Export what is missing**: `/buildvision export` (or the *Export* button in the material list) prints the progress
+  and up to 10 most needed materials into chat and copies the complete list to the clipboard.
 
 ### GUI (Minecraft styled, scalable)
 Main menu (status, dimensions, progress bar, buttons) → schematic browser (folder navigation, search path, paging) →
@@ -62,7 +64,7 @@ grid, reset under the player. Everything is available both as hotkeys and in the
 
 1. Install **Fabric Loader 0.20.1+** for Minecraft **1.21.11**.
 2. Put into your `mods` folder:
-   * `buildvision-1.0.3.jar` (this mod)
+   * `buildvision-1.0.4.jar` (this mod)
    * `fabric-api-0.141.6+1.21.11.jar` or newer for 1.21.11 ([Fabric API](https://modrinth.com/mod/fabric-api))
 3. Launch the game. BuildVision is client-only — do **not** install it on the server.
 
@@ -99,6 +101,10 @@ Every key can be rebound in *Options → Controls → Key Binds* under the **Bui
 
 Schematic moves are relative to the world axes; hold the key to move continuously.
 
+**The schematic and its position are remembered.** After restarting the game just enter the world - BuildVision
+reloads the last schematic and puts it back at the same place, rotation and mirror (the file has to be at the same
+path). If it is gone, the mod logs that and starts without a schematic.
+
 ## Commands
 
 Client-side, so they work on any server (`/buildvision` requires no permissions):
@@ -110,6 +116,7 @@ Client-side, so they work on any server (`/buildvision` requires no permissions)
 /buildvision rotate <degrees>  rotate by 90/180/270
 /buildvision mirror <x|z|none> mirror the placement
 /buildvision move <dx> <dy> <dz>
+/buildvision export            what is still missing (chat + full list on the clipboard)
 ```
 
 ## Configuration
@@ -141,6 +148,7 @@ Client-side, so they work on any server (`/buildvision` requires no permissions)
 | `gridSize` | `4` | grid step used by “snap to grid” |
 | `scanBudgetPerTick` | `8192` | cells compared with the world per tick |
 | `schematicFolder` | `schematics` | folder scanned by the browser |
+| `lastSchematic`, `lastOriginX/Y/Z`, `lastRotation`, `lastMirror` | — | bookkeeping for restoring the last schematic |
 | `chatFeedback` | `true` | print status messages in chat |
 
 ---
@@ -148,7 +156,7 @@ Client-side, so they work on any server (`/buildvision` requires no permissions)
 ## Building from source
 
 ```bash
-./gradlew build          # -> build/libs/buildvision-1.0.3.jar
+./gradlew build          # -> build/libs/buildvision-1.0.4.jar
 ./gradlew test           # parser, transform and palette unit tests
 ./gradlew runClient      # dev client (needs a full JDK 25 to run Loom 1.19)
 ```
@@ -196,7 +204,9 @@ the helper and the GUI pick it up automatically.
 * Model baking belongs to vanilla; we only emit geometry, so models are never rebuilt.
 * Block states are transformed once per rotation/mirror into a cached palette array.
 * `BlockIndex` stores non-air cells only, grouped in 16³ sections, so empty space costs nothing.
-* Sections are ordered by distance each frame, then rejected by distance and a dot-product back-face test.
+* Each frame a section is described by its world-space AABB (8 corners through mirror and rotation), sorted by the
+  distance to its nearest point and rejected by distance and a "whole box behind the camera" test - which is why
+  parts of the schematic no longer vanish while you stand inside or right next to the build.
 * A hard budget (`maxBlocksPerFrame`) bounds the cost; in `BOX` mode even a million-block schematic stays smooth.
 * The comparison scan runs in the client tick with a fixed budget; no world objects are touched from other threads.
 

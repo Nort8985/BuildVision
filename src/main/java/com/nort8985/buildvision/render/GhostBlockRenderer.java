@@ -43,6 +43,11 @@ import org.joml.Vector3fc;
  */
 public final class GhostBlockRenderer {
 	private static final int FULL_BRIGHT = 0xF000F0;
+	private static final int SECTION = 16;
+	/** Distance from a section centre to its corner (sqrt(3) * 8). */
+	private static final double SECTION_HALF_DIAGONAL = SECTION * 0.5D * Math.sqrt(3.0D);
+	/** Half the sum of the view direction components: the support radius of a unit block. */
+	private static final double BLOCK_SUPPORT = 0.5D * 1.7320508D;
 
 	private final ConfigManager configManager;
 	private final PlacementManager placementManager;
@@ -55,6 +60,12 @@ public final class GhostBlockRenderer {
 	private int lastRenderedCount;
 	/** reused scratch buffer holding (quantised distance << 32 | section) so near sections are drawn first */
 	private long[] sectionOrder = new long[0];
+	private double sectionMinX;
+	private double sectionMinY;
+	private double sectionMinZ;
+	private double sectionMaxX;
+	private double sectionMaxY;
+	private double sectionMaxZ;
 
 	public GhostBlockRenderer(ConfigManager configManager, PlacementManager placementManager, BuildProgressTracker tracker,
 			RenderFilter filter) {
@@ -98,8 +109,6 @@ public final class GhostBlockRenderer {
 		Vector3fc forward = camera.forwardVector();
 		double maxDistance = config.renderDistance;
 		double maxDistanceSq = maxDistance * maxDistance;
-		double sectionRadius = maxDistance + 14.0D;
-		double sectionRadiusSq = sectionRadius * sectionRadius;
 
 		PoseStack matrices = context.matrices();
 		MultiBufferSource consumers = context.consumers();
@@ -131,30 +140,35 @@ public final class GhostBlockRenderer {
 		if (this.sectionOrder.length < sectionCount) {
 			this.sectionOrder = new long[sectionCount];
 		}
+		// Exact section culling. A 16^3 section is described by its eight corners, which are mirrored, rotated and
+		// offset once per frame and collapsed into a world space AABB. Testing that box (never its centre) is what
+		// keeps sections visible while the player stands inside or right next to the build; centre based tests with
+		// a fixed margin made whole sections pop away when the camera moved.
 		int ordered = 0;
+		final double nearRadius = maxDistance + SECTION_HALF_DIAGONAL + 1.0D;
+		final double nearRadiusSq = nearRadius * nearRadius;
 		for (int section = 0; section < sectionCount; section++) {
 			long key = this.index.sectionKey(section);
-			double dx = sectionWorldX(key, placement, sizeX, sizeZ) - cameraPos.x;
-			double dy = sectionWorldY(key, placement) - cameraPos.y;
-			double dz = sectionWorldZ(key, placement, sizeX, sizeZ) - cameraPos.z;
-			if (dx * dx + dy * dy + dz * dz > sectionRadiusSq) {
+			sectionBounds(key, placement, sizeX, sizeZ);
+			double gapX = Math.max(0.0D, Math.max(this.sectionMinX - cameraPos.x, cameraPos.x - this.sectionMaxX));
+			double gapY = Math.max(0.0D, Math.max(this.sectionMinY - cameraPos.y, cameraPos.y - this.sectionMaxY));
+			double gapZ = Math.max(0.0D, Math.max(this.sectionMinZ - cameraPos.z, cameraPos.z - this.sectionMaxZ));
+			double nearestSq = gapX * gapX + gapY * gapY + gapZ * gapZ;
+			if (nearestSq > nearRadiusSq) {
+				continue;
+			}
+			if (behindCamera(forward, cameraPos)) {
 				continue;
 			}
 			// nearest sections first, so the frame budget postpones the far ones instead of the near ones
-			this.sectionOrder[ordered++] = ((long) (Math.sqrt(dx * dx + dy * dy + dz * dz) * 8.0D) << 32) | section;
+			this.sectionOrder[ordered++] = ((long) (Math.sqrt(nearestSq) * 8.0D) << 32) | section;
 		}
 		Arrays.sort(this.sectionOrder, 0, ordered);
 
 		for (int order = 0; order < ordered; order++) {
 			int section = (int) (this.sectionOrder[order] & 0xFFFFFFFFL);
-			long key = this.index.sectionKey(section);
-			double dx = sectionWorldX(key, placement, sizeX, sizeZ) - cameraPos.x;
-			double dy = sectionWorldY(key, placement) - cameraPos.y;
-			double dz = sectionWorldZ(key, placement, sizeX, sizeZ) - cameraPos.z;
-
-			// cheap back face rejection: whole sections behind the camera cannot be visible. The margin keeps
-			// blocks that are just behind the view plane but still project into the frustum at the screen edge.
-			if (dx * forward.x() + dy * forward.y() + dz * forward.z() < -3.0D) {
+			sectionBounds(this.index.sectionKey(section), placement, sizeX, sizeZ);
+			if (behindCamera(forward, cameraPos)) {
 				continue;
 			}
 
@@ -195,6 +209,11 @@ public final class GhostBlockRenderer {
 				if (bx * bx + by * by + bz * bz > maxDistanceSq) {
 					continue;
 				}
+				// a block whose centre is just behind the view plane can still project onto the screen edge,
+				// so the test uses the block's support point along the view direction instead of its centre
+				if (bx * forward.x() + by * forward.y() + bz * forward.z() + BLOCK_SUPPORT < 0.0D) {
+					continue;
+				}
 
 				int color = config.colorFor(status);
 				if (mode == RenderMode.BOX) {
@@ -226,19 +245,56 @@ public final class GhostBlockRenderer {
 		this.lastRenderedCount = rendered;
 	}
 
-	private static double sectionWorldX(long key, SchematicPlacement placement, int sizeX, int sizeZ) {
-		return placement.minX() + TransformMath.rotateX(placement.rotation(),
-				TransformMath.mirrorX(placement.mirrorOrDefault(), (int) BlockIndex.sectionCenterX(key), sizeX),
-				TransformMath.mirrorZ(placement.mirrorOrDefault(), (int) BlockIndex.sectionCenterZ(key), sizeZ), sizeX, sizeZ) + 0.5D;
+	/** Builds the world space AABB of one 16^3 section into this renderer's scratch fields. */
+	private void sectionBounds(long key, SchematicPlacement placement, int sizeX, int sizeZ) {
+		int rotation = placement.rotation();
+		MirrorAxis mirror = placement.mirrorOrDefault();
+		double centerX = BlockIndex.sectionCenterX(key);
+		double centerY = BlockIndex.sectionCenterY(key);
+		double centerZ = BlockIndex.sectionCenterZ(key);
+		double localMinX = centerX - SECTION * 0.5D;
+		double localMaxX = centerX + SECTION * 0.5D;
+		double localMinZ = centerZ - SECTION * 0.5D;
+		double localMaxZ = centerZ + SECTION * 0.5D;
+
+		double minX = Double.MAX_VALUE;
+		double minY = Double.MAX_VALUE;
+		double minZ = Double.MAX_VALUE;
+		double maxX = -Double.MAX_VALUE;
+		double maxY = -Double.MAX_VALUE;
+		double maxZ = -Double.MAX_VALUE;
+		for (int corner = 0; corner < 8; corner++) {
+			double lx = (corner & 1) == 0 ? localMinX : localMaxX;
+			double lz = (corner & 4) == 0 ? localMinZ : localMaxZ;
+			int mx = TransformMath.mirrorX(mirror, (int) lx, sizeX);
+			int mz = TransformMath.mirrorZ(mirror, (int) lz, sizeZ);
+			double wx = placement.minX() + TransformMath.rotateX(rotation, mx, mz, sizeX, sizeZ);
+			double wz = placement.minZ() + TransformMath.rotateZ(rotation, mx, mz, sizeX, sizeZ);
+			double wy = placement.minY() + ((corner & 2) == 0 ? centerY - SECTION * 0.5D : centerY + SECTION * 0.5D);
+			minX = Math.min(minX, wx);
+			minY = Math.min(minY, wy);
+			minZ = Math.min(minZ, wz);
+			maxX = Math.max(maxX, wx);
+			maxY = Math.max(maxY, wy);
+			maxZ = Math.max(maxZ, wz);
+		}
+		this.sectionMinX = minX;
+		this.sectionMinY = minY;
+		this.sectionMinZ = minZ;
+		this.sectionMaxX = maxX + 1.0D;
+		this.sectionMaxY = maxY + 1.0D;
+		this.sectionMaxZ = maxZ + 1.0D;
 	}
 
-	private static double sectionWorldY(long key, SchematicPlacement placement) {
-		return placement.minY() + BlockIndex.sectionCenterY(key);
-	}
-
-	private static double sectionWorldZ(long key, SchematicPlacement placement, int sizeX, int sizeZ) {
-		return placement.minZ() + TransformMath.rotateZ(placement.rotation(),
-				TransformMath.mirrorX(placement.mirrorOrDefault(), (int) BlockIndex.sectionCenterX(key), sizeX),
-				TransformMath.mirrorZ(placement.mirrorOrDefault(), (int) BlockIndex.sectionCenterZ(key), sizeZ), sizeX, sizeZ) + 0.5D;
+	/** True when the whole section box sits behind the camera's view plane. */
+	private boolean behindCamera(Vector3fc forward, Vec3 cameraPos) {
+		double centerX = (this.sectionMinX + this.sectionMaxX) * 0.5D - cameraPos.x;
+		double centerY = (this.sectionMinY + this.sectionMaxY) * 0.5D - cameraPos.y;
+		double centerZ = (this.sectionMinZ + this.sectionMaxZ) * 0.5D - cameraPos.z;
+		double halfX = (this.sectionMaxX - this.sectionMinX) * 0.5D;
+		double halfY = (this.sectionMaxY - this.sectionMinY) * 0.5D;
+		double halfZ = (this.sectionMaxZ - this.sectionMinZ) * 0.5D;
+		double support = Math.abs(forward.x()) * halfX + Math.abs(forward.y()) * halfY + Math.abs(forward.z()) * halfZ;
+		return centerX * forward.x() + centerY * forward.y() + centerZ * forward.z() + support < 0.0D;
 	}
 }

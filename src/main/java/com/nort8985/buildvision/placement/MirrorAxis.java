@@ -33,6 +33,18 @@ public enum MirrorAxis {
 		return Component.translatable("buildvision.mirror." + this.id);
 	}
 
+	/** Resolves a stored id, falling back to {@link #NONE} for unknown values. */
+	public static MirrorAxis byId(String id) {
+		if (id != null) {
+			for (MirrorAxis axis : values()) {
+				if (axis.id.equalsIgnoreCase(id) || axis.name().equalsIgnoreCase(id)) {
+					return axis;
+				}
+			}
+		}
+		return NONE;
+	}
+
 	public MirrorAxis next() {
 		MirrorAxis[] values = values();
 		return values[(ordinal() + 1) % values.length];

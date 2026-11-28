@@ -53,6 +53,15 @@ public final class BuildVisionConfig {
 
 	// ---- files -----------------------------------------------------------
 	public String schematicFolder = "schematics";
+
+	// ------------------------------------------------------------------ session restore
+	/** Absolute path of the last loaded schematic, empty when nothing should be restored. */
+	public String lastSchematic = "";
+	public int lastOriginX;
+	public int lastOriginY;
+	public int lastOriginZ;
+	public int lastRotation;
+	public String lastMirror = "none";
 	public boolean chatFeedback = true;
 
 	public int colorFor(BlockStatus status) {

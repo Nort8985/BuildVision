@@ -1,5 +1,6 @@
 package com.nort8985.buildvision;
 
+import java.nio.file.Files;
 import java.nio.file.Path;
 
 import com.nort8985.buildvision.command.BuildVisionCommand;
@@ -8,9 +9,12 @@ import com.nort8985.buildvision.config.BuildVisionConfig;
 import com.nort8985.buildvision.config.ConfigManager;
 import com.nort8985.buildvision.ui.BvScreen;
 import com.nort8985.buildvision.util.Guard;
+import com.nort8985.buildvision.util.Text;
 import com.nort8985.buildvision.helper.BuildHelper;
 import com.nort8985.buildvision.keys.KeyBindings;
+import com.nort8985.buildvision.placement.MirrorAxis;
 import com.nort8985.buildvision.placement.PlacementManager;
+import com.nort8985.buildvision.placement.SchematicPlacement;
 import com.nort8985.buildvision.render.GhostBlockRenderer;
 import com.nort8985.buildvision.render.HighlightRenderer;
 import com.nort8985.buildvision.render.RenderFilter;
@@ -26,6 +30,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.Nullable;
 
@@ -43,6 +48,9 @@ public final class BuildVisionClient implements ClientModInitializer {
 
 	private ClientLevel lastLevel;
 	private boolean worldChanged;
+	private boolean persistDirty;
+	private boolean restoreAttempted;
+	private int persistTicks;
 
 	private ConfigManager configManager;
 	private BuildProgressTracker progressTracker;
@@ -112,6 +120,7 @@ public final class BuildVisionClient implements ClientModInitializer {
 		BuildVisionConfig config = this.configManager.config();
 		this.progressTracker.setScanBudget(config.scanBudgetPerTick);
 		this.handleWorldChange(minecraft);
+		this.flushPersist(minecraft);
 		if (minecraft.level != null && minecraft.player != null) {
 			this.progressTracker.tick(minecraft.level, minecraft.player.blockPosition());
 			this.buildHelper.tick(minecraft.player, config.helperRadius, 5);
@@ -148,6 +157,9 @@ public final class BuildVisionClient implements ClientModInitializer {
 		Schematic active = this.schematicManager.active();
 		if (active != null) {
 			this.placementManager.bind(active, minecraft.player.blockPosition().above(1));
+		} else if (!this.restoreAttempted) {
+			this.restoreAttempted = true;
+			this.restoreLastSchematic(minecraft);
 		}
 		this.worldChanged = false;
 	}
@@ -156,11 +168,65 @@ public final class BuildVisionClient implements ClientModInitializer {
 	public void onPlacementChanged() {
 		this.buildHelper.invalidate();
 		this.ghostRenderer.invalidateIndex();
+		this.persistDirty = true;
 	}
 
 	/** Called after the config was changed from a GUI so dependent caches refresh. */
 	public void notifyConfigChanged() {
 		this.progressTracker.setScanBudget(this.configManager.config().scanBudgetPerTick);
+	}
+
+	/**
+	 * Remembers the active schematic, its origin, rotation and mirror in the config so the next game session can pick
+	 * up exactly where the player left. Writing is debounced: moving the schematic with the arrow keys would
+	 * otherwise rewrite the file dozens of times per second.
+	 */
+	private void flushPersist(Minecraft minecraft) {
+		if (!this.persistDirty) {
+			return;
+		}
+		if (++this.persistTicks < 20) {
+			return;
+		}
+		this.persistTicks = 0;
+		this.persistDirty = false;
+		BuildVisionConfig config = this.configManager.config();
+		SchematicPlacement placement = this.placementManager.placement();
+		if (placement == null) {
+			config.lastSchematic = "";
+		} else {
+			config.lastSchematic = placement.schematic().sourcePath();
+			config.lastOriginX = placement.minX();
+			config.lastOriginY = placement.minY();
+			config.lastOriginZ = placement.minZ();
+			config.lastRotation = placement.rotation();
+			config.lastMirror = placement.mirrorOrDefault().id();
+		}
+		this.configManager.save();
+	}
+
+	/** Reloads the schematic stored by the previous session and restores its exact placement. */
+	private void restoreLastSchematic(Minecraft minecraft) {
+		BuildVisionConfig config = this.configManager.config();
+		String stored = config.lastSchematic;
+		if (stored == null || stored.isBlank()) {
+			return;
+		}
+		Path path = Path.of(stored);
+		if (!Files.isReadable(path)) {
+			BuildVision.LOGGER.info("BuildVision: last schematic {} is gone, nothing to restore", path);
+			return;
+		}
+		BuildVision.LOGGER.info("BuildVision: restoring schematic {}", path);
+		this.schematicManager.loadAsync(path).thenAccept(result -> {
+			if (result == null || !result.isSuccess()) {
+				return;
+			}
+			this.placementManager.setOrigin(new BlockPos(config.lastOriginX, config.lastOriginY, config.lastOriginZ));
+			this.placementManager.setRotation(config.lastRotation);
+			this.placementManager.setMirror(MirrorAxis.byId(config.lastMirror));
+			SchematicManager.message(Text.tr("buildvision.chat.restored", result.schematic().name()));
+		});
 	}
 
 	private static String version() {

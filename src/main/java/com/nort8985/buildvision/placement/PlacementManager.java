@@ -101,6 +101,15 @@ public final class PlacementManager {
 		changed(true);
 	}
 
+	/** Sets an absolute rotation (0..3 quarter turns), used when restoring a saved placement. */
+	public void setRotation(int rotation) {
+		if (this.placement == null) {
+			return;
+		}
+		this.placement.setRotation(((rotation % 4) + 4) % 4);
+		changed(true);
+	}
+
 	public void setMirror(MirrorAxis mirror) {
 		if (this.placement == null) {
 			return;

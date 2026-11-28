@@ -5,6 +5,8 @@ import java.util.List;
 import java.util.Locale;
 
 import com.nort8985.buildvision.helper.MaterialEntry;
+import com.nort8985.buildvision.helper.MaterialReport;
+import com.nort8985.buildvision.placement.SchematicPlacement;
 import com.nort8985.buildvision.util.Colors;
 import com.nort8985.buildvision.util.Text;
 import net.minecraft.client.gui.GuiGraphics;
@@ -12,6 +14,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 /**
@@ -73,7 +76,15 @@ public final class MaterialListScreen extends BvScreen {
 				rebuild();
 			}
 		});
-		addButton(x + width - 120, bottom, 120, 18, Component.translatable("buildvision.button.back"), button -> onClose());
+		addButton(x + width - 200, bottom, 90, 18, Component.translatable("buildvision.button.export"), button -> {
+			Player player = this.minecraft == null ? null : this.minecraft.player;
+			SchematicPlacement placement = this.client().placementManager().placement();
+			if (player != null && placement != null) {
+				MaterialReport.send(player, placement, this.client().progressTracker().stats(),
+						this.client().buildHelper().materials(player));
+			}
+		});
+		addButton(x + width - 104, bottom, 104, 18, Component.translatable("buildvision.button.back"), button -> onClose());
 	}
 
 	private List<MaterialEntry> filtered() {
