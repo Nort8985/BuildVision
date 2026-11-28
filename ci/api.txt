@@ -161,9 +161,9 @@
 
 === net.minecraft.client.KeyMapping ===
   implements java.lang.Comparable
-  CTOR String, Type, int, Category
   CTOR String, int, Category
   CTOR String, Type, int, Category, int
+  CTOR String, Type, int, Category
   METHOD Category getCategory()
   METHOD Component getTranslatedKeyMessage()
   METHOD Key getDefaultKey()
