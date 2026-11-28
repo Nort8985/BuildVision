@@ -62,7 +62,7 @@ grid, reset under the player. Everything is available both as hotkeys and in the
 
 1. Install **Fabric Loader 0.20.1+** for Minecraft **1.21.11**.
 2. Put into your `mods` folder:
-   * `buildvision-1.0.2.jar` (this mod)
+   * `buildvision-1.0.3.jar` (this mod)
    * `fabric-api-0.141.6+1.21.11.jar` or newer for 1.21.11 ([Fabric API](https://modrinth.com/mod/fabric-api))
 3. Launch the game. BuildVision is client-only — do **not** install it on the server.
 
@@ -148,7 +148,7 @@ Client-side, so they work on any server (`/buildvision` requires no permissions)
 ## Building from source
 
 ```bash
-./gradlew build          # -> build/libs/buildvision-1.0.2.jar
+./gradlew build          # -> build/libs/buildvision-1.0.3.jar
 ./gradlew test           # parser, transform and palette unit tests
 ./gradlew runClient      # dev client (needs a full JDK 25 to run Loom 1.19)
 ```

@@ -73,7 +73,7 @@ BuildVision **никогда не ставит, не ломает и не изм
 
 1. Установите **Fabric Loader 0.20.1+** для Minecraft **1.21.11**.
 2. Положите в папку `mods`:
-   * `buildvision-1.0.2.jar` (этот мод — лежит в [`dist/`](dist/buildvision-1.0.2.jar) и в
+   * `buildvision-1.0.3.jar` (этот мод — лежит в [`dist/`](dist/buildvision-1.0.3.jar) и в
      [релизах](https://github.com/Nort8985/BuildVision/releases));
    * `fabric-api-0.141.6+1.21.11.jar` или новее для 1.21.11 ([Fabric API](https://modrinth.com/mod/fabric-api)).
 3. Запустите игру. BuildVision клиентский — на сервер его ставить **не нужно**.
@@ -161,7 +161,7 @@ BuildVision **никогда не ставит, не ломает и не изм
 ## Сборка из исходников
 
 ```bash
-./gradlew build          # -> build/libs/buildvision-1.0.2.jar
+./gradlew build          # -> build/libs/buildvision-1.0.3.jar
 ./gradlew test           # тесты парсеров, трансформаций и палитры
 ./gradlew runClient      # dev-клиент (для запуска Loom 1.19 нужен полный JDK 25)
 ```

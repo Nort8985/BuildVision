@@ -6,12 +6,15 @@ import com.nort8985.buildvision.command.BuildVisionCommand;
 import com.nort8985.buildvision.compare.BuildProgressTracker;
 import com.nort8985.buildvision.config.BuildVisionConfig;
 import com.nort8985.buildvision.config.ConfigManager;
+import com.nort8985.buildvision.ui.BvScreen;
+import com.nort8985.buildvision.util.Guard;
 import com.nort8985.buildvision.helper.BuildHelper;
 import com.nort8985.buildvision.keys.KeyBindings;
 import com.nort8985.buildvision.placement.PlacementManager;
 import com.nort8985.buildvision.render.GhostBlockRenderer;
 import com.nort8985.buildvision.render.HighlightRenderer;
 import com.nort8985.buildvision.render.RenderFilter;
+import com.nort8985.buildvision.schematic.Schematic;
 import com.nort8985.buildvision.schematic.SchematicLoader;
 import com.nort8985.buildvision.schematic.SchematicManager;
 import com.nort8985.buildvision.ui.BuildOverlay;
@@ -22,6 +25,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.Nullable;
 
@@ -36,6 +40,9 @@ public final class BuildVisionClient implements ClientModInitializer {
 
 	@Nullable
 	private static BuildVisionClient instance;
+
+	private ClientLevel lastLevel;
+	private boolean worldChanged;
 
 	private ConfigManager configManager;
 	private BuildProgressTracker progressTracker;
@@ -90,9 +97,13 @@ public final class BuildVisionClient implements ClientModInitializer {
 		});
 
 		KeyBindings.register();
-		WorldRenderEvents.BEFORE_TRANSLUCENT.register(this.ghostRenderer::render);
-		WorldRenderEvents.BEFORE_TRANSLUCENT.register(this.highlightRenderer::render);
-		HudElementRegistry.addLast(OVERLAY_ID, this.overlay);
+		// every per frame entry point is wrapped: one broken frame must never take down the game's interface
+		WorldRenderEvents.BEFORE_TRANSLUCENT.register(context -> Guard.run("ghost rendering",
+				() -> this.ghostRenderer.render(context)));
+		WorldRenderEvents.BEFORE_TRANSLUCENT.register(context -> Guard.run("highlight rendering",
+				() -> this.highlightRenderer.render(context)));
+		HudElementRegistry.addLast(OVERLAY_ID, (graphics, deltaTracker) -> Guard.run("hud overlay",
+				() -> this.overlay.render(graphics, deltaTracker)));
 		ClientTickEvents.END_CLIENT_TICK.register(this::onEndTick);
 		ClientCommandRegistrationCallback.EVENT.register(BuildVisionCommand::register);
 	}
@@ -100,11 +111,45 @@ public final class BuildVisionClient implements ClientModInitializer {
 	private void onEndTick(Minecraft minecraft) {
 		BuildVisionConfig config = this.configManager.config();
 		this.progressTracker.setScanBudget(config.scanBudgetPerTick);
+		this.handleWorldChange(minecraft);
 		if (minecraft.level != null && minecraft.player != null) {
 			this.progressTracker.tick(minecraft.level, minecraft.player.blockPosition());
 			this.buildHelper.tick(minecraft.player, config.helperRadius, 5);
 		}
 		this.keyBindings.tick();
+	}
+
+	/**
+	 * Keeps BuildVision consistent across world (re)loads: the placement must not stay at the coordinates of a
+	 * previous world, an open BuildVision screen must not survive the transition, and every cached status is stale.
+	 */
+	private void handleWorldChange(Minecraft minecraft) {
+		if (minecraft.level == this.lastLevel && !this.worldChanged) {
+			return;
+		}
+		if (minecraft.level != this.lastLevel) {
+			this.lastLevel = minecraft.level;
+			this.worldChanged = true;
+		}
+		if (minecraft.screen instanceof BvScreen) {
+			minecraft.setScreen(null);
+		}
+		this.buildHelper.invalidate();
+		this.progressTracker.invalidate();
+		if (minecraft.level == null) {
+			// left the world: nothing to re-anchor, wait for the next join
+			this.worldChanged = false;
+			return;
+		}
+		if (minecraft.player == null) {
+			// the level exists but the player has not been added yet; retry on the next tick
+			return;
+		}
+		Schematic active = this.schematicManager.active();
+		if (active != null) {
+			this.placementManager.bind(active, minecraft.player.blockPosition().above(1));
+		}
+		this.worldChanged = false;
 	}
 
 	/** Called whenever the placement geometry changed. */
