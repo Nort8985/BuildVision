@@ -39,14 +39,17 @@ jobs:
         run: |
           set -euo pipefail
           TAG="${{ github.event.inputs.tag || github.ref_name }}"
+          VER="${TAG#v}"
           JAR=$(ls build/libs/buildvision-*.jar | grep -v sources | head -n 1)
-          echo "publishing $JAR as $TAG"
+          NOTES="docs/release-notes-$VER.md"
+          if [ ! -f "$NOTES" ]; then NOTES="docs/release-notes-$VER.md"; fi
+          echo "publishing $JAR as $TAG (notes: $NOTES)"
           if gh release view "$TAG" >/dev/null 2>&1; then
             echo "release $TAG exists, attaching jar"
           else
             gh release create "$TAG" --target "$GITHUB_SHA" \
-              --title "BuildVision 1.0.0 — схемы-призраки для Minecraft 1.21.11 / Fabric" \
-              --notes-file docs/release-notes-1.0.0.md
+              --title "BuildVision $VER — схемы-призраки для Minecraft 1.21.11 / Fabric" \
+              --notes-file "$NOTES"
           fi
           gh release upload "$TAG" "$JAR" --clobber
           gh release view "$TAG" --json assets --jq '.assets[].name'

@@ -81,10 +81,20 @@ public abstract class BvScreen extends Screen {
 		return this.panelWidth - 24;
 	}
 
+	/**
+	 * The panel is drawn from {@link #renderBackground} on purpose: since 1.21.9 the vanilla background blurs the
+	 * world, and blurring twice in one frame throws {@code Can only blur once per frame}. Drawing the panel here
+	 * keeps a single background pass while still placing the panel underneath the widgets.
+	 */
+	@Override
+	public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+		super.renderBackground(graphics, mouseX, mouseY, partialTick);
+		this.drawPanel(graphics);
+	}
+
 	@Override
 	public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-		this.renderBackground(graphics, mouseX, mouseY, partialTick);
-		this.drawPanel(graphics);
+		// super.render() runs the background (and therefore our panel) exactly once, then the widgets
 		super.render(graphics, mouseX, mouseY, partialTick);
 	}
 
