@@ -282,7 +282,7 @@ public final class Schematic {
 			if (x < 0 || y < 0 || z < 0 || x >= this.sizeX || y >= this.sizeY || z >= this.sizeZ) {
 				return;
 			}
-			this.blocks[index(x, y, z, this.sizeX, this.sizeZ)] = (short) paletteIndex;
+			this.blocks[Schematic.index(x, y, z, this.sizeX, this.sizeZ)] = (short) paletteIndex;
 		}
 
 		public void setBlock(int x, int y, int z, BlockState state) {

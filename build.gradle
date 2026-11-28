@@ -45,3 +45,66 @@ jar {
 		rename { "${it}_${project.base.archivesName.get()}" }
 	}
 }
+
+// ---------------------------------------------------------------------------
+// Developer task: dumps the exact 1.21.11 API surface used by the mod.
+// Not part of the mod jar.
+// ---------------------------------------------------------------------------
+sourceSets {
+	tools {
+		java.srcDir 'tools/java'
+		compileClasspath = sourceSets.main.compileClasspath
+		runtimeClasspath = sourceSets.main.compileClasspath
+	}
+}
+
+tasks.register('dumpApi', JavaExec) {
+	dependsOn 'toolsClasses'
+	classpath = sourceSets.tools.runtimeClasspath
+	mainClass = 'DumpApi'
+	args = [
+		project.file('ci/api.txt').absolutePath,
+		'com.mojang.blaze3d.vertex.VertexConsumer',
+		'com.mojang.blaze3d.vertex.PoseStack',
+		'com.mojang.blaze3d.vertex.BufferBuilder',
+		'net.minecraft.client.renderer.MultiBufferSource',
+		'net.minecraft.client.renderer.block.BlockRenderDispatcher',
+		'net.minecraft.client.renderer.rendertype.RenderType',
+		'net.minecraft.nbt.CompoundTag',
+		'net.minecraft.nbt.ListTag',
+		'net.minecraft.nbt.Tag',
+		'net.minecraft.nbt.NbtIo',
+		'net.minecraft.nbt.NbtAccounter',
+		'net.minecraft.world.level.block.state.BlockState',
+		'net.minecraft.world.level.block.state.properties.Property',
+		'net.minecraft.world.level.Level',
+		'net.minecraft.resources.Identifier',
+		'net.minecraft.core.Registry',
+		'net.minecraft.client.KeyMapping',
+		'net.minecraft.client.gui.GuiGraphics',
+		'net.minecraft.client.gui.screens.Screen',
+		'net.minecraft.client.gui.components.Button',
+		'net.minecraft.client.gui.components.EditBox',
+		'net.minecraft.client.gui.components.AbstractSliderButton',
+		'net.minecraft.client.gui.components.ObjectSelectionList',
+		'net.minecraft.world.entity.player.Inventory',
+		'net.minecraft.client.Camera',
+		'net.minecraft.client.Minecraft',
+		'net.minecraft.world.level.block.Mirror',
+		'net.minecraft.world.level.block.Rotation',
+		'net.minecraft.world.phys.AABB',
+		'net.minecraft.world.item.ItemStack',
+		'net.minecraft.world.item.BlockItem',
+		'net.minecraft.util.ARGB',
+		'net.minecraft.client.gui.Font',
+		'net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderContext',
+		'net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents',
+		'net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry',
+		'net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper',
+		'net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents',
+		'net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback',
+		'net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource',
+		'-pkg:net.minecraft.client.renderer.rendertype',
+		'-pkg:net.minecraft.client.renderer.texture',
+	]
+}
