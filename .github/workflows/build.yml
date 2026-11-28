@@ -37,6 +37,7 @@ jobs:
           mkdir -p ci
           ./gradlew build --stacktrace --console=plain > ci/build.log 2>&1; rc=$?
           echo "rc=$rc"
+          if [ "$rc" -ne 0 ]; then exit "$rc"; fi
           tail -c 400000 ci/build.log > ci/build-tail.log
           mv ci/build-tail.log ci/build.log
 
