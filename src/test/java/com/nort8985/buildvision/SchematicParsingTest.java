@@ -83,7 +83,7 @@ class SchematicParsingTest {
 		CompoundTag root = new CompoundTag();
 		CompoundTag regions = new CompoundTag();
 		regions.put("main", region(0, 0, 0, 2, 1, 1, new String[]{"minecraft:stone", "minecraft:oak_planks"},
-				new int[]{1, 0}));
+				new int[]{0, 1}));
 		regions.put("extra", region(2, 0, 0, 1, 1, 1, new String[]{"minecraft:dirt"}, new int[]{0}));
 		root.put("Regions", regions);
 		root.putInt("Version", 6);

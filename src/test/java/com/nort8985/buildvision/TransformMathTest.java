@@ -38,8 +38,11 @@ class TransformMathTest {
 	@Test
 	void clockwiseRotationMatchesVanillaConvention() {
 		// a point at the north west corner moves to the north east corner when rotated 90 degrees clockwise
-		assertEquals(4, TransformMath.rotateX(1, 0, 0, 5, 3));
+		assertEquals(2, TransformMath.rotateX(1, 0, 0, 5, 3));
 		assertEquals(0, TransformMath.rotateZ(1, 0, 0, 5, 3));
+		// and the opposite corner ends up opposite it
+		assertEquals(0, TransformMath.rotateX(1, 4, 2, 5, 3));
+		assertEquals(4, TransformMath.rotateZ(1, 4, 2, 5, 3));
 	}
 
 	@Test

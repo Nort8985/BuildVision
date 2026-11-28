@@ -65,6 +65,12 @@ public final class PaletteResolver {
 			warnOnce(raw, "invalid block id");
 			return null;
 		}
+		// note: BLOCK is a *defaulted* registry, getValue() silently returns air for unknown ids, which would
+		// hide broken palette entries. containsKey() keeps those blocks visible as "unknown".
+		if (!BuiltInRegistries.BLOCK.containsKey(identifier)) {
+			warnOnce(raw, "unknown block");
+			return null;
+		}
 		Block block = BuiltInRegistries.BLOCK.getValue(identifier);
 		if (block == null) {
 			warnOnce(raw, "unknown block");
