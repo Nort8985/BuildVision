@@ -14,7 +14,6 @@
   "key.buildvision.toggle_highlight": "Подсветка следующего блока",
   "key.buildvision.reset": "Сброс положения схемы",
   "key.buildvision.toggle_overlay": "Переключить оверлей",
-
   "buildvision.screen.main.title": "BuildVision",
   "buildvision.screen.main.subtitle": "клиентский помощник строителя",
   "buildvision.screen.main.hint": "Загрузите файл .schematic, .schem или .litematic, чтобы начать строительство.",
@@ -33,7 +32,6 @@
   "buildvision.screen.materials.subtitle": "что ещё нужно поставить",
   "buildvision.screen.materials.search": "Фильтр материалов",
   "buildvision.screen.materials.empty": "Больше нечего ставить.",
-
   "buildvision.button.load": "Загрузить схему",
   "buildvision.button.load.tooltip": "Открыть браузер файлов схем",
   "buildvision.button.list": "Схемы",
@@ -49,15 +47,14 @@
   "buildvision.button.refresh": "Обновить",
   "buildvision.button.select": "Выбрать",
   "buildvision.button.remove": "Удалить",
-  "buildvision.button.rotate_cw": "Поворот 90\u00b0",
-  "buildvision.button.rotate_ccw": "Поворот -90\u00b0",
+  "buildvision.button.rotate_cw": "Поворот 90°",
+  "buildvision.button.rotate_ccw": "Поворот -90°",
   "buildvision.button.mirror": "Отразить",
   "buildvision.button.snap": "Выровнять по сетке",
   "buildvision.button.anchor": "Привязать к игроку",
   "buildvision.button.anchor.tooltip": "Переместить схему так, чтобы её угол был у ваших ног",
   "buildvision.button.filters": "Видимость",
   "buildvision.button.clear_block_filter": "Сбросить фильтр блоков",
-
   "buildvision.setting.alpha": "Прозрачность: %s%%",
   "buildvision.setting.tint": "Насыщенность цвета: %s%%",
   "buildvision.setting.distance": "Дальность отображения: %s блоков",
@@ -68,31 +65,25 @@
   "buildvision.setting.highlight": "Подсветка следующего блока: %s",
   "buildvision.setting.overlay": "Оверлей: %s",
   "buildvision.setting.distance_label": "Показывать расстояние: %s",
-
   "buildvision.value:on": "вкл",
   "buildvision.value.on": "вкл",
   "buildvision.value.off": "выкл",
   "buildvision.value.shown": "показано",
   "buildvision.value.hidden": "скрыто",
-
   "buildvision.render_mode.tinted": "с подсветкой",
   "buildvision.render_mode.textured": "текстуры",
   "buildvision.render_mode.box": "блоки-рамки",
-
   "buildvision.status.correct": "правильно",
   "buildvision.status.wrong_block": "не тот блок",
   "buildvision.status.wrong_state": "не то состояние",
   "buildvision.status.missing": "отсутствует",
   "buildvision.status.unknown": "неизвестно",
-
   "buildvision.mirror.none": "нет",
   "buildvision.mirror.x": "ось X",
   "buildvision.mirror.z": "ось Z",
-
   "buildvision.filter.row": "%s: %s",
-
   "buildvision.label.blocks": "Блоков: %s",
-  "buildvision.label.rotation": "Поворот: %s\u00b0   Отражение: %s",
+  "buildvision.label.rotation": "Поворот: %s°   Отражение: %s",
   "buildvision.label.progress": "Готово: %s%%  (%s / %s)",
   "buildvision.label.missing": "Нет: %s   Неверно: %s   Неизвестно: %s",
   "buildvision.label.origin": "Начало: %s / %s / %s",
@@ -101,13 +92,11 @@
   "buildvision.label.mirror_state": "Отражение: %s",
   "buildvision.label.page": "страница %s / %s",
   "buildvision.label.material_counts": "нужно %s  есть %s  не хватает %s",
-
   "buildvision.overlay.progress": "Готово:",
   "buildvision.overlay.counts": "поставлено %s   неверно %s   осталось %s",
   "buildvision.overlay.next": "Далее: %s  (%s м)",
   "buildvision.overlay.scanning": "Сканирование мира...",
   "buildvision.overlay.materials": "Требуется:",
-
   "buildvision.message.loaded": "Схема '%s' загружена (%sx%sx%s, %s блоков)",
   "buildvision.message.loading": "Загрузка %s ...",
   "buildvision.message.load_failed": "Не удалось загрузить %s: %s",
@@ -115,7 +104,12 @@
   "buildvision.message.no_schematics": "Схемы ещё не загружены.",
   "buildvision.message.no_placement": "Схема не размещена.",
   "buildvision.message.render_toggled": "Отображение схемы: %s",
-  "buildvision.message.rotated": "Поворот: %s\u00b0",
+  "buildvision.message.rotated": "Поворот: %s°",
   "buildvision.message.mirrored": "Отражение: %s",
-  "buildvision.message.moved": "Сдвинуто на %s / %s / %s"
+  "buildvision.message.moved": "Сдвинуто на %s / %s / %s",
+  "buildvision.button.colors": "Цвета",
+  "buildvision.screen.colors.title": "Цвета статусов",
+  "buildvision.screen.colors.subtitle": "нажмите на строку, чтобы сменить цвет",
+  "buildvision.setting.color_highlight": "Цвет подсветки",
+  "buildvision.button.reset_colors": "Сбросить цвета"
 }

@@ -73,9 +73,12 @@ public final class SettingsScreen extends BvScreen {
 				onOff(config.showTargetDistance)), () -> config.showTargetDistance = !config.showTargetDistance);
 
 		int bottom = this.panelY + this.panelHeight - 22;
-		addButton(x, bottom, (width - 6) / 2, 18, Component.translatable("buildvision.button.filters"),
+		int third = (width - 12) / 3;
+		addButton(x, bottom, third, 18, Component.translatable("buildvision.button.filters"),
 				button -> this.minecraft.setScreen(new FilterScreen(this)));
-		addButton(x + (width - 6) / 2 + 6, bottom, (width - 6) / 2, 18, Component.translatable("buildvision.button.back"),
+		addButton(x + third + 6, bottom, third, 18, Component.translatable("buildvision.button.colors"),
+				button -> this.minecraft.setScreen(new ColorScreen(this)));
+		addButton(x + (third + 6) * 2, bottom, third, 18, Component.translatable("buildvision.button.back"),
 				button -> onClose());
 	}
 

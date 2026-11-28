@@ -76,8 +76,8 @@ public final class MaterialListScreen extends BvScreen {
 	}
 
 	private List<MaterialEntry> filtered() {
-		List<MaterialEntry> entries = new ArrayList<>(this.client().buildHelper().materials(this.minecraft == null ? null
-				: this.minecraft.player, 0));
+		List<MaterialEntry> entries = new ArrayList<>(this.client().buildHelper().materials(
+				this.minecraft == null ? null : this.minecraft.player));
 		if (this.query.isBlank()) {
 			return entries;
 		}

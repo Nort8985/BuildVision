@@ -27,6 +27,9 @@ public final class BuildHelper {
 	private final BuildProgressTracker tracker;
 	private final BlockPos.MutableBlockPos localCursor = new BlockPos.MutableBlockPos();
 
+	private List<MaterialEntry> cachedMaterials = List.of();
+	private int ticks;
+
 	private BlockPos targetPos;
 	private BlockState targetState;
 	private BlockStatus targetStatus = BlockStatus.UNKNOWN;
@@ -60,6 +63,10 @@ public final class BuildHelper {
 
 	/** Re-scans for the closest block every {@code interval} ticks. */
 	public void tick(Player player, int radius, int interval) {
+		this.ticks++;
+		if (this.ticks % 20 == 0) {
+			this.cachedMaterials = computeMaterials(player);
+		}
 		if (this.refreshTimer > 0) {
 			this.refreshTimer--;
 			return;
@@ -188,8 +195,19 @@ public final class BuildHelper {
 		return (value & 0x100000) != 0 ? value - 0x200000 : value;
 	}
 
-	/** Remaining materials, most needed first. */
+	/** Remaining materials, most needed first. Cached and refreshed once per second. */
 	public List<MaterialEntry> materials(Player player, int limit) {
+		if (limit <= 0 || this.cachedMaterials.size() <= limit) {
+			return this.cachedMaterials;
+		}
+		return this.cachedMaterials.subList(0, limit);
+	}
+
+	public List<MaterialEntry> materials(Player player) {
+		return materials(player, 0);
+	}
+
+	private List<MaterialEntry> computeMaterials(Player player) {
 		List<MaterialEntry> entries = new ArrayList<>();
 		if (this.placementManager.placement() == null) {
 			return entries;
@@ -209,9 +227,6 @@ public final class BuildHelper {
 			entries.add(new MaterialEntry(state, stack, needed, have));
 		}
 		entries.sort((a, b) -> Integer.compare(b.missing(), a.missing()));
-		if (limit > 0 && entries.size() > limit) {
-			return entries.subList(0, limit);
-		}
 		return entries;
 	}
 }

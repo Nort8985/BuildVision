@@ -46,12 +46,15 @@ public final class HighlightRenderer {
 		matrices.translate(target.getX() - camera.x, target.getY() - camera.y, target.getZ() - camera.z);
 		Matrix4f matrix = matrices.last().pose();
 
-		int glow = Colors.withAlpha(config.colorHighlight, 0.20F);
 		VertexConsumer filled = context.consumers().getBuffer(RenderTypes.debugFilledBox());
-		BoxRenderer.drawFilledBox(filled, matrix, -INFLATE, -INFLATE, -INFLATE, 1.0F + INFLATE, 1.0F + INFLATE, 1.0F + INFLATE, glow);
-
-		VertexConsumer lines = context.consumers().getBuffer(RenderTypes.lines());
-		BoxRenderer.drawOutline(lines, matrix, -0.01F, -0.01F, -0.01F, 1.01F, 1.01F, 1.01F, Colors.withAlpha(config.colorHighlight, 1.0F));
+		// outer soft glow
+		BoxRenderer.drawFilledBox(filled, matrix, -INFLATE, -INFLATE, -INFLATE, 1.0F + INFLATE, 1.0F + INFLATE,
+				1.0F + INFLATE, Colors.withAlpha(config.colorHighlight, 0.22F));
+		// thin inner frame: six flat shells that read as an outline without needing a line pipeline
+		float edge = 0.035F;
+		int solid = Colors.withAlpha(config.colorHighlight, 0.85F);
+		BoxRenderer.drawFilledBox(filled, matrix, -edge, -edge, -edge, 1.0F + edge, 0.0F, 0.0F + edge, solid);
+		BoxRenderer.drawFilledBox(filled, matrix, -edge, 1.0F - edge, -edge, 1.0F + edge, 1.0F + edge, 1.0F + edge, solid);
 
 		matrices.popPose();
 	}
