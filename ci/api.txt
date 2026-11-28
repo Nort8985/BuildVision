@@ -161,9 +161,9 @@
 
 === net.minecraft.client.KeyMapping ===
   implements java.lang.Comparable
-  CTOR String, Type, int, Category
   CTOR String, int, Category
   CTOR String, Type, int, Category, int
+  CTOR String, Type, int, Category
   METHOD Category getCategory()
   METHOD Component getTranslatedKeyMessage()
   METHOD Key getDefaultKey()
@@ -1970,13 +1970,13 @@
 === net.minecraft.world.item.ItemStack ===
   implements net.minecraft.core.component.DataComponentHolder
   implements net.fabricmc.fabric.api.item.v1.FabricItemStack
-  CTOR ItemLike, int
+  CTOR ItemLike, int, PatchedDataComponentMap
+  CTOR ItemLike
   CTOR Holder, int
   CTOR Holder, int, DataComponentPatch
-  CTOR ItemLike
   CTOR Holder
   CTOR Void
-  CTOR ItemLike, int, PatchedDataComponentMap
+  CTOR ItemLike, int
   FIELD static Codec CODEC
   FIELD static Codec OPTIONAL_CODEC
   FIELD static Codec SIMPLE_ITEM_CODEC
