@@ -54,17 +54,19 @@ public final class BuildOverlay implements HudElement {
 		int y = config.overlayY + PADDING;
 		int maxWidth = 210;
 
+		boolean compact = config.overlayCompact;
 		String title = "BuildVision  " + placement.schematic().name();
 		String sizeLine = Text.size(placement.sizeX(), placement.sizeY(), placement.sizeZ()) + "   "
 				+ placement.schematic().blockCount() + " blocks";
-		String progressLine = Text.tr("buildvision.overlay.progress").getString() + " " + String.format("%.1f%%", stats.percent());
+		String progressLine = (compact ? "" : Text.tr("buildvision.overlay.progress").getString() + " ")
+				+ String.format("%.1f%%", stats.percent());
 		String countLine = Text.tr("buildvision.overlay.counts", stats.placed(), stats.wrong(), stats.remaining()).getString();
 
-		int lines = 4;
-		List<MaterialEntry> materials = config.overlayMaterialLines > 0
+		int lines = compact ? 3 : 4;
+		List<MaterialEntry> materials = !compact && config.overlayMaterialLines > 0
 				? this.client.buildHelper().materials(minecraft.player, config.overlayMaterialLines)
 				: List.of();
-		boolean hasTarget = config.showTargetDistance && this.client.buildHelper().hasTarget();
+		boolean hasTarget = !compact && config.showTargetDistance && this.client.buildHelper().hasTarget();
 		boolean scanning = stats.unknown() > 0 && stats.total() > 0;
 		int extra = materials.size() + (hasTarget ? 1 : 0) + (scanning ? 1 : 0);
 		int barWidth = Math.min(maxWidth, Math.max(font.width(title), Math.max(font.width(sizeLine), font.width(countLine))));
@@ -77,8 +79,10 @@ public final class BuildOverlay implements HudElement {
 		int lineY = y;
 		graphics.drawString(font, title, x, lineY, ACCENT);
 		lineY += LINE_HEIGHT;
-		graphics.drawString(font, sizeLine, x, lineY, TEXT_DIM);
-		lineY += LINE_HEIGHT;
+		if (!compact) {
+			graphics.drawString(font, sizeLine, x, lineY, TEXT_DIM);
+			lineY += LINE_HEIGHT;
+		}
 		graphics.drawString(font, progressLine, x, lineY, TEXT);
 		lineY += LINE_HEIGHT;
 

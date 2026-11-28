@@ -135,9 +135,15 @@ public final class SchematicManager {
 	/** Sends a chat message to the local player (client side only, works in singleplayer and on servers). */
 	public static void message(Component component) {
 		Minecraft minecraft = Minecraft.getInstance();
-		if (minecraft.player != null) {
+		boolean chatEnabled = true;
+		com.nort8985.buildvision.BuildVisionClient client = com.nort8985.buildvision.BuildVisionClient.instanceOrNull();
+		if (client != null && client.config() != null) {
+			chatEnabled = client.config().chatFeedback;
+		}
+		if (chatEnabled && minecraft.player != null) {
 			minecraft.player.displayClientMessage(component, false);
 		} else {
+			// still logged, so a disabled chat does not hide loading errors from the log
 			BuildVision.LOGGER.info(component.getString());
 		}
 	}
