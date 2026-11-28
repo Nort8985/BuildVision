@@ -11,6 +11,11 @@ public final class Colors {
 		return (clamp(a) << 24) | (clamp(r) << 16) | (clamp(g) << 8) | clamp(b);
 	}
 
+	/** Forces full opacity on an 0xRRGGBB colour: GUI drawing treats a zero alpha byte as transparent. */
+	public static int opaque(int rgb) {
+		return 0xFF000000 | (rgb & 0xFFFFFF);
+	}
+
 	public static int alpha(int argb) {
 		return (argb >>> 24) & 0xFF;
 	}

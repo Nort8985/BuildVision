@@ -40,13 +40,22 @@ public final class GhostVertexConsumer implements VertexConsumer {
 		int g = Colors.green(argb);
 		int b = Colors.blue(argb);
 		if (this.tintStrength > 0.0F) {
-			r = (int) (r * (1.0F - this.tintStrength) + r * this.tintStrength * Colors.red(this.tint) / 255.0F);
-			g = (int) (g * (1.0F - this.tintStrength) + g * this.tintStrength * Colors.green(this.tint) / 255.0F);
-			b = (int) (b * (1.0F - this.tintStrength) + b * this.tintStrength * Colors.blue(this.tint) / 255.0F);
+			// Blend towards the status colour but keep the model's own shading, so faces and edges stay readable.
+			// Vertex colours already carry per-face brightness, so scaling the tint by luminance keeps the shape.
+			float luminance = (0.299F * r + 0.587F * g + 0.114F * b) / 255.0F;
+			float shade = 0.55F + 0.45F * luminance;
+			float weight = Math.min(1.0F, this.tintStrength);
+			r = clamp((int) (r * (1.0F - weight) + Colors.red(this.tint) * shade * weight));
+			g = clamp((int) (g * (1.0F - weight) + Colors.green(this.tint) * shade * weight));
+			b = clamp((int) (b * (1.0F - weight) + Colors.blue(this.tint) * shade * weight));
 		}
-		int a = Colors.alpha(argb);
-		int outAlpha = (int) ((a <= 0 ? 255 : a) * this.alpha);
-		return Colors.argb(outAlpha, r, g, b);
+		// Ghosts are always drawn with the configured opacity: some models encode detail in the alpha channel and
+		// inheriting that would make those blocks invisible.
+		return Colors.argb((int) (255.0F * this.alpha), r, g, b);
+	}
+
+	private static int clamp(int value) {
+		return value < 0 ? 0 : Math.min(value, 255);
 	}
 
 	@Override

@@ -7,6 +7,7 @@ import com.nort8985.buildvision.compare.ProgressStats;
 import com.nort8985.buildvision.config.BuildVisionConfig;
 import com.nort8985.buildvision.helper.MaterialEntry;
 import com.nort8985.buildvision.placement.SchematicPlacement;
+import com.nort8985.buildvision.util.Colors;
 import com.nort8985.buildvision.util.Text;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.minecraft.client.DeltaTracker;
@@ -87,7 +88,7 @@ public final class BuildOverlay implements HudElement {
 		int width = Math.max(60, barWidth);
 		graphics.fill(barX, barY, barX + width, barY + 4, 0xFF2A3138);
 		int filled = (int) (width * Math.min(1.0F, stats.percent() / 100.0F));
-		graphics.fill(barX, barY, barX + filled, barY + 4, config.colorCorrect);
+		graphics.fill(barX, barY, barX + filled, barY + 4, Colors.opaque(config.colorCorrect));
 		lineY += 8;
 
 		graphics.drawString(font, countLine, x, lineY, TEXT_DIM);
@@ -97,11 +98,11 @@ public final class BuildOverlay implements HudElement {
 			String target = Text.tr("buildvision.overlay.next",
 					this.client.buildHelper().targetState().getBlock().getName(),
 					String.format("%.1f", this.client.buildHelper().targetDistance())).getString();
-			graphics.drawString(font, target, x, lineY, config.colorFor(this.client.buildHelper().targetStatus()));
+			graphics.drawString(font, target, x, lineY, Colors.opaque(config.colorFor(this.client.buildHelper().targetStatus())));
 			lineY += LINE_HEIGHT;
 		}
 		if (scanning) {
-			graphics.drawString(font, Text.tr("buildvision.overlay.scanning").getString(), x, lineY, config.colorUnknown);
+			graphics.drawString(font, Text.tr("buildvision.overlay.scanning").getString(), x, lineY, Colors.opaque(config.colorUnknown));
 			lineY += LINE_HEIGHT;
 		}
 		if (!materials.isEmpty()) {
@@ -109,7 +110,7 @@ public final class BuildOverlay implements HudElement {
 			lineY += LINE_HEIGHT;
 			for (MaterialEntry entry : materials) {
 				String row = "  " + entry.needed() + "x " + entry.displayName().getString();
-				graphics.drawString(font, row, x, lineY, entry.missing() == 0 ? config.colorCorrect : TEXT);
+				graphics.drawString(font, row, x, lineY, entry.missing() == 0 ? Colors.opaque(config.colorCorrect) : TEXT);
 				lineY += LINE_HEIGHT;
 			}
 		}
