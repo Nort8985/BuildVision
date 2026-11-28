@@ -135,7 +135,7 @@ Client-side, so they work on any server (`/buildvision` requires no permissions)
 | `overlayCompact` | `false` | compact overlay layout |
 | `overlayX`, `overlayY` | `6`, `6` | overlay position |
 | `overlayMaterialLines` | `3` | material lines in the overlay |
-| `snapToGrid` | `true` | snap movements to the grid |
+| `snapToGrid` | `true` | allow the “Snap to grid” button |
 | `gridSize` | `4` | grid step used by “snap to grid” |
 | `scanBudgetPerTick` | `8192` | cells compared with the world per tick |
 | `schematicFolder` | `schematics` | folder scanned by the browser |
