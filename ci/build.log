@@ -12,10 +12,11 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :processIncludeJars
 > Task :sourcesJar
 > Task :remapJar
+> Task :remapSourcesJar
 > Task :compileTestJava
+> Task :assemble
 > Task :processTestResources NO-SOURCE
 > Task :testClasses
-> Task :remapSourcesJar
 WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
 WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.joml.MemUtil$MemUtilUnsafe (file:/home/runner/.gradle/caches/modules-2/files-2.1/org.joml/joml/1.10.8/fc0a71dad90a2cf41d82a76156a0e700af8e4f8d/joml-1.10.8.jar)
 WARNING: Please consider reporting this to the maintainers of class org.joml.MemUtil$MemUtilUnsafe
@@ -67,11 +68,10 @@ TransformMathTest > mirroringIsItsOwnInverse() PASSED
 
 TransformMathTest > clockwiseRotationMatchesVanillaConvention() PASSED
 
-> Task :assemble
 > Task :validateAccessWidener NO-SOURCE
 > Task :check
 > Task :build
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1795866847186.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1795866963884.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/BuildVision/BuildVision/build/reports/problems/problems-report.html
 
@@ -85,7 +85,7 @@ BUILD SUCCESSFUL in 13s
 9 actionable tasks: 9 executed
 --- build/libs ---
 total 244
-drwxr-xr-x  2 runner runner   4096 Nov 28 11:54 .
-drwxr-xr-x 12 runner runner   4096 Nov 28 11:54 ..
--rw-r--r--  1 runner runner  82888 Nov 28 11:54 buildvision-1.0.0-sources.jar
--rw-r--r--  1 runner runner 153537 Nov 28 11:54 buildvision-1.0.0.jar
+drwxr-xr-x  2 runner runner   4096 Nov 28 11:56 .
+drwxr-xr-x 12 runner runner   4096 Nov 28 11:56 ..
+-rw-r--r--  1 runner runner  82888 Nov 28 11:56 buildvision-1.0.0-sources.jar
+-rw-r--r--  1 runner runner 153537 Nov 28 11:56 buildvision-1.0.0.jar
