@@ -30,8 +30,8 @@ Cannot remap modifiers because it does not exist in any of the targets [] or the
 
 > Task :dumpApi
 wrote /home/runner/work/BuildVision/BuildVision/ci/api.txt
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1795865957415.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1795866115810.json
 
-BUILD SUCCESSFUL in 52s
+BUILD SUCCESSFUL in 42s
 2 actionable tasks: 2 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
