@@ -2,23 +2,76 @@
 > Configure project :
 Fabric Loom: 1.19.6
 
-> Task :compileJava FROM-CACHE
+> Task :compileJava
+Note: /home/runner/work/BuildVision/BuildVision/src/main/java/com/nort8985/buildvision/compare/BuildProgressTracker.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
 > Task :processResources
 > Task :classes
 > Task :jar
 > Task :processIncludeJars
-> Task :remapJar FROM-CACHE
 > Task :sourcesJar
-> Task :remapSourcesJar FROM-CACHE
-> Task :assemble
 > Task :compileTestJava FROM-CACHE
 > Task :processTestResources NO-SOURCE
 > Task :testClasses UP-TO-DATE
-> Task :test FROM-CACHE
+> Task :remapJar
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.joml.MemUtil$MemUtilUnsafe (file:/home/runner/.gradle/caches/modules-2/files-2.1/org.joml/joml/1.10.8/fc0a71dad90a2cf41d82a76156a0e700af8e4f8d/joml-1.10.8.jar)
+WARNING: Please consider reporting this to the maintainers of class org.joml.MemUtil$MemUtilUnsafe
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+> Task :remapSourcesJar
+
+> Task :test
+
+PaletteTest > defaultsNamespaceToMinecraft() PASSED
+
+PaletteTest > airIsAir() PASSED
+
+PaletteTest > legacyIdsMapToModernBlocks() PASSED
+
+PaletteTest > unknownPropertyIsIgnoredInsteadOfCrashing() PASSED
+
+PaletteTest > parsesNameAndProperties() PASSED
+
+PaletteTest > unknownBlockResolvesToNull() PASSED
+
+SchematicParsingTest > emptyFileIsRejected() PASSED
+
+SchematicParsingTest > readsSpongeSchematicWithPaletteAndVarInts() PASSED
+
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by com.sun.jna.Native in an unnamed module (file:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna/5.17.0/33d12735bef894440780fce64f9758d420c7bae2/jna-5.17.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+
+> Task :test
+
+SchematicParsingTest > corruptFileIsReportedNotThrown() PASSED
+
+SchematicParsingTest > legacyAddBlocksNibblesExtendTheId() PASSED
+
+SchematicParsingTest > readsLegacyMceditSchematic() PASSED
+
+SchematicParsingTest > litematicaHandlesFourBitPalettes() PASSED
+
+SchematicParsingTest > readsLitematicaFileWithBitPackedRegions() PASSED
+
+SchematicParsingTest > shippedExampleFilesLoad() PASSED
+
+SchematicParsingTest > unknownExtensionIsRejectedWithReadableMessage() PASSED
+
+TransformMathTest > rotationIsBijectiveAndInvertible() PASSED
+
+TransformMathTest > mirroringIsItsOwnInverse() PASSED
+
+TransformMathTest > clockwiseRotationMatchesVanillaConvention() PASSED
+
+> Task :assemble
 > Task :validateAccessWidener NO-SOURCE
-> Task :check UP-TO-DATE
+> Task :check
 > Task :build
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1795887404968.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1795887563398.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/BuildVision/BuildVision/build/reports/problems/problems-report.html
 
@@ -28,11 +81,11 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 14s
+BUILD SUCCESSFUL in 13s
 9 actionable tasks: 8 executed, 1 from cache
 --- build/libs ---
 total 244
-drwxr-xr-x  2 runner runner   4096 Nov 28 17:36 .
-drwxr-xr-x 12 runner runner   4096 Nov 28 17:36 ..
--rw-r--r--  1 runner runner  83157 Nov 28 17:36 buildvision-1.0.2-sources.jar
--rw-r--r--  1 runner runner 153652 Nov 28 17:36 buildvision-1.0.2.jar
+drwxr-xr-x  2 runner runner   4096 Nov 28 17:39 .
+drwxr-xr-x 12 runner runner   4096 Nov 28 17:39 ..
+-rw-r--r--  1 runner runner  83157 Nov 28 17:39 buildvision-1.0.2-sources.jar
+-rw-r--r--  1 runner runner 153652 Nov 28 17:39 buildvision-1.0.2.jar
