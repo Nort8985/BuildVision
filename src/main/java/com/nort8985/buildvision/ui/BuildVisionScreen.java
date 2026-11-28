@@ -3,6 +3,7 @@ package com.nort8985.buildvision.ui;
 import com.nort8985.buildvision.compare.ProgressStats;
 import com.nort8985.buildvision.config.BuildVisionConfig;
 import com.nort8985.buildvision.placement.SchematicPlacement;
+import com.nort8985.buildvision.util.Colors;
 import com.nort8985.buildvision.util.Text;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
@@ -93,7 +94,7 @@ public final class BuildVisionScreen extends BvScreen {
 		int barWidth = this.contentWidth();
 		graphics.fill(barX, barY, barX + barWidth, barY + 6, 0xFF2A3138);
 		graphics.fill(barX, barY, barX + (int) (barWidth * stats.percent() / 100.0F), barY + 6,
-				this.client().config().colorCorrect);
+				Colors.opaque(this.client().config().colorCorrect));
 		graphics.drawString(this.font, Text.tr("buildvision.label.progress", String.format("%.1f", stats.percent()),
 				stats.placed(), stats.total()), x, barY + 10, TEXT);
 		graphics.drawString(this.font, Text.tr("buildvision.label.missing", stats.missing(), stats.wrong(), stats.unknown()),
