@@ -54,7 +54,7 @@ sourceSets {
 	tools {
 		java.srcDir 'tools/java'
 		compileClasspath = sourceSets.main.compileClasspath
-		runtimeClasspath = sourceSets.main.compileClasspath
+		runtimeClasspath = output + sourceSets.main.compileClasspath
 	}
 }
 
