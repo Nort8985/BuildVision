@@ -75,6 +75,11 @@ public final class Colors {
 		}
 	}
 
+	/** Drops the alpha channel (used when a colour has to be written into a config file). */
+	public static int hexToRgb(int argb) {
+		return argb & 0xFFFFFF;
+	}
+
 	public static String toHex(int rgb) {
 		return String.format("#%06X", rgb & 0xFFFFFF);
 	}

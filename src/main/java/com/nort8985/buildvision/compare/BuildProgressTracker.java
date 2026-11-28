@@ -110,6 +110,14 @@ public final class BuildProgressTracker {
 		return BlockStatus.byId(this.statuses[index]);
 	}
 
+	/** Status for a flat local index; used by the renderer to avoid recomputing coordinates. */
+	public BlockStatus statusAtIndex(int index) {
+		if (this.statuses == null || index < 0 || index >= this.statuses.length) {
+			return BlockStatus.UNKNOWN;
+		}
+		return BlockStatus.byId(this.statuses[index]);
+	}
+
 	/** Scans up to {@code cellsPerTick} cells. Called once per client tick. */
 	public void tick(Level level, BlockPos playerPos) {
 		if (this.placement == null || this.statuses == null || level == null) {

@@ -22,8 +22,6 @@ public final class BuildVisionConfig {
 	public int maxBlocksPerFrame = 12000;
 	public boolean renderEnabled = true;
 	public boolean hideCorrectBlocks = false;
-	/** Draw a status coloured box around every ghost block. */
-	public boolean blockOutlines = false;
 
 	// ---- status colours (0xRRGGBB) ---------------------------------------
 	public int colorMissing = 0x7FD8FF;
@@ -47,8 +45,7 @@ public final class BuildVisionConfig {
 
 	// ---- placement -------------------------------------------------------
 	public boolean snapToGrid = true;
-	public int gridSize = 1;
-	public boolean autoAnchorToPlayer = false;
+	public int gridSize = 4;
 
 	// ---- scanning --------------------------------------------------------
 	/** Blocks compared against the world per client tick. */

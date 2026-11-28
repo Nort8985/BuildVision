@@ -11,9 +11,7 @@ public enum RenderMode {
 	/** Textured block model without status tint - all ghost blocks share one translucent colour. */
 	TEXTURED("textured"),
 	/** Cheap filled boxes, useful for very large schematics where per block models are too slow. */
-	BOX("box"),
-	/** Only the outline box of every block, no model and no fill. */
-	OUTLINE("outline");
+	BOX("box");
 
 	private final String id;
 
