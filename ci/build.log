@@ -2,55 +2,94 @@
 > Configure project :
 Fabric Loom: 1.19.6
 
-> Task :compileJava FAILED
-/home/runner/work/BuildVision/BuildVision/src/main/java/com/nort8985/buildvision/render/GhostBlockRenderer.java:231: error: incompatible types: possible lossy conversion from double to int
-				TransformMath.mirrorX(placement.mirrorOrDefault(), BlockIndex.sectionCenterX(key), sizeX),
-				                                                                            ^
-/home/runner/work/BuildVision/BuildVision/src/main/java/com/nort8985/buildvision/render/GhostBlockRenderer.java:232: error: incompatible types: possible lossy conversion from double to int
-				TransformMath.mirrorZ(placement.mirrorOrDefault(), BlockIndex.sectionCenterZ(key), sizeZ), sizeX, sizeZ) + 0.5D;
-				                                                                            ^
-/home/runner/work/BuildVision/BuildVision/src/main/java/com/nort8985/buildvision/render/GhostBlockRenderer.java:241: error: incompatible types: possible lossy conversion from double to int
-				TransformMath.mirrorX(placement.mirrorOrDefault(), BlockIndex.sectionCenterX(key), sizeX),
-				                                                                            ^
-/home/runner/work/BuildVision/BuildVision/src/main/java/com/nort8985/buildvision/render/GhostBlockRenderer.java:242: error: incompatible types: possible lossy conversion from double to int
-				TransformMath.mirrorZ(placement.mirrorOrDefault(), BlockIndex.sectionCenterZ(key), sizeZ), sizeX, sizeZ) + 0.5D;
-				                                                                            ^
+> Task :compileJava
 Note: /home/runner/work/BuildVision/BuildVision/src/main/java/com/nort8985/buildvision/compare/BuildProgressTracker.java uses or overrides a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
-Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
-4 errors
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1795866335237.json
+
+> Task :processResources
+> Task :classes
+> Task :jar
+> Task :processIncludeJars
+> Task :sourcesJar
+> Task :compileTestJava
+> Task :processTestResources NO-SOURCE
+> Task :testClasses
+> Task :remapJar
+> Task :remapSourcesJar
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.joml.MemUtil$MemUtilUnsafe (file:/home/runner/.gradle/caches/modules-2/files-2.1/org.joml/joml/1.10.8/fc0a71dad90a2cf41d82a76156a0e700af8e4f8d/joml-1.10.8.jar)
+WARNING: Please consider reporting this to the maintainers of class org.joml.MemUtil$MemUtilUnsafe
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+
+> Task :test
+
+PaletteTest > defaultsNamespaceToMinecraft() PASSED
+
+PaletteTest > airIsAir() PASSED
+
+PaletteTest > legacyIdsMapToModernBlocks() PASSED
+
+PaletteTest > unknownPropertyIsIgnoredInsteadOfCrashing() PASSED
+
+PaletteTest > parsesNameAndProperties() PASSED
+
+PaletteTest > unknownBlockResolvesToNull() PASSED
+
+SchematicParsingTest > emptyFileIsRejected() PASSED
+
+SchematicParsingTest > readsSpongeSchematicWithPaletteAndVarInts() PASSED
+
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by com.sun.jna.Native in an unnamed module (file:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna/5.17.0/33d12735bef894440780fce64f9758d420c7bae2/jna-5.17.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+
+> Task :test FAILED
+
+SchematicParsingTest > corruptFileIsReportedNotThrown() PASSED
+
+SchematicParsingTest > legacyAddBlocksNibblesExtendTheId() PASSED
+
+SchematicParsingTest > readsLegacyMceditSchematic() PASSED
+
+SchematicParsingTest > litematicaHandlesFourBitPalettes() PASSED
+
+SchematicParsingTest > readsLitematicaFileWithBitPackedRegions() PASSED
+
+SchematicParsingTest > shippedExampleFilesLoad() FAILED
+    org.opentest4j.AssertionFailedError: examples/demo-house.schem wall ==> expected: <Block{minecraft:oak_planks}> but was: <Block{minecraft:air}>
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+        at app//org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+        at app//org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+        at app//org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
+        at app//com.nort8985.buildvision.SchematicParsingTest.shippedExampleFilesLoad(SchematicParsingTest.java:207)
+
+SchematicParsingTest > unknownExtensionIsRejectedWithReadableMessage() PASSED
+
+TransformMathTest > rotationIsBijectiveAndInvertible() PASSED
+
+TransformMathTest > mirroringIsItsOwnInverse() PASSED
+
+TransformMathTest > clockwiseRotationMatchesVanillaConvention() PASSED
+
+18 tests completed, 1 failed
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1795866455296.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/BuildVision/BuildVision/build/reports/problems/problems-report.html
 
 FAILURE: Build failed with an exception.
 
 * What went wrong:
-Execution failed for task ':compileJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
-> Compilation failed; see the compiler output below.
-  /home/runner/work/BuildVision/BuildVision/src/main/java/com/nort8985/buildvision/render/GhostBlockRenderer.java:231: error: incompatible types: possible lossy conversion from double to int
-  				TransformMath.mirrorX(placement.mirrorOrDefault(), BlockIndex.sectionCenterX(key), sizeX),
-  				                                                                            ^
-  /home/runner/work/BuildVision/BuildVision/src/main/java/com/nort8985/buildvision/render/GhostBlockRenderer.java:232: error: incompatible types: possible lossy conversion from double to int
-  				TransformMath.mirrorZ(placement.mirrorOrDefault(), BlockIndex.sectionCenterZ(key), sizeZ), sizeX, sizeZ) + 0.5D;
-  				                                                                            ^
-  /home/runner/work/BuildVision/BuildVision/src/main/java/com/nort8985/buildvision/render/GhostBlockRenderer.java:241: error: incompatible types: possible lossy conversion from double to int
-  				TransformMath.mirrorX(placement.mirrorOrDefault(), BlockIndex.sectionCenterX(key), sizeX),
-  				                                                                            ^
-  /home/runner/work/BuildVision/BuildVision/src/main/java/com/nort8985/buildvision/render/GhostBlockRenderer.java:242: error: incompatible types: possible lossy conversion from double to int
-  				TransformMath.mirrorZ(placement.mirrorOrDefault(), BlockIndex.sectionCenterZ(key), sizeZ), sizeX, sizeZ) + 0.5D;
-  				                                                                            ^
-  Note: /home/runner/work/BuildVision/BuildVision/src/main/java/com/nort8985/buildvision/compare/BuildProgressTracker.java uses or overrides a deprecated API.
-  Note: Recompile with -Xlint:deprecation for details.
-  Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
-  4 errors
+Execution failed for task ':test'.
+> There were failing tests. See the report at: file:///home/runner/work/BuildVision/BuildVision/build/reports/tests/test/index.html
 
 * Try:
-> Check your code and dependencies to fix the compilation error(s)
 > Run with --scan to get full insights from a Build Scan (powered by Develocity).
 
 * Exception is:
-org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':compileJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
+org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':test'.
 	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.lambda$doExecute$1(DefaultTaskNodeExecutor.java:367)
 	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:288)
 	at org.gradle.api.internal.tasks.execution.DefaultTaskNodeExecutor.doExecute(DefaultTaskNodeExecutor.java:365)
@@ -79,57 +118,12 @@ org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':compile
 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:392)
 	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:65)
 	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
-Caused by: org.gradle.api.internal.tasks.compile.CompilationFailedException: Compilation failed; see the compiler output below.
-/home/runner/work/BuildVision/BuildVision/src/main/java/com/nort8985/buildvision/render/GhostBlockRenderer.java:231: error: incompatible types: possible lossy conversion from double to int
-				TransformMath.mirrorX(placement.mirrorOrDefault(), BlockIndex.sectionCenterX(key), sizeX),
-				                                                                            ^
-/home/runner/work/BuildVision/BuildVision/src/main/java/com/nort8985/buildvision/render/GhostBlockRenderer.java:232: error: incompatible types: possible lossy conversion from double to int
-				TransformMath.mirrorZ(placement.mirrorOrDefault(), BlockIndex.sectionCenterZ(key), sizeZ), sizeX, sizeZ) + 0.5D;
-				                                                                            ^
-/home/runner/work/BuildVision/BuildVision/src/main/java/com/nort8985/buildvision/render/GhostBlockRenderer.java:241: error: incompatible types: possible lossy conversion from double to int
-				TransformMath.mirrorX(placement.mirrorOrDefault(), BlockIndex.sectionCenterX(key), sizeX),
-				                                                                            ^
-/home/runner/work/BuildVision/BuildVision/src/main/java/com/nort8985/buildvision/render/GhostBlockRenderer.java:242: error: incompatible types: possible lossy conversion from double to int
-				TransformMath.mirrorZ(placement.mirrorOrDefault(), BlockIndex.sectionCenterZ(key), sizeZ), sizeX, sizeZ) + 0.5D;
-				                                                                            ^
-Note: /home/runner/work/BuildVision/BuildVision/src/main/java/com/nort8985/buildvision/compare/BuildProgressTracker.java uses or overrides a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
-4 errors
-	at org.gradle.api.internal.tasks.compile.JdkJavaCompiler.execute(JdkJavaCompiler.java:88)
-	at org.gradle.api.internal.tasks.compile.JdkJavaCompiler.execute(JdkJavaCompiler.java:49)
-	at org.gradle.api.internal.tasks.compile.NormalizingJavaCompiler.delegateAndHandleErrors(NormalizingJavaCompiler.java:98)
-	at org.gradle.api.internal.tasks.compile.NormalizingJavaCompiler.execute(NormalizingJavaCompiler.java:52)
-	at org.gradle.api.internal.tasks.compile.NormalizingJavaCompiler.execute(NormalizingJavaCompiler.java:38)
-	at org.gradle.api.internal.tasks.compile.AnnotationProcessorDiscoveringCompiler.execute(AnnotationProcessorDiscoveringCompiler.java:52)
-	at org.gradle.api.internal.tasks.compile.AnnotationProcessorDiscoveringCompiler.execute(AnnotationProcessorDiscoveringCompiler.java:38)
-	at org.gradle.api.internal.tasks.compile.ModuleApplicationNameWritingCompiler.execute(ModuleApplicationNameWritingCompiler.java:46)
-	at org.gradle.api.internal.tasks.compile.ModuleApplicationNameWritingCompiler.execute(ModuleApplicationNameWritingCompiler.java:36)
-	at org.gradle.jvm.toolchain.internal.DefaultToolchainJavaCompiler.execute(DefaultToolchainJavaCompiler.java:57)
-	at org.gradle.api.tasks.compile.JavaCompile.lambda$createToolchainCompiler$0(JavaCompile.java:213)
-	at org.gradle.api.internal.tasks.compile.CleaningJavaCompiler.execute(CleaningJavaCompiler.java:53)
-	at org.gradle.api.internal.tasks.compile.incremental.IncrementalCompilerFactory.lambda$createRebuildAllCompiler$0(IncrementalCompilerFactory.java:55)
-	at org.gradle.api.internal.tasks.compile.incremental.SelectiveCompiler.execute(SelectiveCompiler.java:70)
-	at org.gradle.api.internal.tasks.compile.incremental.SelectiveCompiler.execute(SelectiveCompiler.java:44)
-	at org.gradle.api.internal.tasks.compile.incremental.IncrementalResultStoringCompiler.execute(IncrementalResultStoringCompiler.java:66)
-	at org.gradle.api.internal.tasks.compile.incremental.IncrementalResultStoringCompiler.execute(IncrementalResultStoringCompiler.java:52)
-	at org.gradle.api.internal.tasks.compile.CompileJavaBuildOperationReportingCompiler$CompileOperation.call(CompileJavaBuildOperationReportingCompiler.java:78)
-	at org.gradle.api.internal.tasks.compile.CompileJavaBuildOperationReportingCompiler$CompileOperation.call(CompileJavaBuildOperationReportingCompiler.java:52)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
-	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
-	at org.gradle.api.internal.tasks.compile.CompileJavaBuildOperationReportingCompiler.execute(CompileJavaBuildOperationReportingCompiler.java:49)
-	at org.gradle.api.tasks.compile.JavaCompile.performCompilation(JavaCompile.java:231)
-	at org.gradle.api.tasks.compile.JavaCompile.performIncrementalCompilation(JavaCompile.java:172)
-	at org.gradle.api.tasks.compile.JavaCompile.compile(JavaCompile.java:157)
+Caused by: org.gradle.api.internal.exceptions.MarkedVerificationException: There were failing tests. See the report at: file:///home/runner/work/BuildVision/BuildVision/build/reports/tests/test/index.html
+	at org.gradle.api.tasks.testing.AbstractTestTask.executeTests(AbstractTestTask.java:637)
+	at org.gradle.api.tasks.testing.Test.executeTests(Test.java:778)
 	at org.gradle.internal.reflect.JavaMethod.invoke(JavaMethod.java:125)
-	at org.gradle.api.internal.project.taskfactory.IncrementalTaskAction.doExecute(IncrementalTaskAction.java:45)
+	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.doExecute(StandardTaskAction.java:58)
 	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:51)
-	at org.gradle.api.internal.project.taskfactory.IncrementalTaskAction.execute(IncrementalTaskAction.java:26)
 	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:29)
 	at org.gradle.api.internal.tasks.execution.TaskExecution$3.run(TaskExecution.java:268)
 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:30)
@@ -235,7 +229,17 @@ Note: Some messages have been simplified; recompile with -Xdiags:verbose to get 
 	... 25 more
 
 
-BUILD FAILED in 2s
-1 actionable task: 1 executed
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 17s
+9 actionable tasks: 9 executed
 --- build/libs ---
-ls: cannot access 'build/libs': No such file or directory
+total 244
+drwxr-xr-x  2 runner runner   4096 Nov 28 11:47 .
+drwxr-xr-x 12 runner runner   4096 Nov 28 11:47 ..
+-rw-r--r--  1 runner runner  82312 Nov 28 11:47 buildvision-1.0.0-sources.jar
+-rw-r--r--  1 runner runner 153022 Nov 28 11:47 buildvision-1.0.0.jar
