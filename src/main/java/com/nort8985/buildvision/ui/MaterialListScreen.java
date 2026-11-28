@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Locale;
 
 import com.nort8985.buildvision.helper.MaterialEntry;
+import com.nort8985.buildvision.util.Colors;
 import com.nort8985.buildvision.util.Text;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -120,7 +121,8 @@ public final class MaterialListScreen extends BvScreen {
 			graphics.drawString(this.font, entry.displayName(), textX, rowY + 4, TEXT);
 			String counts = Text.tr("buildvision.label.material_counts", entry.needed(), entry.have(), entry.missing()).getString();
 			graphics.drawString(this.font, counts, x + this.contentWidth() - this.font.width(counts) - 4, rowY + 4,
-					entry.missing() > 0 ? this.client().config().colorMissing : this.client().config().colorCorrect);
+					Colors.opaque(entry.missing() > 0 ? this.client().config().colorMissing
+							: this.client().config().colorCorrect));
 		}
 	}
 }
