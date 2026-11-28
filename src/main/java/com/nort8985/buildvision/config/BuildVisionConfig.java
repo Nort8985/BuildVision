@@ -19,7 +19,7 @@ public final class BuildVisionConfig {
 	/** Maximum distance (in blocks) at which ghost blocks are drawn. */
 	public int renderDistance = 96;
 	/** Hard per frame budget so huge schematics can never tank the frame rate. */
-	public int maxBlocksPerFrame = 12000;
+	public int maxBlocksPerFrame = 6000;
 	public boolean renderEnabled = true;
 	public boolean hideCorrectBlocks = false;
 

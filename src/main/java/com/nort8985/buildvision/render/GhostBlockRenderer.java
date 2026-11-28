@@ -1,5 +1,7 @@
 package com.nort8985.buildvision.render;
 
+import java.util.Arrays;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.nort8985.buildvision.config.BuildVisionConfig;
@@ -51,6 +53,8 @@ public final class GhostBlockRenderer {
 	private BlockIndex index;
 	private Schematic indexedSchematic;
 	private int lastRenderedCount;
+	/** reused scratch buffer holding (quantised distance << 32 | section) so near sections are drawn first */
+	private long[] sectionOrder = new long[0];
 
 	public GhostBlockRenderer(ConfigManager configManager, PlacementManager placementManager, BuildProgressTracker tracker,
 			RenderFilter filter) {
@@ -124,27 +128,33 @@ public final class GhostBlockRenderer {
 		this.ghostBuffers.begin(consumers, config.colorMissing, tintStrength, config.ghostAlpha);
 
 		int sectionCount = this.index.sectionCount();
-		outer:
+		if (this.sectionOrder.length < sectionCount) {
+			this.sectionOrder = new long[sectionCount];
+		}
+		int ordered = 0;
 		for (int section = 0; section < sectionCount; section++) {
 			long key = this.index.sectionKey(section);
-			double centerX = BlockIndex.sectionCenterX(key);
-			double centerY = BlockIndex.sectionCenterY(key);
-			double centerZ = BlockIndex.sectionCenterZ(key);
-
-			int mx = TransformMath.mirrorX(mirror, (int) centerX, sizeX);
-			int mz = TransformMath.mirrorZ(mirror, (int) centerZ, sizeZ);
-			double worldX = originX + TransformMath.rotateX(rotation, mx, mz, sizeX, sizeZ) + 0.5D;
-			double worldY = originY + centerY;
-			double worldZ = originZ + TransformMath.rotateZ(rotation, mx, mz, sizeX, sizeZ) + 0.5D;
-
-			double dx = worldX - cameraPos.x;
-			double dy = worldY - cameraPos.y;
-			double dz = worldZ - cameraPos.z;
+			double dx = sectionWorldX(key, placement, sizeX, sizeZ) - cameraPos.x;
+			double dy = sectionWorldY(key, placement) - cameraPos.y;
+			double dz = sectionWorldZ(key, placement, sizeX, sizeZ) - cameraPos.z;
 			if (dx * dx + dy * dy + dz * dz > sectionRadiusSq) {
 				continue;
 			}
-			// cheap back face rejection: whole sections behind the camera cannot be visible
-			if (dx * forward.x() + dy * forward.y() + dz * forward.z() < -14.0D) {
+			// nearest sections first, so the frame budget postpones the far ones instead of the near ones
+			this.sectionOrder[ordered++] = ((long) (Math.sqrt(dx * dx + dy * dy + dz * dz) * 8.0D) << 32) | section;
+		}
+		Arrays.sort(this.sectionOrder, 0, ordered);
+
+		for (int order = 0; order < ordered; order++) {
+			int section = (int) (this.sectionOrder[order] & 0xFFFFFFFFL);
+			long key = this.index.sectionKey(section);
+			double dx = sectionWorldX(key, placement, sizeX, sizeZ) - cameraPos.x;
+			double dy = sectionWorldY(key, placement) - cameraPos.y;
+			double dz = sectionWorldZ(key, placement, sizeX, sizeZ) - cameraPos.z;
+
+			// cheap back face rejection: whole sections behind the camera cannot be visible. The margin keeps
+			// blocks that are just behind the view plane but still project into the frustum at the screen edge.
+			if (dx * forward.x() + dy * forward.y() + dz * forward.z() < -3.0D) {
 				continue;
 			}
 
@@ -185,9 +195,6 @@ public final class GhostBlockRenderer {
 				if (bx * bx + by * by + bz * bz > maxDistanceSq) {
 					continue;
 				}
-				if (bx * forward.x() + by * forward.y() + bz * forward.z() < 0.0D) {
-					continue;
-				}
 
 				int color = config.colorFor(status);
 				if (mode == RenderMode.BOX) {
@@ -206,7 +213,10 @@ public final class GhostBlockRenderer {
 				}
 
 				if (++rendered >= budget) {
-					break outer;
+					matrices.popPose();
+					this.ghostBuffers.end();
+					this.lastRenderedCount = rendered;
+					return;
 				}
 			}
 		}
@@ -214,5 +224,21 @@ public final class GhostBlockRenderer {
 		matrices.popPose();
 		this.ghostBuffers.end();
 		this.lastRenderedCount = rendered;
+	}
+
+	private static double sectionWorldX(long key, SchematicPlacement placement, int sizeX, int sizeZ) {
+		return placement.minX() + TransformMath.rotateX(placement.rotation(),
+				TransformMath.mirrorX(placement.mirrorOrDefault(), BlockIndex.sectionCenterX(key), sizeX),
+				TransformMath.mirrorZ(placement.mirrorOrDefault(), BlockIndex.sectionCenterZ(key), sizeZ), sizeX, sizeZ) + 0.5D;
+	}
+
+	private static double sectionWorldY(long key, SchematicPlacement placement) {
+		return placement.minY() + BlockIndex.sectionCenterY(key);
+	}
+
+	private static double sectionWorldZ(long key, SchematicPlacement placement, int sizeX, int sizeZ) {
+		return placement.minZ() + TransformMath.rotateZ(placement.rotation(),
+				TransformMath.mirrorX(placement.mirrorOrDefault(), BlockIndex.sectionCenterX(key), sizeX),
+				TransformMath.mirrorZ(placement.mirrorOrDefault(), BlockIndex.sectionCenterZ(key), sizeZ), sizeX, sizeZ) + 0.5D;
 	}
 }

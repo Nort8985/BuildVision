@@ -194,9 +194,13 @@ class SchematicParsingTest {
 			assertEquals(9, loaded.sizeZ(), name);
 			assertTrue(loaded.blockCount() > 150, name + " only has " + loaded.blockCount() + " blocks");
 			int air = 0;
-			for (int i = 0; i < loaded.paletteSize(); i++) {
-				if (loaded.isAirPalette(i)) {
-					air += loaded.paletteCount(i);
+			for (int y = 0; y < loaded.sizeY(); y++) {
+				for (int z = 0; z < loaded.sizeZ(); z++) {
+					for (int x = 0; x < loaded.sizeX(); x++) {
+						if (loaded.isAir(x, y, z)) {
+							air++;
+						}
+					}
 				}
 			}
 			assertEquals(loaded.volume(), loaded.blockCount() + air, name + " palette counts must add up");
