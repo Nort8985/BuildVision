@@ -1,211 +1,233 @@
 # BuildVision
 
-A client-side building assistant for **Minecraft 1.21.11 (Fabric)**. It loads a schematic file and projects it into
-the world as semi-transparent **ghost blocks**, then tracks how much of it you have actually built — block by block,
-in real time.
+**Русский** · [English](README.en.md)
 
-BuildVision **never places, breaks or modifies blocks**. It only reads the world around you on the client, so it works
-in singleplayer and on any multiplayer server where the server does not have the mod installed.
+Клиентский мод-помощник для строительства по схемам для **Minecraft 1.21.11 (Fabric)**. Загружает файл схемы и
+показывает его в мире как полупрозрачные **блоки-призраки**, а затем в реальном времени считает, сколько из схемы
+уже построено — блок за блоком.
+
+BuildVision **никогда не ставит, не ломает и не изменяет блоки**. Он только читает мир на клиенте, поэтому работает
+в одиночной игре и на любом сервере, где мод **не** установлен.
 
 ---
 
-## Features
+## Возможности
 
-### Schematic loading
-| Format | Extension | Notes |
+### Загрузка схем
+
+| Формат | Расширение | Что поддерживается |
 | --- | --- | --- |
-| Sponge schematic | `.schem` | versions 1–3, `Blocks.Palette` + var-int `BlockData`, legacy `Palette`/`BlockData`, list style palettes |
-| MCEdit schematic | `.schematic` | modern palette/var-int dialect **and** the classic `Blocks`/`Data`/`AddBlocks` dialect |
-| Litematica | `.litematic` | multi-region files, negative region sizes, bit-packed `BlockStates` (2–32 bits per entry) |
+| Sponge schematic | `.schem` | версии 1–3, `Blocks.Palette` + var-int `BlockData`, старый диалект `Palette`/`BlockData`, палитры-списки |
+| MCEdit schematic | `.schematic` | современный палитровый/var-int диалект **и** классический `Blocks`/`Data`/`AddBlocks` |
+| Litematica | `.litematic` | файлы из нескольких регионов, отрицательные размеры регионов, упакованные `BlockStates` (2–32 бита на запись) |
 
-* Full **block states** are preserved: `minecraft:oak_stairs[facing=east,half=top,shape=straight]` keeps its
-  orientation, slabs keep their type, logs keep their axis, etc.
-* Unknown / modded blocks are kept as *unknown* (yellow) instead of silently becoming air or stone, so nothing is
-  hidden from you.
-* Corrupt, truncated or unsupported files produce a readable chat error; the mod never crashes and never swallows the
-  reason. Files bigger than 512 MiB, or schematics larger than 33.5 million cells, are rejected with a clear message.
-* All disk I/O happens off the render thread; world access always happens on the client thread.
+* **Block states** сохраняются полностью: `minecraft:oak_stairs[facing=east,half=top,shape=straight]` остаётся
+  повёрнутой лестницей, плиты сохраняют тип, брёвна — ось и т. д.
+* Неизвестные/модовые блоки остаются *неизвестными* (жёлтыми), а не превращаются молча в воздух или камень — ничего
+  не скрывается.
+* Повреждённые, обрезанные и неподдерживаемые файлы дают понятное сообщение в чате; мод не падает и не «проглатывает»
+  причину. Файлы больше 512 МиБ и схемы больше 33,5 млн клеток отклоняются с внятным текстом.
+* Вся работа с диском идёт вне потока отрисовки, к миру мод обращается только из клиентского потока.
 
-### Ghost rendering
-* Ghost blocks use the real baked block models, so shapes are exact — stairs, fences, torches and doors look right.
-* **No BlockEntities are created.** The ghosts are plain geometry written into one translucent render buffer.
-* Status colours (configurable): green = correct, red = wrong block, white/cyan = still to place, yellow = unknown.
-* Transparency, tint strength, render distance, per-frame budget and per-status visibility are configurable.
-* Three render modes: `TINTED` (models + colour), `TEXTURED` (models, no colour), `BOX` (cheap boxes for huge builds).
-* View-frustum + distance culling, nearest-first section ordering, per-rotation/mirror palette cache, hard frame budget.
+### Отрисовка призраков
 
-### Progress tracking
-For every non-air cell the mod compares the schematic with the world: `CORRECT`, `WRONG_BLOCK`, `WRONG_STATE`,
-`MISSING` or `UNKNOWN`. The scan is budgeted per tick (default 8192 cells/tick) so even million-block schematics never
-stall the game, and all statistics update live.
+* Призраки используют **настоящие запечённые модели** Minecraft, поэтому формы точные — лестницы, заборы, факелы и
+  двери выглядят так, как должны.
+* **BlockEntity не создаются.** Призраки — это обычная геометрия, записанная в один полупрозрачный буфер отрисовки.
+* Цвета статусов (настраиваются): зелёный — правильно, красный — неправильный блок, белый/голубой — ещё не поставлено,
+  жёлтый — неизвестно.
+* Настраиваются прозрачность, сила тонирования, дистанция отрисовки, бюджет блоков на кадр и видимость каждого статуса.
+* Три режима отрисовки: `TINTED` (модели + цвет), `TEXTURED` (модели без цвета), `BOX` (дешёвые коробки для огромных схем).
+* Отсечение по фрустуму и дистанции, порядок секций «ближние первыми», кэш палитры на поворот/зеркало, жёсткий бюджет
+  на кадр.
 
-### Build helper
-* Highlights the next block to place with a soft glow box.
-* Shows distance to that block and which block is required.
-* Material list: how many of each block are still needed, how many you already carry, how many are missing.
-* Click any material row to hide/show that block type in the world; filter by status; hide correctly placed blocks.
+### Подсчёт прогресса
 
-### GUI (Minecraft styled, scalable)
-Main menu (status, dimensions, progress bar, buttons) → schematic browser (folder navigation, search path, paging) →
-loaded schematic list → position control (X/Y/Z move, rotate, mirror, snap, anchor to player, reset) → display
-settings (transparency, tint, distance, budget, grid, colours, filters) → material list.
+Для каждой не-воздушной клетки мод сравнивает схему с миром: `CORRECT` (правильно), `WRONG_BLOCK` (не тот блок),
+`WRONG_STATE` (тот блок, но другое состояние), `MISSING` (нужно поставить) или `UNKNOWN` (чанк не загружен).
+Сканирование идёт с бюджетом на тик (по умолчанию 8192 клетки/тик), поэтому даже схемы на миллион блоков не подвешивают
+игру, а статистика обновляется в реальном времени.
 
-### Position control
-Move on X/Y/Z, rotate clockwise/counter-clockwise in 90° steps, mirror on X or Z, change the anchor, snap to the block
-grid, reset under the player. Everything is available both as hotkeys and in the GUI.
+### Помощник
 
----
+* Подсвечивает следующий блок, который нужно поставить, мягкой светящейся рамкой.
+* Показывает расстояние до этого блока и какой именно блок нужен.
+* Список материалов: сколько каждого блока ещё нужно, сколько уже есть в инвентаре, сколько не хватает.
+* Клик по строке материала скрывает/показывает этот тип блока в мире; фильтр по статусам; скрытие правильно
+  поставленных блоков.
 
-## Installation
+### GUI (в стиле Minecraft, масштабируется)
 
-1. Install **Fabric Loader 0.20.1+** for Minecraft **1.21.11**.
-2. Put into your `mods` folder:
-   * `buildvision-1.0.0.jar` (this mod)
-   * `fabric-api-0.141.6+1.21.11.jar` or newer for 1.21.11 ([Fabric API](https://modrinth.com/mod/fabric-api))
-3. Launch the game. BuildVision is client-only — do **not** install it on the server.
+Главное меню (статус, размеры, полоса прогресса, кнопки) → браузер схем (навигация по папкам, поле пути, страницы) →
+список загруженных схем → управление положением (сдвиг X/Y/Z, поворот, зеркало, сетка, привязка к игроку, сброс) →
+настройки отображения (прозрачность, тонирование, дистанция, бюджет, сетка, цвета, фильтры) → список материалов.
 
-Requires Java 21+. Minecraft 1.21.11 only (the mod targets the current rendering and NBT APIs).
+### Управление положением
 
-### Schematic folder
-On first start the mod creates `<game directory>/schematics`. Drop your `.schem`, `.schematic` and `.litematic` files
-there and open them from the in-game browser. The folder name is configurable (`schematicFolder`), and the browser can
-also load any absolute path you type into its path field.
-
-Two ready-made examples live in [`examples/`](examples) — copy them into your schematic folder to try the mod
-immediately (`demo-house.schem` and the equivalent legacy `demo-house-legacy.schematic`).
+Сдвиг по X/Y/Z, поворот по/против часовой на 90°, зеркало по X или Z, смена точки привязки, привязка к сетке блоков,
+сброс под игроком. Всё доступно и горячими клавишами, и в GUI.
 
 ---
 
-## Controls
+## Установка
 
-Every key can be rebound in *Options → Controls → Key Binds* under the **BuildVision** category.
+1. Установите **Fabric Loader 0.20.1+** для Minecraft **1.21.11**.
+2. Положите в папку `mods`:
+   * `buildvision-1.0.0.jar` (этот мод — лежит в [`dist/`](dist/buildvision-1.0.0.jar) и в
+     [релизах](https://github.com/Nort8985/BuildVision/releases));
+   * `fabric-api-0.141.6+1.21.11.jar` или новее для 1.21.11 ([Fabric API](https://modrinth.com/mod/fabric-api)).
+3. Запустите игру. BuildVision клиентский — на сервер его ставить **не нужно**.
 
-| Action | Default key |
+Нужна Java 21+. Поддерживается только Minecraft 1.21.11 (мод использует актуальные API отрисовки и NBT).
+
+### Папка схем
+
+При первом запуске мод создаёт `<папка игры>/schematics`. Складывайте туда `.schem`, `.schematic` и `.litematic` и
+открывайте их из встроенного браузера. Имя папки настраивается (`schematicFolder`), а браузер умеет загружать и
+любой абсолютный путь, введённый в поле пути.
+
+Два готовых примера лежат в [`examples/`](examples) — скопируйте их в папку схем, чтобы сразу попробовать мод
+(`demo-house.schem` и эквивалентный старый `demo-house-legacy.schematic`).
+
+---
+
+## Управление
+
+Любую клавишу можно переназначить в *Настройки → Управление → Клавиши* в категории **BuildVision**.
+
+| Действие | Клавиша по умолчанию |
 | --- | --- |
-| Open BuildVision | `B` |
-| Show / hide ghosts | `H` |
-| Rotate 90° clockwise | `R` |
-| Rotate 90° counter-clockwise | `T` |
-| Cycle mirror (none → X → Z) | `M` |
-| Move −X / +X | `←` / `→` |
-| Move −Z / +Z | `↑` / `↓` |
-| Move −Y / +Y | `Page Down` / `Page Up` |
-| Cycle render mode | `O` |
-| Toggle highlight | `L` |
-| Toggle overlay | `U` |
-| Reset position under player | `Numpad 0` |
+| Открыть BuildVision | `B` |
+| Показать / скрыть призраков | `H` |
+| Повернуть на 90° по часовой | `R` |
+| Повернуть на 90° против часовой | `T` |
+| Цикл зеркала (нет → X → Z) | `M` |
+| Сдвиг −X / +X | `←` / `→` |
+| Сдвиг −Z / +Z | `↑` / `↓` |
+| Сдвиг −Y / +Y | `Page Down` / `Page Up` |
+| Сменить режим отрисовки | `O` |
+| Вкл/выкл подсветку | `L` |
+| Вкл/выкл оверлей | `U` |
+| Сброс позиции под игроком | `Numpad 0` |
 
-Schematic moves are relative to the world axes; hold the key to move continuously.
+Сдвиг схемы выполняется по осям мира; удерживайте клавишу, чтобы двигать непрерывно.
 
-## Commands
+## Команды
 
-Client-side, so they work on any server (`/buildvision` requires no permissions):
+Команды клиентские, поэтому работают на любом сервере (`/buildvision` не требует прав):
 
 ```
-/buildvision load <path>       load a schematic (relative to the schematic folder or absolute)
-/buildvision list              list loaded schematics
-/buildvision toggle            show/hide the active schematic
-/buildvision rotate <degrees>  rotate by 90/180/270
-/buildvision mirror <x|z|none> mirror the placement
+/buildvision load <путь>       загрузить схему (относительно папки схем или абсолютный путь)
+/buildvision list              список загруженных схем
+/buildvision toggle            показать/скрыть активную схему
+/buildvision rotate <градусы>  поворот на 90/180/270
+/buildvision mirror <x|z|none> зеркало
 /buildvision move <dx> <dy> <dz>
 ```
 
-## Configuration
+## Настройки
 
-`config/buildvision.json` is written on first launch. Everything can also be changed in the GUI.
+Файл `config/buildvision.json` создаётся при первом запуске. Всё можно менять и в GUI.
 
-| Option | Default | Meaning |
+| Параметр | По умолчанию | Значение |
 | --- | --- | --- |
-| `renderEnabled` | `true` | master switch for ghost rendering |
-| `renderMode` | `TINTED` | `TINTED`, `TEXTURED` or `BOX` |
-| `ghostAlpha` | `0.45` | ghost transparency |
-| `tintStrength` | `0.65` | how strongly the status colour replaces the texture |
-| `renderDistance` | `96` | maximum distance (blocks) at which ghosts are drawn |
-| `maxBlocksPerFrame` | `6000` | hard per-frame budget |
-| `hideCorrectBlocks` | `false` | hide blocks that are already correct |
-| `colorMissing` | `0x7FD8FF` | colour of blocks still to place |
-| `colorCorrect` | `0x35D96B` | colour of correctly placed blocks |
-| `colorWrong` | `0xFF4D4D` | colour of wrong blocks/states |
-| `colorUnknown` | `0xFFD24A` | colour of unknown/undeterminable cells |
-| `colorHighlight` | `0xFFF2A0` | colour of the next-block highlight |
-| `highlightEnabled` | `true` | enable the highlight box |
-| `showTargetDistance` | `true` | show the distance to the next block |
-| `helperRadius` | `24` | radius searched for the next block to place |
-| `overlayEnabled` | `true` | Build overlay (HUD) |
-| `overlayCompact` | `false` | compact overlay layout |
-| `overlayX`, `overlayY` | `6`, `6` | overlay position |
-| `overlayMaterialLines` | `3` | material lines in the overlay |
-| `snapToGrid` | `true` | allow the “Snap to grid” button |
-| `gridSize` | `4` | grid step used by “snap to grid” |
-| `scanBudgetPerTick` | `8192` | cells compared with the world per tick |
-| `schematicFolder` | `schematics` | folder scanned by the browser |
-| `chatFeedback` | `true` | print status messages in chat |
+| `renderEnabled` | `true` | главный выключатель отрисовки призраков |
+| `renderMode` | `TINTED` | `TINTED`, `TEXTURED` или `BOX` |
+| `ghostAlpha` | `0.45` | прозрачность призраков |
+| `tintStrength` | `0.65` | насколько сильно цвет статуса перекрывает текстуру |
+| `renderDistance` | `96` | максимальная дистанция (в блоках), на которой видны призраки |
+| `maxBlocksPerFrame` | `6000` | жёсткий бюджет блоков на кадр |
+| `hideCorrectBlocks` | `false` | скрывать уже правильно поставленные блоки |
+| `colorMissing` | `0x7FD8FF` | цвет блоков, которые ещё нужно поставить |
+| `colorCorrect` | `0x35D96B` | цвет правильно поставленных блоков |
+| `colorWrong` | `0xFF4D4D` | цвет неправильных блоков/состояний |
+| `colorUnknown` | `0xFFD24A` | цвет неизвестных/неопределяемых клеток |
+| `colorHighlight` | `0xFFF2A0` | цвет подсветки следующего блока |
+| `highlightEnabled` | `true` | включить подсветку |
+| `showTargetDistance` | `true` | показывать расстояние до следующего блока |
+| `helperRadius` | `24` | радиус поиска следующего блока |
+| `overlayEnabled` | `true` | оверлей (HUD) |
+| `overlayCompact` | `false` | компактный вид оверлея |
+| `overlayX`, `overlayY` | `6`, `6` | положение оверлея |
+| `overlayMaterialLines` | `3` | сколько строк материалов показывать в оверлее |
+| `snapToGrid` | `true` | разрешить кнопку «Привязать к сетке» |
+| `gridSize` | `4` | шаг сетки для привязки |
+| `scanBudgetPerTick` | `8192` | сколько клеток сравнивать с миром за тик |
+| `schematicFolder` | `schematics` | папка, которую сканирует браузер |
+| `chatFeedback` | `true` | печатать сообщения о состоянии в чат |
 
 ---
 
-## Building from source
+## Сборка из исходников
 
 ```bash
 ./gradlew build          # -> build/libs/buildvision-1.0.0.jar
-./gradlew test           # parser, transform and palette unit tests
-./gradlew runClient      # dev client (needs a full JDK 25 to run Loom 1.19)
+./gradlew test           # тесты парсеров, трансформаций и палитры
+./gradlew runClient      # dev-клиент (для запуска Loom 1.19 нужен полный JDK 25)
 ```
 
-The build script uses [fabric-loom-remap](https://github.com/FabricMC/fabric-loom) `1.19-SNAPSHOT`, Minecraft `1.21.11`,
-Fabric Loader `0.20.1` and Fabric API `0.141.6+1.21.11`. Loom 1.19 needs **JDK 25** to run Gradle; the produced jar
-targets Java 21+ just like vanilla 1.21.11.
+Сборка использует [fabric-loom-remap](https://github.com/FabricMC/fabric-loom) `1.19-SNAPSHOT`, Minecraft `1.21.11`,
+Fabric Loader `0.20.1` и Fabric API `0.141.6+1.21.11`. Для запуска Gradle с Loom 1.19 нужен **JDK 25**; сам jar
+нацелен на Java 21+, как и ванильный 1.21.11.
 
-CI (`.github/workflows/build.yml`) builds and tests the mod on every push and uploads both the jar artifact and a
-`dist/` copy; it also dumps the Minecraft/Fabric API surface to `ci/api.txt` so API usage can be verified.
+CI (`.github/workflows/build.yml`) собирает и тестирует мод на каждый push и загружает jar артефактом, а также
+сохраняет копию в `dist/`; кроме того он выгружает поверхность API Minecraft/Fabric в `ci/api.txt`, чтобы можно было
+проверять использование API. Релиз с прикреплённым jar публикуется workflow `.github/workflows/release.yml` по тегу `v*`.
 
-## Architecture
+## Архитектура
 
 ```
-BuildVisionClient          entrypoint: config, wiring, event registration
-├── ConfigManager          JSON config, save/load, change notification
-├── SchematicManager       folder scanning, async loading, loaded schematic registry
-│   ├── SchematicLoader    file checks, gzip sniffing, NBT reading, error reporting
+BuildVisionClient          точка входа: конфиг, связывание компонентов, регистрация событий
+├── ConfigManager          JSON-конфиг, сохранение/загрузка, уведомления об изменениях
+├── SchematicManager       сканирование папки, асинхронная загрузка, реестр загруженных схем
+│   ├── SchematicLoader    проверки файла, определение gzip, чтение NBT, сообщения об ошибках
 │   └── SchematicParser    SPI  ── SpongeSchematicParser
 │                                ── MceditSchematicParser
 │                                ── LitematicaSchematicParser
-├── Schematic              immutable palette model (short[] indices, index 0 = air)
-├── PlacementManager       origin, rotation, mirror, snapping, change listeners
-│   └── SchematicPlacement  transform math, transformed palette cache
-├── BuildProgressTracker   budgeted world scan → per-cell BlockStatus + statistics
-│   └── BlockComparator    state comparison rules
-├── BuildHelper            nearest next block, cached material list
-├── GhostBlockRenderer     BlockIndex-driven ghost geometry (no BlockEntities)
-│   ├── BlockIndex         16³ sections, CSR cell layout, nearest-first traversal
-│   ├── GhostBufferSource  single translucent block-atlas buffer + tint consumer
-│   └── HighlightRenderer  next-block glow box
-├── RenderFilter           per-status and per-block visibility, shared by renderer and GUI
-├── BuildOverlay           HUD element
-├── BuildVisionScreen      GUI screens (browser, list, placement, settings, colours, materials)
-├── KeyBindings            rebindable key mappings
+├── Schematic              неизменяемая модель палитры (short[] индексов, индекс 0 = воздух)
+├── PlacementManager       origin, поворот, зеркало, привязки, слушатели изменений
+│   └── SchematicPlacement  математика трансформаций, кэш трансформированной палитры
+├── BuildProgressTracker   бюджетное сканирование мира → BlockStatus по клеткам + статистика
+│   └── BlockComparator    правила сравнения состояний
+├── BuildHelper            ближайший следующий блок, кэшированный список материалов
+├── GhostBlockRenderer     геометрия призраков по BlockIndex (без BlockEntity)
+│   ├── BlockIndex         секции 16³, CSR-раскладка клеток, обход «ближние первыми»
+│   ├── GhostBufferSource  один полупрозрачный буфер блочного атласа + consumer для тонирования
+│   └── HighlightRenderer  рамка подсветки следующего блока
+├── RenderFilter           видимость по статусам и по блокам, общая для рендерера и GUI
+├── BuildOverlay           элемент HUD
+├── BuildVisionScreen      экраны GUI (браузер, список, положение, настройки, цвета, материалы)
+├── KeyBindings            переназначаемые клавиши
 └── BuildVisionCommand     /buildvision
 ```
 
-**Adding a new format** requires no changes to the core: implement `SchematicParser`
-(`id()`, `displayName()`, `extensions()`, `matches(fileName, root)`, `parse(path, tag)`) and add it to
-`SchematicParsers.ALL`. Parsers only build a `Schematic` through `Schematic.Builder`, so rendering, comparison,
-the helper and the GUI pick it up automatically.
+**Добавление нового формата** не требует изменений в ядре: реализуйте `SchematicParser`
+(`id()`, `displayName()`, `extensions()`, `matches(fileName, root)`, `parse(path, tag)`) и добавьте его в
+`SchematicParsers.ALL`. Парсеры строят `Schematic` только через `Schematic.Builder`, поэтому отрисовка, сравнение,
+помощник и GUI подхватывают формат автоматически.
 
-### Performance notes
-* Model baking belongs to vanilla; we only emit geometry, so models are never rebuilt.
-* Block states are transformed once per rotation/mirror into a cached palette array.
-* `BlockIndex` stores non-air cells only, grouped in 16³ sections, so empty space costs nothing.
-* Sections are ordered by distance each frame, then rejected by distance and a dot-product back-face test.
-* A hard budget (`maxBlocksPerFrame`) bounds the cost; in `BOX` mode even a million-block schematic stays smooth.
-* The comparison scan runs in the client tick with a fixed budget; no world objects are touched from other threads.
+### Производительность
 
-## Troubleshooting
+* Запекание моделей — задача ванильного движка; мод только выдаёт геометрию, модели никогда не пересоздаются.
+* Состояния блоков трансформируются один раз на поворот/зеркало в кэшированный массив палитры.
+* `BlockIndex` хранит только не-воздушные клетки, сгруппированные в секции 16³, поэтому пустое пространство ничего не
+  стоит.
+* Каждый кадр секции сортируются по расстоянию, затем отсекаются по дистанции и тесту направления взгляда.
+* Жёсткий бюджет (`maxBlocksPerFrame`) ограничивает стоимость кадра; в режиме `BOX` даже схема на миллион блоков
+  остаётся плавной.
+* Сканирование для сравнения идёт в клиентском тике с фиксированным бюджетом; к мировым объектам никогда не
+  обращаются из других потоков.
 
-* **No ghosts visible** — press `H`, check *Settings → Show ghosts*, make sure the placement is inside your render
-  distance, and check that the schematic is selected in *Loaded schematics*.
-* **Ghosts are too dark/too bright** — lower `tintStrength` (or use `TEXTURED` mode) and adjust `ghostAlpha`.
-* **Large schematic is slow** — use `BOX` mode, lower `renderDistance` and `maxBlocksPerFrame`.
-* **File does not load** — the chat message contains the reason; unsupported extensions are listed in the message.
+## Решение проблем
 
-## License
+* **Призраков не видно** — нажмите `H`, проверьте *Настройки → Показывать призраков*, убедитесь, что схема находится в
+  пределах дистанции отрисовки и выбрана в *Загруженных схемах*.
+* **Призраки слишком тёмные/яркие** — уменьшите `tintStrength` (или включите режим `TEXTURED`) и настройте `ghostAlpha`.
+* **Большая схема тормозит** — включите режим `BOX`, уменьшите `renderDistance` и `maxBlocksPerFrame`.
+* **Файл не загружается** — причина написана в сообщении чата; список поддерживаемых расширений указывается в том же
+  сообщении.
+* **Схема и её позиция не сохраняются между запусками** — после перезапуска игры схему нужно загрузить заново.
 
-MIT — see [LICENSE](LICENSE).
+## Лицензия
+
+MIT — см. [LICENSE](LICENSE).
