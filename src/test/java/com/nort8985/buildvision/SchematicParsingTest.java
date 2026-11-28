@@ -204,7 +204,7 @@ class SchematicParsingTest {
 				}
 			}
 			assertEquals(loaded.volume(), loaded.blockCount() + air, name + " palette counts must add up");
-			assertEquals(Blocks.OAK_PLANKS.defaultBlockState(), loaded.state(1, 1, 1), name + " wall");
+			assertEquals(Blocks.OAK_PLANKS.defaultBlockState(), loaded.state(0, 1, 1), name + " wall");
 			assertEquals(Blocks.OAK_STAIRS.defaultBlockState()
 					.setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.EAST)
 					.setValue(BlockStateProperties.HALF, net.minecraft.world.level.block.state.properties.Half.BOTTOM),
