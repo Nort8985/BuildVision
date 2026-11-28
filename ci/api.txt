@@ -1,0 +1,2648 @@
+=== com.mojang.blaze3d.vertex.BufferBuilder ===
+  implements com.mojang.blaze3d.vertex.VertexConsumer
+  CTOR ByteBufferBuilder, Mode, VertexFormat
+  METHOD MeshData build()
+  METHOD MeshData buildOrThrow()
+  METHOD VertexConsumer addVertex(float, float, float)
+  METHOD VertexConsumer setColor(int)
+  METHOD VertexConsumer setColor(int, int, int, int)
+  METHOD VertexConsumer setLight(int)
+  METHOD VertexConsumer setLineWidth(float)
+  METHOD VertexConsumer setNormal(float, float, float)
+  METHOD VertexConsumer setOverlay(int)
+  METHOD VertexConsumer setUv(float, float)
+  METHOD VertexConsumer setUv1(int, int)
+  METHOD VertexConsumer setUv2(int, int)
+  METHOD default VertexConsumer addVertex(Matrix4fc, float, float, float)
+  METHOD default VertexConsumer addVertex(Pose, Vector3f)
+  METHOD default VertexConsumer addVertex(Pose, float, float, float)
+  METHOD default VertexConsumer addVertex(Vector3fc)
+  METHOD default VertexConsumer addVertexWith2DPose(Matrix3x2fc, float, float)
+  METHOD default VertexConsumer setColor(float, float, float, float)
+  METHOD default VertexConsumer setNormal(Pose, Vector3f)
+  METHOD default VertexConsumer setNormal(Pose, float, float, float)
+  METHOD default void putBulkData(Pose, BakedQuad, float, float, float, float, int, int)
+  METHOD default void putBulkData(Pose, BakedQuad, float[], float, float, float, float, int[], int)
+  METHOD void addVertex(float, float, float, int, float, float, int, int, float, float, float)
+
+=== com.mojang.blaze3d.vertex.PoseStack ===
+  CTOR 
+  METHOD Pose last()
+  METHOD boolean isEmpty()
+  METHOD void mulPose(Matrix4fc)
+  METHOD void mulPose(Quaternionfc)
+  METHOD void popPose()
+  METHOD void pushPose()
+  METHOD void rotateAround(Quaternionfc, float, float, float)
+  METHOD void scale(float, float, float)
+  METHOD void setIdentity()
+  METHOD void translate(Vec3)
+  METHOD void translate(double, double, double)
+  METHOD void translate(float, float, float)
+
+=== com.mojang.blaze3d.vertex.VertexConsumer (interface) ===
+  METHOD abstract VertexConsumer addVertex(float, float, float)
+  METHOD abstract VertexConsumer setColor(int)
+  METHOD abstract VertexConsumer setColor(int, int, int, int)
+  METHOD abstract VertexConsumer setLineWidth(float)
+  METHOD abstract VertexConsumer setNormal(float, float, float)
+  METHOD abstract VertexConsumer setUv(float, float)
+  METHOD abstract VertexConsumer setUv1(int, int)
+  METHOD abstract VertexConsumer setUv2(int, int)
+  METHOD default VertexConsumer addVertex(Matrix4fc, float, float, float)
+  METHOD default VertexConsumer addVertex(Pose, Vector3f)
+  METHOD default VertexConsumer addVertex(Pose, float, float, float)
+  METHOD default VertexConsumer addVertex(Vector3fc)
+  METHOD default VertexConsumer addVertexWith2DPose(Matrix3x2fc, float, float)
+  METHOD default VertexConsumer setColor(float, float, float, float)
+  METHOD default VertexConsumer setLight(int)
+  METHOD default VertexConsumer setNormal(Pose, Vector3f)
+  METHOD default VertexConsumer setNormal(Pose, float, float, float)
+  METHOD default VertexConsumer setOverlay(int)
+  METHOD default void addVertex(float, float, float, int, float, float, int, int, float, float, float)
+  METHOD default void putBulkData(Pose, BakedQuad, float, float, float, float, int, int)
+  METHOD default void putBulkData(Pose, BakedQuad, float[], float, float, float, float, int[], int)
+
+=== net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback (interface) ===
+  FIELD static Event EVENT
+  METHOD abstract void register(CommandDispatcher, CommandBuildContext)
+
+=== net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource (interface) ===
+  implements net.minecraft.commands.SharedSuggestionProvider
+  FIELD static CharMatcher MATCH_SPLITTER
+  METHOD abstract ClientLevel getWorld()
+  METHOD abstract Collection getAllTeams()
+  METHOD abstract Collection getOnlinePlayerNames()
+  METHOD abstract CompletableFuture customSuggestion(CommandContext)
+  METHOD abstract CompletableFuture suggestRegistryElements(ResourceKey, ElementSuggestionType, SuggestionsBuilder, CommandContext)
+  METHOD abstract FeatureFlagSet enabledFeatures()
+  METHOD abstract LocalPlayer getPlayer()
+  METHOD abstract Minecraft getClient()
+  METHOD abstract PermissionSet permissions()
+  METHOD abstract RegistryAccess registryAccess()
+  METHOD abstract Set levels()
+  METHOD abstract Stream getAvailableSounds()
+  METHOD abstract void sendError(Component)
+  METHOD abstract void sendFeedback(Component)
+  METHOD default Collection getAbsoluteCoordinates()
+  METHOD default Collection getCustomTabSugggestions()
+  METHOD default Collection getRelevantCoordinates()
+  METHOD default Collection getSelectedEntities()
+  METHOD default Entity getEntity()
+  METHOD default Object getMeta(String)
+  METHOD default Vec2 getRotation()
+  METHOD default Vec3 getPosition()
+  METHOD default void suggestRegistryElements(HolderLookup, ElementSuggestionType, SuggestionsBuilder)
+
+=== net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents ===
+  CTOR 
+  FIELD static Event END_CLIENT_TICK
+  FIELD static Event END_WORLD_TICK
+  FIELD static Event START_CLIENT_TICK
+  FIELD static Event START_WORLD_TICK
+
+=== net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper ===
+  CTOR 
+  METHOD static Key getBoundKeyOf(KeyMapping)
+  METHOD static KeyMapping registerKeyBinding(KeyMapping)
+
+=== net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry (interface) ===
+  METHOD static void addFirst(Identifier, HudElement)
+  METHOD static void addLast(Identifier, HudElement)
+  METHOD static void attachElementAfter(Identifier, Identifier, HudElement)
+  METHOD static void attachElementBefore(Identifier, Identifier, HudElement)
+  METHOD static void removeElement(Identifier)
+  METHOD static void replaceElement(Identifier, Function)
+
+=== net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderContext (interface) ===
+  implements net.fabricmc.fabric.api.client.rendering.v1.world.WorldTerrainRenderContext
+  METHOD abstract ChunkSectionsToRender sectionState()
+  METHOD abstract GameRenderer gameRenderer()
+  METHOD abstract LevelRenderState worldState()
+  METHOD abstract LevelRenderer worldRenderer()
+  METHOD abstract MultiBufferSource consumers()
+  METHOD abstract PoseStack matrices()
+  METHOD abstract SubmitNodeCollector commandQueue()
+
+=== net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents ===
+  CTOR 
+  FIELD static Event AFTER_BLOCK_OUTLINE_EXTRACTION
+  FIELD static Event AFTER_ENTITIES
+  FIELD static Event BEFORE_BLOCK_OUTLINE
+  FIELD static Event BEFORE_DEBUG_RENDER
+  FIELD static Event BEFORE_ENTITIES
+  FIELD static Event BEFORE_TRANSLUCENT
+  FIELD static Event END_EXTRACTION
+  FIELD static Event END_MAIN
+  FIELD static Event START_MAIN
+
+=== net.minecraft.client.Camera ===
+  implements net.minecraft.world.waypoints.TrackedWaypoint$Camera
+  CTOR 
+  METHOD BlockPos blockPosition()
+  METHOD Entity entity()
+  METHOD EnvironmentAttributeProbe attributeProbe()
+  METHOD FogType getFluidInCamera()
+  METHOD NearPlane getNearPlane()
+  METHOD Quaternionf rotation()
+  METHOD Vec3 position()
+  METHOD Vector3fc forwardVector()
+  METHOD Vector3fc leftVector()
+  METHOD Vector3fc upVector()
+  METHOD boolean isDetached()
+  METHOD boolean isInitialized()
+  METHOD float getPartialTickTime()
+  METHOD float xRot()
+  METHOD float yRot()
+  METHOD float yaw()
+  METHOD void reset()
+  METHOD void setup(Level, Entity, boolean, boolean, float)
+  METHOD void tick()
+
+=== net.minecraft.client.KeyMapping ===
+  implements java.lang.Comparable
+  CTOR String, Type, int, Category
+  CTOR String, int, Category
+  CTOR String, Type, int, Category, int
+  METHOD Category getCategory()
+  METHOD Component getTranslatedKeyMessage()
+  METHOD Key getDefaultKey()
+  METHOD String getName()
+  METHOD String saveString()
+  METHOD boolean consumeClick()
+  METHOD boolean isDefault()
+  METHOD boolean isDown()
+  METHOD boolean isUnbound()
+  METHOD boolean matches(KeyEvent)
+  METHOD boolean matchesMouse(MouseButtonEvent)
+  METHOD boolean same(KeyMapping)
+  METHOD int compareTo(KeyMapping)
+  METHOD int compareTo(Object)
+  METHOD static KeyMapping get(String)
+  METHOD static Supplier createNameSupplier(String)
+  METHOD static void click(Key)
+  METHOD static void releaseAll()
+  METHOD static void resetMapping()
+  METHOD static void resetToggleKeys()
+  METHOD static void restoreToggleStatesOnScreenClosed()
+  METHOD static void set(Key, boolean)
+  METHOD static void setAll()
+  METHOD void setDown(boolean)
+  METHOD void setKey(Key)
+
+=== net.minecraft.client.Minecraft ===
+  extends net.minecraft.util.thread.ReentrantBlockableEventLoop
+  implements com.mojang.blaze3d.platform.WindowEventHandler
+  CTOR GameConfig
+  FIELD ClientLevel level
+  FIELD DebugScreenEntryList debugEntries
+  FIELD Entity crosshairPickEntity
+  FIELD File gameDirectory
+  FIELD Font font
+  FIELD Font fontFilterFishy
+  FIELD GameRenderer gameRenderer
+  FIELD Gui gui
+  FIELD HitResult hitResult
+  FIELD KeyboardHandler keyboardHandler
+  FIELD LevelRenderer levelRenderer
+  FIELD LocalPlayer player
+  FIELD MouseHandler mouseHandler
+  FIELD MultiPlayerGameMode gameMode
+  FIELD Options options
+  FIELD ParticleEngine particleEngine
+  FIELD Screen screen
+  FIELD boolean noRender
+  FIELD boolean smartCull
+  FIELD boolean wireframe
+  FIELD int missTime
+  FIELD static Identifier ALT_FONT
+  FIELD static Identifier DEFAULT_FONT
+  FIELD static Identifier UNIFORM_FONT
+  FIELD static String UPDATE_DRIVERS_ADVICE
+  FIELD static long BLOCK_TIME_NANOS
+  METHOD AtlasManager getAtlasManager()
+  METHOD BanDetails multiplayerBan()
+  METHOD BlockColors getBlockColors()
+  METHOD BlockEntityRenderDispatcher getBlockEntityRenderDispatcher()
+  METHOD BlockRenderDispatcher getBlockRenderer()
+  METHOD ChatListener getChatListener()
+  METHOD ChatStatus getChatStatus()
+  METHOD ClientPacketListener getConnection()
+  METHOD ClientTelemetryManager getTelemetryManager()
+  METHOD Collection getPerTickGizmos()
+  METHOD CommandHistory commandHistory()
+  METHOD CompletableFuture delayTextureReload()
+  METHOD CompletableFuture reloadResourcePacks()
+  METHOD CompletableFuture submit(Runnable)
+  METHOD CompletableFuture submit(Supplier)
+  METHOD Component grabPanoramixScreenshot(File)
+  METHOD CrashReport fillReport(CrashReport)
+  METHOD DataFixer getFixerUpper()
+  METHOD DebugScreenOverlay getDebugOverlay()
+  METHOD DeltaTracker getDeltaTracker()
+  METHOD DirectoryValidator directoryValidator()
+  METHOD DownloadedPackSource getDownloadedPackSource()
+  METHOD Entity getCameraEntity()
+  METHOD EntityModelSet getEntityModels()
+  METHOD EntityRenderDispatcher getEntityRenderDispatcher()
+  METHOD FramerateLimitTracker getFramerateLimitTracker()
+  METHOD GameNarrator getNarrator()
+  METHOD GameProfile getGameProfile()
+  METHOD GpuWarnlistManager getGpuWarnlistManager()
+  METHOD HotbarManager getHotbarManager()
+  METHOD InputType getLastInputType()
+  METHOD IntegratedServer getSingleplayerServer()
+  METHOD ItemModelResolver getItemModelResolver()
+  METHOD ItemRenderer getItemRenderer()
+  METHOD LanguageManager getLanguageManager()
+  METHOD LevelStorageSource getLevelSource()
+  METHOD List profiledMetrics()
+  METHOD MapRenderer getMapRenderer()
+  METHOD MapTextureManager getMapTextureManager()
+  METHOD ModelManager getModelManager()
+  METHOD Music getSituationalMusic()
+  METHOD MusicManager getMusicManager()
+  METHOD Overlay getOverlay()
+  METHOD PackRepository getResourcePackRepository()
+  METHOD PacketProcessor packetProcessor()
+  METHOD Path getResourcePackDirectory()
+  METHOD PlayerSkinRenderCache playerSkinRenderCache()
+  METHOD PlayerSocialManager getPlayerSocialManager()
+  METHOD ProfileKeyPairManager getProfileKeyPairManager()
+  METHOD Proxy getProxy()
+  METHOD QuickPlayLog quickPlayLog()
+  METHOD RealmsDataFetcher realmsDataFetcher()
+  METHOD RenderBuffers renderBuffers()
+  METHOD RenderTarget getMainRenderTarget()
+  METHOD ReportingContext getReportingContext()
+  METHOD ResourceManager getResourceManager()
+  METHOD Runnable wrapRunnable(Runnable)
+  METHOD ServerData getCurrentServer()
+  METHOD Services services()
+  METHOD ShaderManager getShaderManager()
+  METHOD SkinManager getSkinManager()
+  METHOD SoundManager getSoundManager()
+  METHOD SplashManager getSplashManager()
+  METHOD String getLaunchedVersion()
+  METHOD String getVersionType()
+  METHOD String name()
+  METHOD TemporaryCollection collectPerTickGizmos()
+  METHOD TextureManager getTextureManager()
+  METHOD ToastManager getToastManager()
+  METHOD Tutorial getTutorial()
+  METHOD User getUser()
+  METHOD VanillaPackResources getVanillaPackResources()
+  METHOD WaypointStyleManager getWaypointStyles()
+  METHOD Window getWindow()
+  METHOD WorldOpenFlows createWorldOpenFlows()
+  METHOD boolean allowsMultiplayer()
+  METHOD boolean allowsRealms()
+  METHOD boolean allowsTelemetry()
+  METHOD boolean canInterruptScreen()
+  METHOD boolean canSwitchGameMode()
+  METHOD boolean debugClientMetricsStart(Consumer)
+  METHOD boolean extraTelemetryAvailable()
+  METHOD boolean hasAltDown()
+  METHOD boolean hasControlDown()
+  METHOD boolean hasShiftDown()
+  METHOD boolean hasSingleplayerServer()
+  METHOD boolean isBlocked(UUID)
+  METHOD boolean isDemo()
+  METHOD boolean isEnforceUnicode()
+  METHOD boolean isGameLoadFinished()
+  METHOD boolean isLocalPlayer(UUID)
+  METHOD boolean isLocalServer()
+  METHOD boolean isNameBanned()
+  METHOD boolean isOfflineDeveloperMode()
+  METHOD boolean isPaused()
+  METHOD boolean isRunning()
+  METHOD boolean isSameThread()
+  METHOD boolean isSingleplayer()
+  METHOD boolean isTextFilteringEnabled()
+  METHOD boolean isWindowActive()
+  METHOD boolean pollTask()
+  METHOD boolean scheduleExecutables()
+  METHOD boolean shouldEntityAppearGlowing(Entity)
+  METHOD boolean showOnlyReducedInfo()
+  METHOD boolean telemetryOptInExtra()
+  METHOD default CompletableFuture scheduleWithResult(Consumer)
+  METHOD double getGpuUtilization()
+  METHOD float getMusicVolume()
+  METHOD int getFps()
+  METHOD int getPendingTasksCount()
+  METHOD long getFrameTimeNs()
+  METHOD static Minecraft getInstance()
+  METHOD static ModCheck checkModStatus()
+  METHOD static String getLauncherBrand()
+  METHOD static boolean isNonRecoverable(Throwable)
+  METHOD static boolean renderNames()
+  METHOD static boolean useAmbientOcclusion()
+  METHOD static boolean useShaderTransparency()
+  METHOD static int saveReport(File, CrashReport)
+  METHOD static void crash(Minecraft, File, CrashReport)
+  METHOD static void fillReport(Minecraft, LanguageManager, String, Options, CrashReport)
+  METHOD void clearClientLevel(Screen)
+  METHOD void clearDownloadedResourcePacks()
+  METHOD void clearResourcePacksOnError(Throwable, Component, GameLoadCookie)
+  METHOD void close()
+  METHOD void cursorEntered()
+  METHOD void delayCrash(CrashReport)
+  METHOD void delayCrashRaw(CrashReport)
+  METHOD void destroy()
+  METHOD void disconnect(Screen, boolean)
+  METHOD void disconnect(Screen, boolean, boolean)
+  METHOD void disconnectFromWorld(Component)
+  METHOD void disconnectWithProgressScreen()
+  METHOD void disconnectWithProgressScreen(boolean)
+  METHOD void disconnectWithSavingScreen()
+  METHOD void doRunTask(Runnable)
+  METHOD void doWorldLoad(LevelStorageAccess, PackRepository, WorldStem, boolean)
+  METHOD void emergencySaveAndCrash(CrashReport)
+  METHOD void execute(Runnable)
+  METHOD void executeBlocking(Runnable)
+  METHOD void executeIfPossible(Runnable)
+  METHOD void managedBlock(BooleanSupplier)
+  METHOD void openChatScreen(ChatMethod)
+  METHOD void pauseGame(boolean)
+  METHOD void prepareForMultiplayer()
+  METHOD void resizeDisplay()
+  METHOD void run()
+  METHOD void schedule(Runnable)
+  METHOD void setCameraEntity(Entity)
+  METHOD void setLastInputType(InputType)
+  METHOD void setLevel(ClientLevel)
+  METHOD void setOverlay(Overlay)
+  METHOD void setScreen(Screen)
+  METHOD void setScreenAndShow(Screen)
+  METHOD void setWindowActive(boolean)
+  METHOD void stop()
+  METHOD void tick()
+  METHOD void triggerResourcePackRecovery(Exception)
+  METHOD void updateMaxMipLevel(int)
+  METHOD void updateReportEnvironment(ReportEnvironment)
+  METHOD void updateTitle()
+
+=== net.minecraft.client.gui.Font ===
+  CTOR Provider
+  FIELD int lineHeight
+  FIELD static float SHADOW_DEPTH
+  METHOD FormattedText substrByWidth(FormattedText, int)
+  METHOD List split(FormattedText, int)
+  METHOD List splitIgnoringLanguage(FormattedText, int)
+  METHOD PreparedText prepareText(FormattedCharSequence, float, float, int, boolean, boolean, int)
+  METHOD PreparedText prepareText(String, float, float, int, boolean, int)
+  METHOD String bidirectionalShaping(String)
+  METHOD String plainSubstrByWidth(String, int)
+  METHOD String plainSubstrByWidth(String, int, boolean)
+  METHOD StringSplitter getSplitter()
+  METHOD boolean isBidirectional()
+  METHOD int width(FormattedCharSequence)
+  METHOD int width(FormattedText)
+  METHOD int width(String)
+  METHOD int wordWrapHeight(FormattedText, int)
+  METHOD void drawInBatch(Component, float, float, int, boolean, Matrix4f, MultiBufferSource, DisplayMode, int, int)
+  METHOD void drawInBatch(FormattedCharSequence, float, float, int, boolean, Matrix4f, MultiBufferSource, DisplayMode, int, int)
+  METHOD void drawInBatch(String, float, float, int, boolean, Matrix4f, MultiBufferSource, DisplayMode, int, int)
+  METHOD void drawInBatch8xOutline(FormattedCharSequence, float, float, int, int, Matrix4f, MultiBufferSource, int)
+
+=== net.minecraft.client.gui.GuiGraphics ===
+  CTOR Minecraft, Matrix3x2fStack, GuiRenderState, int, int
+  CTOR Minecraft, GuiRenderState, int, int
+  FIELD GuiRenderState guiRenderState
+  FIELD ScissorStack scissorStack
+  METHOD ActiveTextCollector textRenderer()
+  METHOD ActiveTextCollector textRenderer(HoveredTextEffects)
+  METHOD ActiveTextCollector textRenderer(HoveredTextEffects, Consumer)
+  METHOD ActiveTextCollector textRendererForWidget(AbstractWidget, HoveredTextEffects)
+  METHOD Matrix3x2fStack pose()
+  METHOD TextureAtlasSprite getSprite(Material)
+  METHOD boolean containsPointInScissor(int, int)
+  METHOD int guiHeight()
+  METHOD int guiWidth()
+  METHOD void applyCursor(Window)
+  METHOD void blit(Identifier, int, int, int, int, float, float, float, float)
+  METHOD void blit(RenderPipeline, Identifier, int, int, float, float, int, int, int, int)
+  METHOD void blit(RenderPipeline, Identifier, int, int, float, float, int, int, int, int, int)
+  METHOD void blit(RenderPipeline, Identifier, int, int, float, float, int, int, int, int, int, int)
+  METHOD void blit(RenderPipeline, Identifier, int, int, float, float, int, int, int, int, int, int, int)
+  METHOD void blitSprite(RenderPipeline, Identifier, int, int, int, int)
+  METHOD void blitSprite(RenderPipeline, Identifier, int, int, int, int, float)
+  METHOD void blitSprite(RenderPipeline, Identifier, int, int, int, int, int)
+  METHOD void blitSprite(RenderPipeline, Identifier, int, int, int, int, int, int, int, int)
+  METHOD void blitSprite(RenderPipeline, Identifier, int, int, int, int, int, int, int, int, int)
+  METHOD void blitSprite(RenderPipeline, TextureAtlasSprite, int, int, int, int)
+  METHOD void blitSprite(RenderPipeline, TextureAtlasSprite, int, int, int, int, int)
+  METHOD void blurBeforeThisStratum()
+  METHOD void disableScissor()
+  METHOD void drawCenteredString(Font, Component, int, int, int)
+  METHOD void drawCenteredString(Font, FormattedCharSequence, int, int, int)
+  METHOD void drawCenteredString(Font, String, int, int, int)
+  METHOD void drawString(Font, Component, int, int, int)
+  METHOD void drawString(Font, Component, int, int, int, boolean)
+  METHOD void drawString(Font, FormattedCharSequence, int, int, int)
+  METHOD void drawString(Font, FormattedCharSequence, int, int, int, boolean)
+  METHOD void drawString(Font, String, int, int, int)
+  METHOD void drawString(Font, String, int, int, int, boolean)
+  METHOD void drawStringWithBackdrop(Font, Component, int, int, int, int)
+  METHOD void drawWordWrap(Font, FormattedText, int, int, int, int)
+  METHOD void drawWordWrap(Font, FormattedText, int, int, int, int, boolean)
+  METHOD void enableScissor(int, int, int, int)
+  METHOD void fill(RenderPipeline, TextureSetup, int, int, int, int)
+  METHOD void fill(RenderPipeline, int, int, int, int, int)
+  METHOD void fill(int, int, int, int, int)
+  METHOD void fillGradient(int, int, int, int, int, int)
+  METHOD void hLine(int, int, int, int)
+  METHOD void nextStratum()
+  METHOD void renderComponentHoverEffect(Font, Style, int, int)
+  METHOD void renderDeferredElements()
+  METHOD void renderFakeItem(ItemStack, int, int)
+  METHOD void renderFakeItem(ItemStack, int, int, int)
+  METHOD void renderItem(ItemStack, int, int)
+  METHOD void renderItem(ItemStack, int, int, int)
+  METHOD void renderItem(LivingEntity, ItemStack, int, int, int)
+  METHOD void renderItemDecorations(Font, ItemStack, int, int)
+  METHOD void renderItemDecorations(Font, ItemStack, int, int, String)
+  METHOD void renderOutline(int, int, int, int, int)
+  METHOD void renderTooltip(Font, List, int, int, ClientTooltipPositioner, Identifier)
+  METHOD void requestCursor(CursorType)
+  METHOD void setComponentTooltipForNextFrame(Font, List, int, int)
+  METHOD void setComponentTooltipForNextFrame(Font, List, int, int, Identifier)
+  METHOD void setTooltipForNextFrame(Component, int, int)
+  METHOD void setTooltipForNextFrame(Font, Component, int, int)
+  METHOD void setTooltipForNextFrame(Font, Component, int, int, Identifier)
+  METHOD void setTooltipForNextFrame(Font, ItemStack, int, int)
+  METHOD void setTooltipForNextFrame(Font, List, ClientTooltipPositioner, int, int, boolean)
+  METHOD void setTooltipForNextFrame(Font, List, Optional, int, int)
+  METHOD void setTooltipForNextFrame(Font, List, Optional, int, int, Identifier)
+  METHOD void setTooltipForNextFrame(Font, List, int, int)
+  METHOD void setTooltipForNextFrame(Font, List, int, int, Identifier)
+  METHOD void setTooltipForNextFrame(List, int, int)
+  METHOD void submitBannerPatternRenderState(BannerFlagModel, DyeColor, BannerPatternLayers, int, int, int, int)
+  METHOD void submitBookModelRenderState(BookModel, Identifier, float, float, float, int, int, int, int)
+  METHOD void submitEntityRenderState(EntityRenderState, float, Vector3f, Quaternionf, Quaternionf, int, int, int, int)
+  METHOD void submitMapRenderState(MapRenderState)
+  METHOD void submitProfilerChartRenderState(List, int, int, int, int)
+  METHOD void submitSignRenderState(Simple, float, WoodType, int, int, int, int)
+  METHOD void submitSkinRenderState(PlayerModel, Identifier, float, float, float, float, int, int, int, int)
+  METHOD void textHighlight(int, int, int, int, boolean)
+  METHOD void vLine(int, int, int, int)
+
+=== net.minecraft.client.gui.components.AbstractSliderButton ===
+  extends net.minecraft.client.gui.components.AbstractWidget$WithInactiveMessage
+  CTOR int, int, int, int, Component, double
+  FIELD boolean active
+  FIELD boolean visible
+  FIELD static int DEFAULT_HEIGHT
+  METHOD Component getMessage()
+  METHOD ComponentPath nextFocusPath(FocusNavigationEvent)
+  METHOD NarrationPriority narrationPriority()
+  METHOD ScreenRectangle getRectangle()
+  METHOD boolean isActive()
+  METHOD boolean isFocused()
+  METHOD boolean isHovered()
+  METHOD boolean isHoveredOrFocused()
+  METHOD boolean isMouseOver(double, double)
+  METHOD boolean keyPressed(KeyEvent)
+  METHOD boolean mouseClicked(MouseButtonEvent, boolean)
+  METHOD boolean mouseDragged(MouseButtonEvent, double, double)
+  METHOD boolean mouseReleased(MouseButtonEvent)
+  METHOD default Collection getNarratables()
+  METHOD default ComponentPath getCurrentFocusPath()
+  METHOD default ScreenRectangle getBorderForArrowNavigation(ScreenDirection)
+  METHOD default boolean charTyped(CharacterEvent)
+  METHOD default boolean keyReleased(KeyEvent)
+  METHOD default boolean mouseScrolled(double, double, double, double)
+  METHOD default boolean shouldTakeFocusAfterInteraction()
+  METHOD default void mouseMoved(double, double)
+  METHOD default void setPosition(int, int)
+  METHOD float getAlpha()
+  METHOD int getBottom()
+  METHOD int getHeight()
+  METHOD int getRight()
+  METHOD int getTabOrderGroup()
+  METHOD int getWidth()
+  METHOD int getX()
+  METHOD int getY()
+  METHOD static Component defaultInactiveMessage(Component)
+  METHOD static MutableComponent wrapDefaultNarrationMessage(Component)
+  METHOD static void playButtonClickSound(SoundManager)
+  METHOD void onClick(MouseButtonEvent, boolean)
+  METHOD void onRelease(MouseButtonEvent)
+  METHOD void playDownSound(SoundManager)
+  METHOD void render(GuiGraphics, int, int, float)
+  METHOD void renderWidget(GuiGraphics, int, int, float)
+  METHOD void setAlpha(float)
+  METHOD void setFocused(boolean)
+  METHOD void setHeight(int)
+  METHOD void setMessage(Component)
+  METHOD void setRectangle(int, int, int, int)
+  METHOD void setSize(int, int)
+  METHOD void setTabOrderGroup(int)
+  METHOD void setTooltip(Tooltip)
+  METHOD void setTooltipDelay(Duration)
+  METHOD void setWidth(int)
+  METHOD void setX(int)
+  METHOD void setY(int)
+  METHOD void updateNarration(NarrationElementOutput)
+  METHOD void updateWidgetNarration(NarrationElementOutput)
+  METHOD void visitWidgets(Consumer)
+
+=== net.minecraft.client.gui.components.Button ===
+  extends net.minecraft.client.gui.components.AbstractButton
+  CTOR int, int, int, int, Component, OnPress, CreateNarration
+  FIELD boolean active
+  FIELD boolean visible
+  FIELD static int BIG_WIDTH
+  FIELD static int DEFAULT_HEIGHT
+  FIELD static int DEFAULT_SPACING
+  FIELD static int DEFAULT_WIDTH
+  FIELD static int SMALL_WIDTH
+  METHOD Component getMessage()
+  METHOD ComponentPath nextFocusPath(FocusNavigationEvent)
+  METHOD NarrationPriority narrationPriority()
+  METHOD ScreenRectangle getRectangle()
+  METHOD boolean isActive()
+  METHOD boolean isFocused()
+  METHOD boolean isHovered()
+  METHOD boolean isHoveredOrFocused()
+  METHOD boolean isMouseOver(double, double)
+  METHOD boolean keyPressed(KeyEvent)
+  METHOD boolean mouseClicked(MouseButtonEvent, boolean)
+  METHOD boolean mouseDragged(MouseButtonEvent, double, double)
+  METHOD boolean mouseReleased(MouseButtonEvent)
+  METHOD default Collection getNarratables()
+  METHOD default ComponentPath getCurrentFocusPath()
+  METHOD default ScreenRectangle getBorderForArrowNavigation(ScreenDirection)
+  METHOD default boolean charTyped(CharacterEvent)
+  METHOD default boolean keyReleased(KeyEvent)
+  METHOD default boolean mouseScrolled(double, double, double, double)
+  METHOD default boolean shouldTakeFocusAfterInteraction()
+  METHOD default void mouseMoved(double, double)
+  METHOD default void setPosition(int, int)
+  METHOD float getAlpha()
+  METHOD int getBottom()
+  METHOD int getHeight()
+  METHOD int getRight()
+  METHOD int getTabOrderGroup()
+  METHOD int getWidth()
+  METHOD int getX()
+  METHOD int getY()
+  METHOD static Builder builder(Component, OnPress)
+  METHOD static Component defaultInactiveMessage(Component)
+  METHOD static MutableComponent wrapDefaultNarrationMessage(Component)
+  METHOD static void playButtonClickSound(SoundManager)
+  METHOD void onClick(MouseButtonEvent, boolean)
+  METHOD void onPress(InputWithModifiers)
+  METHOD void onRelease(MouseButtonEvent)
+  METHOD void playDownSound(SoundManager)
+  METHOD void render(GuiGraphics, int, int, float)
+  METHOD void setAlpha(float)
+  METHOD void setFocused(boolean)
+  METHOD void setHeight(int)
+  METHOD void setMessage(Component)
+  METHOD void setOverrideRenderHighlightedSprite(Supplier)
+  METHOD void setRectangle(int, int, int, int)
+  METHOD void setSize(int, int)
+  METHOD void setTabOrderGroup(int)
+  METHOD void setTooltip(Tooltip)
+  METHOD void setTooltipDelay(Duration)
+  METHOD void setWidth(int)
+  METHOD void setX(int)
+  METHOD void setY(int)
+  METHOD void updateNarration(NarrationElementOutput)
+  METHOD void updateWidgetNarration(NarrationElementOutput)
+  METHOD void visitWidgets(Consumer)
+
+=== net.minecraft.client.gui.components.EditBox ===
+  extends net.minecraft.client.gui.components.AbstractWidget
+  CTOR Font, int, int, int, int, EditBox, Component
+  CTOR Font, int, int, int, int, Component
+  CTOR Font, int, int, Component
+  FIELD boolean active
+  FIELD boolean visible
+  FIELD static Style DEFAULT_HINT_STYLE
+  FIELD static Style SEARCH_HINT_STYLE
+  FIELD static int BACKWARDS
+  FIELD static int DEFAULT_TEXT_COLOR
+  FIELD static int FORWARDS
+  METHOD Component getMessage()
+  METHOD ComponentPath nextFocusPath(FocusNavigationEvent)
+  METHOD NarrationPriority narrationPriority()
+  METHOD ScreenRectangle getRectangle()
+  METHOD String getHighlighted()
+  METHOD String getValue()
+  METHOD boolean canConsumeInput()
+  METHOD boolean charTyped(CharacterEvent)
+  METHOD boolean isActive()
+  METHOD boolean isBordered()
+  METHOD boolean isFocused()
+  METHOD boolean isHovered()
+  METHOD boolean isHoveredOrFocused()
+  METHOD boolean isMouseOver(double, double)
+  METHOD boolean isVisible()
+  METHOD boolean keyPressed(KeyEvent)
+  METHOD boolean mouseClicked(MouseButtonEvent, boolean)
+  METHOD boolean mouseDragged(MouseButtonEvent, double, double)
+  METHOD boolean mouseReleased(MouseButtonEvent)
+  METHOD default Collection getNarratables()
+  METHOD default ComponentPath getCurrentFocusPath()
+  METHOD default ScreenRectangle getBorderForArrowNavigation(ScreenDirection)
+  METHOD default boolean keyReleased(KeyEvent)
+  METHOD default boolean mouseScrolled(double, double, double, double)
+  METHOD default boolean shouldTakeFocusAfterInteraction()
+  METHOD default void mouseMoved(double, double)
+  METHOD default void setPosition(int, int)
+  METHOD float getAlpha()
+  METHOD int getBottom()
+  METHOD int getCursorPosition()
+  METHOD int getHeight()
+  METHOD int getInnerWidth()
+  METHOD int getRight()
+  METHOD int getScreenX(int)
+  METHOD int getTabOrderGroup()
+  METHOD int getWidth()
+  METHOD int getWordPosition(int)
+  METHOD int getX()
+  METHOD int getY()
+  METHOD static MutableComponent wrapDefaultNarrationMessage(Component)
+  METHOD static void playButtonClickSound(SoundManager)
+  METHOD void addFormatter(TextFormatter)
+  METHOD void deleteChars(int)
+  METHOD void deleteCharsToPos(int)
+  METHOD void deleteWords(int)
+  METHOD void insertText(String)
+  METHOD void moveCursor(int, boolean)
+  METHOD void moveCursorTo(int, boolean)
+  METHOD void moveCursorToEnd(boolean)
+  METHOD void moveCursorToStart(boolean)
+  METHOD void onClick(MouseButtonEvent, boolean)
+  METHOD void onRelease(MouseButtonEvent)
+  METHOD void playDownSound(SoundManager)
+  METHOD void render(GuiGraphics, int, int, float)
+  METHOD void renderWidget(GuiGraphics, int, int, float)
+  METHOD void setAlpha(float)
+  METHOD void setBordered(boolean)
+  METHOD void setCanLoseFocus(boolean)
+  METHOD void setCentered(boolean)
+  METHOD void setCursorPosition(int)
+  METHOD void setEditable(boolean)
+  METHOD void setFilter(Predicate)
+  METHOD void setFocused(boolean)
+  METHOD void setHeight(int)
+  METHOD void setHighlightPos(int)
+  METHOD void setHint(Component)
+  METHOD void setInvertHighlightedTextColor(boolean)
+  METHOD void setMaxLength(int)
+  METHOD void setMessage(Component)
+  METHOD void setRectangle(int, int, int, int)
+  METHOD void setResponder(Consumer)
+  METHOD void setSize(int, int)
+  METHOD void setSuggestion(String)
+  METHOD void setTabOrderGroup(int)
+  METHOD void setTextColor(int)
+  METHOD void setTextColorUneditable(int)
+  METHOD void setTextShadow(boolean)
+  METHOD void setTooltip(Tooltip)
+  METHOD void setTooltipDelay(Duration)
+  METHOD void setValue(String)
+  METHOD void setVisible(boolean)
+  METHOD void setWidth(int)
+  METHOD void setX(int)
+  METHOD void setY(int)
+  METHOD void updateNarration(NarrationElementOutput)
+  METHOD void updateWidgetNarration(NarrationElementOutput)
+  METHOD void visitWidgets(Consumer)
+
+=== net.minecraft.client.gui.components.ObjectSelectionList ===
+  extends net.minecraft.client.gui.components.AbstractSelectionList
+  CTOR Minecraft, int, int, int, int
+  FIELD boolean active
+  FIELD boolean visible
+  FIELD static int SCROLLBAR_WIDTH
+  METHOD Component getMessage()
+  METHOD ComponentPath nextFocusPath(FocusNavigationEvent)
+  METHOD Entry getFocused()
+  METHOD Entry getSelected()
+  METHOD GuiEventListener getFocused()
+  METHOD List children()
+  METHOD NarrationPriority narrationPriority()
+  METHOD Optional getChildAt(double, double)
+  METHOD ScreenRectangle getRectangle()
+  METHOD boolean isActive()
+  METHOD boolean isDragging()
+  METHOD boolean isFocused()
+  METHOD boolean isHovered()
+  METHOD boolean isHoveredOrFocused()
+  METHOD boolean isMouseOver(double, double)
+  METHOD boolean mouseClicked(MouseButtonEvent, boolean)
+  METHOD boolean mouseDragged(MouseButtonEvent, double, double)
+  METHOD boolean mouseReleased(MouseButtonEvent)
+  METHOD boolean mouseScrolled(double, double, double, double)
+  METHOD boolean updateScrolling(MouseButtonEvent)
+  METHOD default Collection getNarratables()
+  METHOD default ComponentPath getCurrentFocusPath()
+  METHOD default ScreenRectangle getBorderForArrowNavigation(ScreenDirection)
+  METHOD default boolean charTyped(CharacterEvent)
+  METHOD default boolean keyPressed(KeyEvent)
+  METHOD default boolean keyReleased(KeyEvent)
+  METHOD default boolean shouldTakeFocusAfterInteraction()
+  METHOD default void mouseMoved(double, double)
+  METHOD default void setPosition(int, int)
+  METHOD double scrollAmount()
+  METHOD float getAlpha()
+  METHOD int getBottom()
+  METHOD int getHeight()
+  METHOD int getNextY()
+  METHOD int getRight()
+  METHOD int getRowBottom(int)
+  METHOD int getRowLeft()
+  METHOD int getRowRight()
+  METHOD int getRowTop(int)
+  METHOD int getRowWidth()
+  METHOD int getTabOrderGroup()
+  METHOD int getWidth()
+  METHOD int getX()
+  METHOD int getY()
+  METHOD int maxScrollAmount()
+  METHOD static MutableComponent wrapDefaultNarrationMessage(Component)
+  METHOD static void playButtonClickSound(SoundManager)
+  METHOD void onClick(MouseButtonEvent, boolean)
+  METHOD void onRelease(MouseButtonEvent)
+  METHOD void playDownSound(SoundManager)
+  METHOD void refreshScrollAmount()
+  METHOD void render(GuiGraphics, int, int, float)
+  METHOD void renderWidget(GuiGraphics, int, int, float)
+  METHOD void replaceEntries(Collection)
+  METHOD void setAlpha(float)
+  METHOD void setDragging(boolean)
+  METHOD void setFocused(GuiEventListener)
+  METHOD void setFocused(boolean)
+  METHOD void setHeight(int)
+  METHOD void setMessage(Component)
+  METHOD void setRectangle(int, int, int, int)
+  METHOD void setScrollAmount(double)
+  METHOD void setSelected(Entry)
+  METHOD void setSize(int, int)
+  METHOD void setTabOrderGroup(int)
+  METHOD void setTooltip(Tooltip)
+  METHOD void setTooltipDelay(Duration)
+  METHOD void setWidth(int)
+  METHOD void setX(int)
+  METHOD void setY(int)
+  METHOD void updateNarration(NarrationElementOutput)
+  METHOD void updateSize(int, HeaderAndFooterLayout)
+  METHOD void updateSizeAndPosition(int, int, int)
+  METHOD void updateSizeAndPosition(int, int, int, int)
+  METHOD void updateWidgetNarration(NarrationElementOutput)
+  METHOD void visitWidgets(Consumer)
+
+=== net.minecraft.client.gui.screens.Screen ===
+  extends net.minecraft.client.gui.components.events.AbstractContainerEventHandler
+  implements net.minecraft.client.gui.components.Renderable
+  CTOR Component
+  CTOR Minecraft, Font, Component
+  FIELD int height
+  FIELD int width
+  FIELD static Identifier FOOTER_SEPARATOR
+  FIELD static Identifier HEADER_SEPARATOR
+  FIELD static Identifier INWORLD_FOOTER_SEPARATOR
+  FIELD static Identifier INWORLD_HEADER_SEPARATOR
+  FIELD static Identifier MENU_BACKGROUND
+  METHOD Component getNarrationMessage()
+  METHOD Component getTitle()
+  METHOD Font getFont()
+  METHOD GuiEventListener getFocused()
+  METHOD List children()
+  METHOD Music getBackgroundMusic()
+  METHOD ScreenRectangle getRectangle()
+  METHOD boolean canInterruptWithAnotherScreen()
+  METHOD boolean isAllowedInPortal()
+  METHOD boolean isDragging()
+  METHOD boolean isInGameUi()
+  METHOD boolean isMouseOver(double, double)
+  METHOD boolean isPauseScreen()
+  METHOD boolean keyPressed(KeyEvent)
+  METHOD boolean shouldCloseOnEsc()
+  METHOD boolean showsActiveEffects()
+  METHOD default ComponentPath getCurrentFocusPath()
+  METHOD default ComponentPath nextFocusPath(FocusNavigationEvent)
+  METHOD default Optional getChildAt(double, double)
+  METHOD default ScreenRectangle getBorderForArrowNavigation(ScreenDirection)
+  METHOD default boolean charTyped(CharacterEvent)
+  METHOD default boolean isFocused()
+  METHOD default boolean keyReleased(KeyEvent)
+  METHOD default boolean mouseClicked(MouseButtonEvent, boolean)
+  METHOD default boolean mouseDragged(MouseButtonEvent, double, double)
+  METHOD default boolean mouseReleased(MouseButtonEvent)
+  METHOD default boolean mouseScrolled(double, double, double, double)
+  METHOD default boolean shouldTakeFocusAfterInteraction()
+  METHOD default int getTabOrderGroup()
+  METHOD default void mouseMoved(double, double)
+  METHOD default void setFocused(boolean)
+  METHOD static List getTooltipFromItem(Minecraft, ItemStack)
+  METHOD static NarratableSearchResult findNarratableWidget(List, NarratableEntry)
+  METHOD static void renderMenuBackgroundTexture(GuiGraphics, Identifier, int, int, float, float, int, int)
+  METHOD void added()
+  METHOD void afterKeyboardAction()
+  METHOD void afterMouseAction()
+  METHOD void afterMouseMove()
+  METHOD void clearFocus()
+  METHOD void fillCrashDetails(CrashReport)
+  METHOD void handleDelayedNarration()
+  METHOD void init(int, int)
+  METHOD void onClose()
+  METHOD void onFilesDrop(List)
+  METHOD void removed()
+  METHOD void render(GuiGraphics, int, int, float)
+  METHOD void renderBackground(GuiGraphics, int, int, float)
+  METHOD void renderTransparentBackground(GuiGraphics)
+  METHOD void renderWithTooltipAndSubtitles(GuiGraphics, int, int, float)
+  METHOD void resize(int, int)
+  METHOD void setDragging(boolean)
+  METHOD void setFocused(GuiEventListener)
+  METHOD void tick()
+  METHOD void triggerImmediateNarration(boolean)
+  METHOD void updateNarratorStatus(boolean)
+
+=== net.minecraft.client.renderer.MultiBufferSource (interface) ===
+  METHOD abstract VertexConsumer getBuffer(RenderType)
+  METHOD static BufferSource immediate(ByteBufferBuilder)
+  METHOD static BufferSource immediateWithBuffers(SequencedMap, ByteBufferBuilder)
+
+=== net.minecraft.client.renderer.block.BlockRenderDispatcher ===
+  implements net.minecraft.server.packs.resources.ResourceManagerReloadListener
+  implements net.fabricmc.fabric.api.renderer.v1.render.FabricBlockRenderManager
+  CTOR BlockModelShaper, MaterialSet, BlockColors
+  METHOD BlockModelShaper getBlockModelShaper()
+  METHOD BlockStateModel getBlockModel(BlockState)
+  METHOD ModelBlockRenderer getModelRenderer()
+  METHOD default CompletableFuture reload(SharedState, Executor, PreparationBarrier, Executor)
+  METHOD default String getName()
+  METHOD default void prepareSharedState(SharedState)
+  METHOD default void renderBlockAsEntity(BlockState, PoseStack, MultiBufferSource, int, int, BlockAndTintGetter, BlockPos)
+  METHOD void onResourceManagerReload(ResourceManager)
+  METHOD void renderBatched(BlockState, BlockPos, BlockAndTintGetter, PoseStack, VertexConsumer, boolean, List)
+  METHOD void renderBreakingTexture(BlockState, BlockPos, BlockAndTintGetter, PoseStack, VertexConsumer)
+  METHOD void renderLiquid(BlockPos, BlockAndTintGetter, VertexConsumer, BlockState, FluidState)
+  METHOD void renderSingleBlock(BlockState, PoseStack, MultiBufferSource, int, int)
+
+=== net.minecraft.client.renderer.rendertype.LayeringTransform ===
+  CTOR String, Consumer
+  FIELD static LayeringTransform NO_LAYERING
+  FIELD static LayeringTransform VIEW_OFFSET_Z_LAYERING
+  FIELD static LayeringTransform VIEW_OFFSET_Z_LAYERING_FORWARD
+  METHOD Consumer getModifier()
+  METHOD String toString()
+
+=== net.minecraft.client.renderer.rendertype.OutputTarget ===
+  CTOR String, Supplier
+  FIELD static OutputTarget ITEM_ENTITY_TARGET
+  FIELD static OutputTarget MAIN_TARGET
+  FIELD static OutputTarget OUTLINE_TARGET
+  FIELD static OutputTarget WEATHER_TARGET
+  METHOD RenderTarget getRenderTarget()
+  METHOD String toString()
+
+=== net.minecraft.client.renderer.rendertype.RenderSetup ===
+  CTOR RenderPipeline, Map, boolean, boolean, LayeringTransform, OutputTarget, TextureTransform, OutlineProperty, boolean, boolean, int
+  METHOD Map getTextures()
+  METHOD String toString()
+  METHOD static RenderSetupBuilder builder(RenderPipeline)
+
+=== net.minecraft.client.renderer.rendertype.RenderType ===
+  CTOR String, RenderSetup
+  FIELD static int BIG_BUFFER_SIZE
+  FIELD static int SMALL_BUFFER_SIZE
+  FIELD static int TRANSIENT_BUFFER_SIZE
+  METHOD Mode mode()
+  METHOD Optional outline()
+  METHOD RenderPipeline pipeline()
+  METHOD String toString()
+  METHOD VertexFormat format()
+  METHOD boolean affectsCrumbling()
+  METHOD boolean canConsolidateConsecutiveGeometry()
+  METHOD boolean isOutline()
+  METHOD boolean sortOnUpload()
+  METHOD int bufferSize()
+  METHOD static RenderType create(String, RenderSetup)
+  METHOD void draw(MeshData)
+
+=== net.minecraft.client.renderer.rendertype.RenderType ===
+  CTOR String, RenderSetup
+  FIELD static int BIG_BUFFER_SIZE
+  FIELD static int SMALL_BUFFER_SIZE
+  FIELD static int TRANSIENT_BUFFER_SIZE
+  METHOD Mode mode()
+  METHOD Optional outline()
+  METHOD RenderPipeline pipeline()
+  METHOD String toString()
+  METHOD VertexFormat format()
+  METHOD boolean affectsCrumbling()
+  METHOD boolean canConsolidateConsecutiveGeometry()
+  METHOD boolean isOutline()
+  METHOD boolean sortOnUpload()
+  METHOD int bufferSize()
+  METHOD static RenderType create(String, RenderSetup)
+  METHOD void draw(MeshData)
+
+=== net.minecraft.client.renderer.rendertype.RenderTypes ===
+  CTOR 
+  FIELD static RenderType LINES
+  FIELD static RenderType LINES_TRANSLUCENT
+  FIELD static RenderType SECONDARY_BLOCK_OUTLINE
+  FIELD static Supplier MOVING_BLOCK_SAMPLER
+  METHOD static RenderType armorCutoutNoCull(Identifier)
+  METHOD static RenderType armorEntityGlint()
+  METHOD static RenderType armorTranslucent(Identifier)
+  METHOD static RenderType beaconBeam(Identifier, boolean)
+  METHOD static RenderType blockScreenEffect(Identifier)
+  METHOD static RenderType breezeEyes(Identifier)
+  METHOD static RenderType breezeWind(Identifier, float, float)
+  METHOD static RenderType createArmorDecalCutoutNoCull(Identifier)
+  METHOD static RenderType crumbling(Identifier)
+  METHOD static RenderType cutoutMovingBlock()
+  METHOD static RenderType debugFilledBox()
+  METHOD static RenderType debugPoint()
+  METHOD static RenderType debugQuads()
+  METHOD static RenderType debugTriangleFan()
+  METHOD static RenderType dragonExplosionAlpha(Identifier)
+  METHOD static RenderType dragonRays()
+  METHOD static RenderType dragonRaysDepth()
+  METHOD static RenderType endGateway()
+  METHOD static RenderType endPortal()
+  METHOD static RenderType energySwirl(Identifier, float, float)
+  METHOD static RenderType entityCutout(Identifier)
+  METHOD static RenderType entityCutoutNoCull(Identifier)
+  METHOD static RenderType entityCutoutNoCull(Identifier, boolean)
+  METHOD static RenderType entityCutoutNoCullZOffset(Identifier)
+  METHOD static RenderType entityCutoutNoCullZOffset(Identifier, boolean)
+  METHOD static RenderType entityDecal(Identifier)
+  METHOD static RenderType entityGlint()
+  METHOD static RenderType entityNoOutline(Identifier)
+  METHOD static RenderType entityShadow(Identifier)
+  METHOD static RenderType entitySmoothCutout(Identifier)
+  METHOD static RenderType entitySolid(Identifier)
+  METHOD static RenderType entitySolidZOffsetForward(Identifier)
+  METHOD static RenderType entityTranslucent(Identifier)
+  METHOD static RenderType entityTranslucent(Identifier, boolean)
+  METHOD static RenderType entityTranslucentEmissive(Identifier)
+  METHOD static RenderType entityTranslucentEmissive(Identifier, boolean)
+  METHOD static RenderType eyes(Identifier)
+  METHOD static RenderType fireScreenEffect(Identifier)
+  METHOD static RenderType glint()
+  METHOD static RenderType glintTranslucent()
+  METHOD static RenderType itemEntityTranslucentCull(Identifier)
+  METHOD static RenderType leash()
+  METHOD static RenderType lightning()
+  METHOD static RenderType lines()
+  METHOD static RenderType linesTranslucent()
+  METHOD static RenderType outline(Identifier)
+  METHOD static RenderType secondaryBlockOutline()
+  METHOD static RenderType solidMovingBlock()
+  METHOD static RenderType text(Identifier)
+  METHOD static RenderType textBackground()
+  METHOD static RenderType textBackgroundSeeThrough()
+  METHOD static RenderType textIntensity(Identifier)
+  METHOD static RenderType textIntensityPolygonOffset(Identifier)
+  METHOD static RenderType textIntensitySeeThrough(Identifier)
+  METHOD static RenderType textPolygonOffset(Identifier)
+  METHOD static RenderType textSeeThrough(Identifier)
+  METHOD static RenderType translucentMovingBlock()
+  METHOD static RenderType tripwireMovingBlock()
+  METHOD static RenderType waterMask()
+  METHOD static RenderType weather(Identifier, boolean)
+
+=== net.minecraft.client.renderer.rendertype.TextureTransform ===
+  CTOR String, Supplier
+  FIELD static TextureTransform ARMOR_ENTITY_GLINT_TEXTURING
+  FIELD static TextureTransform DEFAULT_TEXTURING
+  FIELD static TextureTransform ENTITY_GLINT_TEXTURING
+  FIELD static TextureTransform GLINT_TEXTURING
+  FIELD static double MAX_ENCHANTMENT_GLINT_SPEED_MILLIS
+  METHOD Matrix4f getMatrix()
+  METHOD String toString()
+
+=== net.minecraft.client.renderer.rendertype.package-info (interface) ===
+
+=== net.minecraft.client.renderer.texture.AbstractTexture ===
+  implements java.lang.AutoCloseable
+  CTOR 
+  METHOD GpuSampler getSampler()
+  METHOD GpuTexture getTexture()
+  METHOD GpuTextureView getTextureView()
+  METHOD void close()
+
+=== net.minecraft.client.renderer.texture.CubeMapTexture ===
+  extends net.minecraft.client.renderer.texture.ReloadableTexture
+  CTOR Identifier
+  METHOD GpuSampler getSampler()
+  METHOD GpuTexture getTexture()
+  METHOD GpuTextureView getTextureView()
+  METHOD Identifier resourceId()
+  METHOD TextureContents loadContents(ResourceManager)
+  METHOD void apply(TextureContents)
+  METHOD void close()
+
+=== net.minecraft.client.renderer.texture.Dumpable (interface) ===
+  METHOD abstract void dumpContents(Identifier, Path)
+
+=== net.minecraft.client.renderer.texture.DynamicTexture ===
+  extends net.minecraft.client.renderer.texture.AbstractTexture
+  implements net.minecraft.client.renderer.texture.Dumpable
+  CTOR Supplier, int, int, boolean
+  CTOR String, int, int, boolean
+  CTOR Supplier, NativeImage
+  METHOD GpuSampler getSampler()
+  METHOD GpuTexture getTexture()
+  METHOD GpuTextureView getTextureView()
+  METHOD NativeImage getPixels()
+  METHOD void close()
+  METHOD void dumpContents(Identifier, Path)
+  METHOD void setPixels(NativeImage)
+  METHOD void upload()
+
+=== net.minecraft.client.renderer.texture.MipmapGenerator ===
+  CTOR 
+  METHOD static NativeImage[] generateMipLevels(Identifier, NativeImage[], int, MipmapStrategy, float)
+
+=== net.minecraft.client.renderer.texture.MipmapStrategy ===
+  extends java.lang.Enum
+  implements net.minecraft.util.StringRepresentable
+  CTOR String, int, String
+  FIELD static Codec CODEC
+  FIELD static MipmapStrategy AUTO
+  FIELD static MipmapStrategy CUTOUT
+  FIELD static MipmapStrategy DARK_CUTOUT
+  FIELD static MipmapStrategy MEAN
+  FIELD static MipmapStrategy STRICT_CUTOUT
+  FIELD static int PRE_BUILT_MAP_THRESHOLD
+  METHOD Class getDeclaringClass()
+  METHOD Optional describeConstable()
+  METHOD String getSerializedName()
+  METHOD String name()
+  METHOD String toString()
+  METHOD boolean equals(Object)
+  METHOD int compareTo(Enum)
+  METHOD int compareTo(Object)
+  METHOD int hashCode()
+  METHOD int ordinal()
+  METHOD static Enum valueOf(Class, String)
+  METHOD static MipmapStrategy valueOf(String)
+  METHOD static MipmapStrategy[] values()
+
+=== net.minecraft.client.renderer.texture.MissingTextureAtlasSprite ===
+  CTOR 
+  METHOD static Identifier getLocation()
+  METHOD static NativeImage generateMissingImage()
+  METHOD static NativeImage generateMissingImage(int, int)
+  METHOD static SpriteContents create()
+
+=== net.minecraft.client.renderer.texture.OverlayTexture ===
+  implements java.lang.AutoCloseable
+  CTOR 
+  FIELD static int NO_OVERLAY
+  FIELD static int NO_WHITE_U
+  FIELD static int RED_OVERLAY_V
+  FIELD static int WHITE_OVERLAY_V
+  METHOD GpuTextureView getTextureView()
+  METHOD static int pack(float, boolean)
+  METHOD static int pack(int, int)
+  METHOD static int u(float)
+  METHOD static int v(boolean)
+  METHOD void close()
+
+=== net.minecraft.client.renderer.texture.ReloadableTexture ===
+  extends net.minecraft.client.renderer.texture.AbstractTexture
+  CTOR Identifier
+  METHOD GpuSampler getSampler()
+  METHOD GpuTexture getTexture()
+  METHOD GpuTextureView getTextureView()
+  METHOD Identifier resourceId()
+  METHOD abstract TextureContents loadContents(ResourceManager)
+  METHOD void apply(TextureContents)
+  METHOD void close()
+
+=== net.minecraft.client.renderer.texture.SimpleTexture ===
+  extends net.minecraft.client.renderer.texture.ReloadableTexture
+  CTOR Identifier
+  METHOD GpuSampler getSampler()
+  METHOD GpuTexture getTexture()
+  METHOD GpuTextureView getTextureView()
+  METHOD Identifier resourceId()
+  METHOD TextureContents loadContents(ResourceManager)
+  METHOD void apply(TextureContents)
+  METHOD void close()
+
+=== net.minecraft.client.renderer.texture.SkinTextureDownloader ===
+  CTOR Proxy, TextureManager, Executor
+  METHOD CompletableFuture downloadAndRegisterSkin(Identifier, Path, String, boolean)
+
+=== net.minecraft.client.renderer.texture.SpriteContents ===
+  implements net.minecraft.client.renderer.texture.Stitcher$Entry
+  implements java.lang.AutoCloseable
+  CTOR Identifier, FrameSize, NativeImage
+  CTOR Identifier, FrameSize, NativeImage, Optional, List, Optional
+  FIELD static int UBO_SIZE
+  METHOD AnimationState createAnimationState(GpuBufferSlice, int)
+  METHOD Identifier name()
+  METHOD IntStream getUniqueFrames()
+  METHOD Optional getAdditionalMetadata(MetadataSectionType)
+  METHOD String toString()
+  METHOD boolean isAnimated()
+  METHOD boolean isTransparent(int, int, int)
+  METHOD int height()
+  METHOD int width()
+  METHOD void close()
+  METHOD void increaseMipLevel(int)
+  METHOD void uploadFirstFrame(GpuTexture, int)
+
+=== net.minecraft.client.renderer.texture.SpriteLoader ===
+  CTOR Identifier, int
+  METHOD CompletableFuture loadAndStitch(ResourceManager, Identifier, int, Executor, Set)
+  METHOD static SpriteLoader create(TextureAtlas)
+
+=== net.minecraft.client.renderer.texture.Stitcher ===
+  CTOR int, int, int, int
+  METHOD int getHeight()
+  METHOD int getWidth()
+  METHOD void gatherSprites(SpriteLoader)
+  METHOD void registerSprite(Entry)
+  METHOD void stitch()
+
+=== net.minecraft.client.renderer.texture.StitcherException ===
+  extends java.lang.RuntimeException
+  CTOR Entry, Collection
+  METHOD Collection getAllSprites()
+  METHOD StackTraceElement[] getStackTrace()
+  METHOD String getLocalizedMessage()
+  METHOD String getMessage()
+  METHOD String toString()
+  METHOD Throwable fillInStackTrace()
+  METHOD Throwable getCause()
+  METHOD Throwable initCause(Throwable)
+  METHOD Throwable[] getSuppressed()
+  METHOD void addSuppressed(Throwable)
+  METHOD void printStackTrace()
+  METHOD void printStackTrace(PrintStream)
+  METHOD void printStackTrace(PrintWriter)
+  METHOD void setStackTrace(StackTraceElement[])
+
+=== net.minecraft.client.renderer.texture.TextureAtlas ===
+  extends net.minecraft.client.renderer.texture.AbstractTexture
+  implements net.minecraft.client.renderer.texture.Dumpable
+  implements net.minecraft.client.renderer.texture.TickableTexture
+  implements net.fabricmc.fabric.api.renderer.v1.sprite.FabricSpriteAtlasTexture
+  CTOR Identifier
+  FIELD static Identifier LOCATION_BLOCKS
+  FIELD static Identifier LOCATION_ITEMS
+  FIELD static Identifier LOCATION_PARTICLES
+  METHOD GpuSampler getSampler()
+  METHOD GpuTexture getTexture()
+  METHOD GpuTextureView getTextureView()
+  METHOD Identifier location()
+  METHOD TextureAtlasSprite getSprite(Identifier)
+  METHOD TextureAtlasSprite missingSprite()
+  METHOD default SpriteFinder spriteFinder()
+  METHOD int maxSupportedTextureSize()
+  METHOD void clearTextureData()
+  METHOD void close()
+  METHOD void cycleAnimationFrames()
+  METHOD void dumpContents(Identifier, Path)
+  METHOD void tick()
+  METHOD void upload(Preparations)
+
+=== net.minecraft.client.renderer.texture.TextureAtlasSprite ===
+  implements java.lang.AutoCloseable
+  CTOR Identifier, SpriteContents, int, int, int, int, int
+  METHOD AnimationState createAnimationState(GpuBufferSlice, int)
+  METHOD Identifier atlasLocation()
+  METHOD SpriteContents contents()
+  METHOD String toString()
+  METHOD VertexConsumer wrap(VertexConsumer)
+  METHOD float getU(float)
+  METHOD float getU0()
+  METHOD float getU1()
+  METHOD float getV(float)
+  METHOD float getV0()
+  METHOD float getV1()
+  METHOD int getX()
+  METHOD int getY()
+  METHOD void close()
+  METHOD void uploadFirstFrame(GpuTexture, int)
+  METHOD void uploadSpriteUbo(ByteBuffer, int, int, int, int, int)
+
+=== net.minecraft.client.renderer.texture.TextureContents ===
+  extends java.lang.Record
+  implements java.io.Closeable
+  CTOR NativeImage, TextureMetadataSection
+  METHOD NativeImage image()
+  METHOD String toString()
+  METHOD TextureMetadataSection metadata()
+  METHOD boolean blur()
+  METHOD boolean clamp()
+  METHOD boolean equals(Object)
+  METHOD int hashCode()
+  METHOD static TextureContents createMissing()
+  METHOD static TextureContents load(ResourceManager, Identifier)
+  METHOD void close()
+
+=== net.minecraft.client.renderer.texture.TextureManager ===
+  implements net.minecraft.server.packs.resources.PreparableReloadListener
+  implements java.lang.AutoCloseable
+  CTOR ResourceManager
+  FIELD static Identifier INTENTIONAL_MISSING_TEXTURE
+  METHOD AbstractTexture getTexture(Identifier)
+  METHOD CompletableFuture reload(SharedState, Executor, PreparationBarrier, Executor)
+  METHOD default String getName()
+  METHOD default void prepareSharedState(SharedState)
+  METHOD void close()
+  METHOD void dumpAllSheets(Path)
+  METHOD void register(Identifier, AbstractTexture)
+  METHOD void registerAndLoad(Identifier, ReloadableTexture)
+  METHOD void registerForNextReload(Identifier)
+  METHOD void release(Identifier)
+  METHOD void tick()
+
+=== net.minecraft.client.renderer.texture.TickableTexture (interface) ===
+  METHOD abstract void tick()
+
+=== net.minecraft.client.renderer.texture.atlas.SpriteResourceLoader (interface) ===
+  FIELD static Logger LOGGER
+  METHOD abstract SpriteContents loadSprite(Identifier, Resource)
+  METHOD static SpriteResourceLoader create(Set)
+
+=== net.minecraft.client.renderer.texture.atlas.SpriteSource (interface) ===
+  FIELD static FileToIdConverter TEXTURE_ID_CONVERTER
+  METHOD abstract MapCodec codec()
+  METHOD abstract void run(ResourceManager, Output)
+
+=== net.minecraft.client.renderer.texture.atlas.SpriteSourceList ===
+  CTOR List
+  METHOD List list(ResourceManager)
+  METHOD static SpriteSourceList load(ResourceManager, Identifier)
+
+=== net.minecraft.client.renderer.texture.atlas.SpriteSources ===
+  CTOR 
+  FIELD static Codec CODEC
+  FIELD static Codec FILE_CODEC
+  METHOD static void bootstrap()
+
+=== net.minecraft.client.renderer.texture.atlas.package-info (interface) ===
+
+=== net.minecraft.client.renderer.texture.atlas.sources.DirectoryLister ===
+  extends java.lang.Record
+  implements net.minecraft.client.renderer.texture.atlas.SpriteSource
+  CTOR String, String
+  FIELD static FileToIdConverter TEXTURE_ID_CONVERTER
+  FIELD static MapCodec MAP_CODEC
+  METHOD MapCodec codec()
+  METHOD String idPrefix()
+  METHOD String sourcePath()
+  METHOD String toString()
+  METHOD boolean equals(Object)
+  METHOD int hashCode()
+  METHOD void run(ResourceManager, Output)
+
+=== net.minecraft.client.renderer.texture.atlas.sources.LazyLoadedImage ===
+  CTOR Identifier, Resource, int
+  METHOD NativeImage get()
+  METHOD void release()
+
+=== net.minecraft.client.renderer.texture.atlas.sources.PalettedPermutations ===
+  extends java.lang.Record
+  implements net.minecraft.client.renderer.texture.atlas.SpriteSource
+  CTOR List, Identifier, Map
+  CTOR List, Identifier, Map, String
+  FIELD static FileToIdConverter TEXTURE_ID_CONVERTER
+  FIELD static MapCodec MAP_CODEC
+  FIELD static String DEFAULT_SEPARATOR
+  METHOD Identifier paletteKey()
+  METHOD List textures()
+  METHOD Map permutations()
+  METHOD MapCodec codec()
+  METHOD String separator()
+  METHOD String toString()
+  METHOD boolean equals(Object)
+  METHOD int hashCode()
+  METHOD void run(ResourceManager, Output)
+
+=== net.minecraft.client.renderer.texture.atlas.sources.SingleFile ===
+  extends java.lang.Record
+  implements net.minecraft.client.renderer.texture.atlas.SpriteSource
+  CTOR Identifier
+  CTOR Identifier, Optional
+  FIELD static FileToIdConverter TEXTURE_ID_CONVERTER
+  FIELD static MapCodec MAP_CODEC
+  METHOD Identifier resourceId()
+  METHOD MapCodec codec()
+  METHOD Optional spriteId()
+  METHOD String toString()
+  METHOD boolean equals(Object)
+  METHOD int hashCode()
+  METHOD void run(ResourceManager, Output)
+
+=== net.minecraft.client.renderer.texture.atlas.sources.SourceFilter ===
+  extends java.lang.Record
+  implements net.minecraft.client.renderer.texture.atlas.SpriteSource
+  CTOR IdentifierPattern
+  FIELD static FileToIdConverter TEXTURE_ID_CONVERTER
+  FIELD static MapCodec MAP_CODEC
+  METHOD IdentifierPattern filter()
+  METHOD MapCodec codec()
+  METHOD String toString()
+  METHOD boolean equals(Object)
+  METHOD int hashCode()
+  METHOD void run(ResourceManager, Output)
+
+=== net.minecraft.client.renderer.texture.atlas.sources.Unstitcher ===
+  extends java.lang.Record
+  implements net.minecraft.client.renderer.texture.atlas.SpriteSource
+  CTOR Identifier, List, double, double
+  FIELD static FileToIdConverter TEXTURE_ID_CONVERTER
+  FIELD static MapCodec MAP_CODEC
+  METHOD Identifier resource()
+  METHOD List regions()
+  METHOD MapCodec codec()
+  METHOD String toString()
+  METHOD boolean equals(Object)
+  METHOD double xDivisor()
+  METHOD double yDivisor()
+  METHOD int hashCode()
+  METHOD void run(ResourceManager, Output)
+
+=== net.minecraft.client.renderer.texture.atlas.sources.package-info (interface) ===
+
+=== net.minecraft.client.renderer.texture.package-info (interface) ===
+
+=== net.minecraft.core.Registry (interface) ===
+  implements com.mojang.serialization.Keyable
+  implements net.minecraft.core.HolderLookup$RegistryLookup
+  implements net.minecraft.core.IdMap
+  implements net.fabricmc.fabric.api.event.registry.FabricRegistry
+  FIELD static int DEFAULT
+  METHOD abstract Holder wrapAsHolder(Object)
+  METHOD abstract Identifier getKey(Object)
+  METHOD abstract Iterator iterator()
+  METHOD abstract Lifecycle registryLifecycle()
+  METHOD abstract Object byId(int)
+  METHOD abstract Object getValue(Identifier)
+  METHOD abstract Object getValue(ResourceKey)
+  METHOD abstract Optional get(Identifier)
+  METHOD abstract Optional get(ResourceKey)
+  METHOD abstract Optional get(TagKey)
+  METHOD abstract Optional get(int)
+  METHOD abstract Optional getAny()
+  METHOD abstract Optional getRandom(RandomSource)
+  METHOD abstract Optional getResourceKey(Object)
+  METHOD abstract Optional registrationInfo(ResourceKey)
+  METHOD abstract PendingTags prepareTagReload(LoadResult)
+  METHOD abstract Reference createIntrusiveHolder(Object)
+  METHOD abstract Registry freeze()
+  METHOD abstract ResourceKey key()
+  METHOD abstract Set entrySet()
+  METHOD abstract Set keySet()
+  METHOD abstract Set registryKeySet()
+  METHOD abstract Stream getTags()
+  METHOD abstract Stream listElements()
+  METHOD abstract Stream listTags()
+  METHOD abstract boolean containsKey(Identifier)
+  METHOD abstract boolean containsKey(ResourceKey)
+  METHOD abstract int getId(Object)
+  METHOD abstract int size()
+  METHOD default Codec byNameCodec()
+  METHOD default Codec holderByNameCodec()
+  METHOD default IdMap asHolderIdMap()
+  METHOD default Iterable getTagOrEmpty(TagKey)
+  METHOD default Named getOrThrow(TagKey)
+  METHOD default Object byIdOrThrow(int)
+  METHOD default Object getValueOrThrow(ResourceKey)
+  METHOD default Optional getOptional(Identifier)
+  METHOD default Optional getOptional(ResourceKey)
+  METHOD default Optional getRandomElementOf(TagKey, RandomSource)
+  METHOD default Reference getOrThrow(ResourceKey)
+  METHOD default RegistryLookup filterElements(Predicate)
+  METHOD default RegistryLookup filterFeatures(FeatureFlagSet)
+  METHOD default Spliterator spliterator()
+  METHOD default Stream keys(DynamicOps)
+  METHOD default Stream listElementIds()
+  METHOD default Stream listTagIds()
+  METHOD default Stream stream()
+  METHOD default boolean canSerializeIn(HolderOwner)
+  METHOD default int getIdOrThrow(Object)
+  METHOD default void addAlias(Identifier, Identifier)
+  METHOD default void forEach(Consumer)
+  METHOD static Object register(Registry, Identifier, Object)
+  METHOD static Object register(Registry, ResourceKey, Object)
+  METHOD static Object register(Registry, String, Object)
+  METHOD static Reference registerForHolder(Registry, Identifier, Object)
+  METHOD static Reference registerForHolder(Registry, ResourceKey, Object)
+
+=== net.minecraft.nbt.CompoundTag ===
+  implements net.minecraft.nbt.Tag
+  CTOR Map
+  CTOR 
+  FIELD static Codec CODEC
+  FIELD static TagType TYPE
+  FIELD static byte TAG_BYTE
+  FIELD static byte TAG_BYTE_ARRAY
+  FIELD static byte TAG_COMPOUND
+  FIELD static byte TAG_DOUBLE
+  FIELD static byte TAG_END
+  FIELD static byte TAG_FLOAT
+  FIELD static byte TAG_INT
+  FIELD static byte TAG_INT_ARRAY
+  FIELD static byte TAG_LIST
+  FIELD static byte TAG_LONG
+  FIELD static byte TAG_LONG_ARRAY
+  FIELD static byte TAG_SHORT
+  FIELD static byte TAG_STRING
+  FIELD static int ARRAY_HEADER
+  FIELD static int MAX_DEPTH
+  FIELD static int OBJECT_HEADER
+  FIELD static int OBJECT_REFERENCE
+  FIELD static int STRING_SIZE
+  METHOD Collection values()
+  METHOD CompoundTag copy()
+  METHOD CompoundTag getCompoundOrEmpty(String)
+  METHOD CompoundTag merge(CompoundTag)
+  METHOD ListTag getListOrEmpty(String)
+  METHOD Optional asCompound()
+  METHOD Optional getBoolean(String)
+  METHOD Optional getByte(String)
+  METHOD Optional getByteArray(String)
+  METHOD Optional getCompound(String)
+  METHOD Optional getDouble(String)
+  METHOD Optional getFloat(String)
+  METHOD Optional getInt(String)
+  METHOD Optional getIntArray(String)
+  METHOD Optional getList(String)
+  METHOD Optional getLong(String)
+  METHOD Optional getLongArray(String)
+  METHOD Optional getShort(String)
+  METHOD Optional getString(String)
+  METHOD Optional read(MapCodec)
+  METHOD Optional read(MapCodec, DynamicOps)
+  METHOD Optional read(String, Codec)
+  METHOD Optional read(String, Codec, DynamicOps)
+  METHOD Set entrySet()
+  METHOD Set keySet()
+  METHOD String getStringOr(String, String)
+  METHOD String toString()
+  METHOD Tag copy()
+  METHOD Tag get(String)
+  METHOD Tag put(String, Tag)
+  METHOD Tag remove(String)
+  METHOD TagType getType()
+  METHOD ValueResult accept(StreamTagVisitor)
+  METHOD boolean contains(String)
+  METHOD boolean equals(Object)
+  METHOD boolean getBooleanOr(String, boolean)
+  METHOD boolean isEmpty()
+  METHOD byte getByteOr(String, byte)
+  METHOD byte getId()
+  METHOD default Optional asBoolean()
+  METHOD default Optional asByte()
+  METHOD default Optional asByteArray()
+  METHOD default Optional asDouble()
+  METHOD default Optional asFloat()
+  METHOD default Optional asInt()
+  METHOD default Optional asIntArray()
+  METHOD default Optional asList()
+  METHOD default Optional asLong()
+  METHOD default Optional asLongArray()
+  METHOD default Optional asNumber()
+  METHOD default Optional asShort()
+  METHOD default Optional asString()
+  METHOD default void acceptAsRoot(StreamTagVisitor)
+  METHOD double getDoubleOr(String, double)
+  METHOD float getFloatOr(String, float)
+  METHOD int getIntOr(String, int)
+  METHOD int hashCode()
+  METHOD int size()
+  METHOD int sizeInBytes()
+  METHOD long getLongOr(String, long)
+  METHOD short getShortOr(String, short)
+  METHOD void accept(TagVisitor)
+  METHOD void forEach(BiConsumer)
+  METHOD void putBoolean(String, boolean)
+  METHOD void putByte(String, byte)
+  METHOD void putByteArray(String, byte[])
+  METHOD void putDouble(String, double)
+  METHOD void putFloat(String, float)
+  METHOD void putInt(String, int)
+  METHOD void putIntArray(String, int[])
+  METHOD void putLong(String, long)
+  METHOD void putLongArray(String, long[])
+  METHOD void putShort(String, short)
+  METHOD void putString(String, String)
+  METHOD void store(MapCodec, DynamicOps, Object)
+  METHOD void store(MapCodec, Object)
+  METHOD void store(String, Codec, DynamicOps, Object)
+  METHOD void store(String, Codec, Object)
+  METHOD void storeNullable(String, Codec, DynamicOps, Object)
+  METHOD void storeNullable(String, Codec, Object)
+  METHOD void write(DataOutput)
+
+=== net.minecraft.nbt.ListTag ===
+  extends java.util.AbstractList
+  implements net.minecraft.nbt.CollectionTag
+  CTOR 
+  CTOR List
+  FIELD static TagType TYPE
+  FIELD static byte TAG_BYTE
+  FIELD static byte TAG_BYTE_ARRAY
+  FIELD static byte TAG_COMPOUND
+  FIELD static byte TAG_DOUBLE
+  FIELD static byte TAG_END
+  FIELD static byte TAG_FLOAT
+  FIELD static byte TAG_INT
+  FIELD static byte TAG_INT_ARRAY
+  FIELD static byte TAG_LIST
+  FIELD static byte TAG_LONG
+  FIELD static byte TAG_LONG_ARRAY
+  FIELD static byte TAG_SHORT
+  FIELD static byte TAG_STRING
+  FIELD static int ARRAY_HEADER
+  FIELD static int MAX_DEPTH
+  FIELD static int OBJECT_HEADER
+  FIELD static int OBJECT_REFERENCE
+  FIELD static int STRING_SIZE
+  METHOD CompoundTag getCompoundOrEmpty(int)
+  METHOD Iterator iterator()
+  METHOD List subList(int, int)
+  METHOD ListIterator listIterator()
+  METHOD ListIterator listIterator(int)
+  METHOD ListTag copy()
+  METHOD ListTag getListOrEmpty(int)
+  METHOD Object get(int)
+  METHOD Object remove(int)
+  METHOD Object set(int, Object)
+  METHOD Object[] toArray()
+  METHOD Object[] toArray(Object[])
+  METHOD Optional asList()
+  METHOD Optional getCompound(int)
+  METHOD Optional getDouble(int)
+  METHOD Optional getFloat(int)
+  METHOD Optional getInt(int)
+  METHOD Optional getIntArray(int)
+  METHOD Optional getList(int)
+  METHOD Optional getLongArray(int)
+  METHOD Optional getShort(int)
+  METHOD Optional getString(int)
+  METHOD Stream compoundStream()
+  METHOD Stream stream()
+  METHOD String getStringOr(int, String)
+  METHOD String toString()
+  METHOD Tag copy()
+  METHOD Tag get(int)
+  METHOD Tag remove(int)
+  METHOD Tag set(int, Tag)
+  METHOD TagType getType()
+  METHOD ValueResult accept(StreamTagVisitor)
+  METHOD boolean add(Object)
+  METHOD boolean addAll(Collection)
+  METHOD boolean addAll(int, Collection)
+  METHOD boolean addTag(int, Tag)
+  METHOD boolean contains(Object)
+  METHOD boolean containsAll(Collection)
+  METHOD boolean equals(Object)
+  METHOD boolean isEmpty()
+  METHOD boolean remove(Object)
+  METHOD boolean removeAll(Collection)
+  METHOD boolean retainAll(Collection)
+  METHOD boolean setTag(int, Tag)
+  METHOD byte getId()
+  METHOD default List reversed()
+  METHOD default Object getFirst()
+  METHOD default Object getLast()
+  METHOD default Object removeFirst()
+  METHOD default Object removeLast()
+  METHOD default Object[] toArray(IntFunction)
+  METHOD default Optional asBoolean()
+  METHOD default Optional asByte()
+  METHOD default Optional asByteArray()
+  METHOD default Optional asCompound()
+  METHOD default Optional asDouble()
+  METHOD default Optional asFloat()
+  METHOD default Optional asInt()
+  METHOD default Optional asIntArray()
+  METHOD default Optional asLong()
+  METHOD default Optional asLongArray()
+  METHOD default Optional asNumber()
+  METHOD default Optional asShort()
+  METHOD default Optional asString()
+  METHOD default SequencedCollection reversed()
+  METHOD default Spliterator spliterator()
+  METHOD default Stream parallelStream()
+  METHOD default boolean removeIf(Predicate)
+  METHOD default void acceptAsRoot(StreamTagVisitor)
+  METHOD default void addFirst(Object)
+  METHOD default void addLast(Object)
+  METHOD default void forEach(Consumer)
+  METHOD default void replaceAll(UnaryOperator)
+  METHOD default void sort(Comparator)
+  METHOD double getDoubleOr(int, double)
+  METHOD float getFloatOr(int, float)
+  METHOD int getIntOr(int, int)
+  METHOD int hashCode()
+  METHOD int indexOf(Object)
+  METHOD int lastIndexOf(Object)
+  METHOD int size()
+  METHOD int sizeInBytes()
+  METHOD short getShortOr(int, short)
+  METHOD void accept(TagVisitor)
+  METHOD void add(int, Object)
+  METHOD void add(int, Tag)
+  METHOD void addAndUnwrap(Tag)
+  METHOD void clear()
+  METHOD void write(DataOutput)
+
+=== net.minecraft.nbt.NbtAccounter ===
+  CTOR long, int
+  FIELD static int DEFAULT_NBT_QUOTA
+  FIELD static int UNCOMPRESSED_NBT_QUOTA
+  METHOD int getDepth()
+  METHOD long getUsage()
+  METHOD static NbtAccounter create(long)
+  METHOD static NbtAccounter defaultQuota()
+  METHOD static NbtAccounter uncompressedQuota()
+  METHOD static NbtAccounter unlimitedHeap()
+  METHOD void accountBytes(long)
+  METHOD void accountBytes(long, long)
+  METHOD void popDepth()
+  METHOD void pushDepth()
+
+=== net.minecraft.nbt.NbtIo ===
+  CTOR 
+  METHOD static CompoundTag read(DataInput)
+  METHOD static CompoundTag read(DataInput, NbtAccounter)
+  METHOD static CompoundTag read(Path)
+  METHOD static CompoundTag readCompressed(InputStream, NbtAccounter)
+  METHOD static CompoundTag readCompressed(Path, NbtAccounter)
+  METHOD static Tag readAnyTag(DataInput, NbtAccounter)
+  METHOD static Tag readUnnamedTag(DataInput, NbtAccounter)
+  METHOD static void parse(DataInput, StreamTagVisitor, NbtAccounter)
+  METHOD static void parseCompressed(InputStream, StreamTagVisitor, NbtAccounter)
+  METHOD static void parseCompressed(Path, StreamTagVisitor, NbtAccounter)
+  METHOD static void write(CompoundTag, DataOutput)
+  METHOD static void write(CompoundTag, Path)
+  METHOD static void writeAnyTag(Tag, DataOutput)
+  METHOD static void writeCompressed(CompoundTag, OutputStream)
+  METHOD static void writeCompressed(CompoundTag, Path)
+  METHOD static void writeUnnamedTag(Tag, DataOutput)
+  METHOD static void writeUnnamedTagWithFallback(Tag, DataOutput)
+
+=== net.minecraft.nbt.Tag (interface) ===
+  FIELD static byte TAG_BYTE
+  FIELD static byte TAG_BYTE_ARRAY
+  FIELD static byte TAG_COMPOUND
+  FIELD static byte TAG_DOUBLE
+  FIELD static byte TAG_END
+  FIELD static byte TAG_FLOAT
+  FIELD static byte TAG_INT
+  FIELD static byte TAG_INT_ARRAY
+  FIELD static byte TAG_LIST
+  FIELD static byte TAG_LONG
+  FIELD static byte TAG_LONG_ARRAY
+  FIELD static byte TAG_SHORT
+  FIELD static byte TAG_STRING
+  FIELD static int ARRAY_HEADER
+  FIELD static int MAX_DEPTH
+  FIELD static int OBJECT_HEADER
+  FIELD static int OBJECT_REFERENCE
+  FIELD static int STRING_SIZE
+  METHOD abstract String toString()
+  METHOD abstract Tag copy()
+  METHOD abstract TagType getType()
+  METHOD abstract ValueResult accept(StreamTagVisitor)
+  METHOD abstract byte getId()
+  METHOD abstract int sizeInBytes()
+  METHOD abstract void accept(TagVisitor)
+  METHOD abstract void write(DataOutput)
+  METHOD default Optional asBoolean()
+  METHOD default Optional asByte()
+  METHOD default Optional asByteArray()
+  METHOD default Optional asCompound()
+  METHOD default Optional asDouble()
+  METHOD default Optional asFloat()
+  METHOD default Optional asInt()
+  METHOD default Optional asIntArray()
+  METHOD default Optional asList()
+  METHOD default Optional asLong()
+  METHOD default Optional asLongArray()
+  METHOD default Optional asNumber()
+  METHOD default Optional asShort()
+  METHOD default Optional asString()
+  METHOD default void acceptAsRoot(StreamTagVisitor)
+
+=== net.minecraft.resources.Identifier ===
+  implements java.lang.Comparable
+  CTOR String, String
+  FIELD static Codec CODEC
+  FIELD static SimpleCommandExceptionType ERROR_INVALID
+  FIELD static StreamCodec STREAM_CODEC
+  FIELD static String DEFAULT_NAMESPACE
+  FIELD static String REALMS_NAMESPACE
+  FIELD static char NAMESPACE_SEPARATOR
+  METHOD Identifier withPath(String)
+  METHOD Identifier withPath(UnaryOperator)
+  METHOD Identifier withPrefix(String)
+  METHOD Identifier withSuffix(String)
+  METHOD String getNamespace()
+  METHOD String getPath()
+  METHOD String toDebugFileName()
+  METHOD String toLanguageKey()
+  METHOD String toLanguageKey(String)
+  METHOD String toLanguageKey(String, String)
+  METHOD String toShortLanguageKey()
+  METHOD String toShortString()
+  METHOD String toString()
+  METHOD boolean equals(Object)
+  METHOD int compareTo(Identifier)
+  METHOD int compareTo(Object)
+  METHOD int hashCode()
+  METHOD static DataResult read(String)
+  METHOD static Identifier bySeparator(String, char)
+  METHOD static Identifier fromNamespaceAndPath(String, String)
+  METHOD static Identifier parse(String)
+  METHOD static Identifier read(StringReader)
+  METHOD static Identifier readNonEmpty(StringReader)
+  METHOD static Identifier tryBuild(String, String)
+  METHOD static Identifier tryBySeparator(String, char)
+  METHOD static Identifier tryParse(String)
+  METHOD static Identifier withDefaultNamespace(String)
+  METHOD static boolean isAllowedInIdentifier(char)
+  METHOD static boolean isValidNamespace(String)
+  METHOD static boolean isValidPath(String)
+  METHOD static boolean validPathChar(char)
+
+=== net.minecraft.util.ARGB ===
+  CTOR 
+  METHOD static Vector3f vector3fFromRGB24(int)
+  METHOD static Vector4f vector4fFromARGB32(int)
+  METHOD static float alphaFloat(int)
+  METHOD static float blueFloat(int)
+  METHOD static float greenFloat(int)
+  METHOD static float redFloat(int)
+  METHOD static float srgbToLinearChannel(int)
+  METHOD static int addRgb(int, int)
+  METHOD static int alpha(int)
+  METHOD static int alphaBlend(int, int)
+  METHOD static int as8BitChannel(float)
+  METHOD static int average(int, int)
+  METHOD static int black(float)
+  METHOD static int black(int)
+  METHOD static int blue(int)
+  METHOD static int color(Vec3)
+  METHOD static int color(float, int)
+  METHOD static int color(int, int)
+  METHOD static int color(int, int, int)
+  METHOD static int color(int, int, int, int)
+  METHOD static int colorFromFloat(float, float, float, float)
+  METHOD static int fromABGR(int)
+  METHOD static int green(int)
+  METHOD static int greyscale(int)
+  METHOD static int linearLerp(float, int, int)
+  METHOD static int linearToSrgbChannel(float)
+  METHOD static int meanLinear(int, int, int, int)
+  METHOD static int multiply(int, int)
+  METHOD static int multiplyAlpha(int, float)
+  METHOD static int opaque(int)
+  METHOD static int red(int)
+  METHOD static int scaleRGB(int, float)
+  METHOD static int scaleRGB(int, float, float, float)
+  METHOD static int scaleRGB(int, int)
+  METHOD static int setBrightness(int, float)
+  METHOD static int srgbLerp(float, int, int)
+  METHOD static int subtractRgb(int, int)
+  METHOD static int toABGR(int)
+  METHOD static int transparent(int)
+  METHOD static int white(float)
+  METHOD static int white(int)
+
+=== net.minecraft.world.entity.player.Inventory ===
+  implements net.minecraft.world.Container
+  implements net.minecraft.world.Nameable
+  CTOR Player, EntityEquipment
+  FIELD Player player
+  FIELD static Int2ObjectMap EQUIPMENT_SLOT_MAPPING
+  FIELD static float DEFAULT_DISTANCE_BUFFER
+  FIELD static int INVENTORY_SIZE
+  FIELD static int NOT_FOUND_INDEX
+  FIELD static int POP_TIME_DURATION
+  FIELD static int SELECTION_SIZE
+  FIELD static int SLOT_BODY_ARMOR
+  FIELD static int SLOT_OFFHAND
+  FIELD static int SLOT_SADDLE
+  METHOD ClientboundSetPlayerInventoryPacket createInventoryUpdatePacket(int)
+  METHOD Component getName()
+  METHOD ItemStack getItem(int)
+  METHOD ItemStack getSelectedItem()
+  METHOD ItemStack removeFromSelected(boolean)
+  METHOD ItemStack removeItem(int, int)
+  METHOD ItemStack removeItemNoUpdate(int)
+  METHOD ItemStack setSelectedItem(ItemStack)
+  METHOD NonNullList getNonEquipmentItems()
+  METHOD boolean add(ItemStack)
+  METHOD boolean add(int, ItemStack)
+  METHOD boolean contains(ItemStack)
+  METHOD boolean contains(Predicate)
+  METHOD boolean contains(TagKey)
+  METHOD boolean isEmpty()
+  METHOD boolean stillValid(Player)
+  METHOD default Component getCustomName()
+  METHOD default Component getDisplayName()
+  METHOD default Iterator iterator()
+  METHOD default List getEntitiesWithContainerOpen()
+  METHOD default SlotAccess getSlot(int)
+  METHOD default SlotCollection getSlotsFromRange(IntList)
+  METHOD default Spliterator spliterator()
+  METHOD default String getPlainTextName()
+  METHOD default boolean canPlaceItem(int, ItemStack)
+  METHOD default boolean canTakeItem(Container, int, ItemStack)
+  METHOD default boolean hasAnyMatching(Predicate)
+  METHOD default boolean hasAnyOf(Set)
+  METHOD default boolean hasCustomName()
+  METHOD default int countItem(Item)
+  METHOD default int getMaxStackSize()
+  METHOD default int getMaxStackSize(ItemStack)
+  METHOD default void forEach(Consumer)
+  METHOD default void startOpen(ContainerUser)
+  METHOD default void stopOpen(ContainerUser)
+  METHOD int clearOrCountMatchingItems(Predicate, int, Container)
+  METHOD int findSlotMatchingCraftingIngredient(Holder, ItemStack)
+  METHOD int findSlotMatchingItem(ItemStack)
+  METHOD int getContainerSize()
+  METHOD int getFreeSlot()
+  METHOD int getSelectedSlot()
+  METHOD int getSlotWithRemainingSpace(ItemStack)
+  METHOD int getSuitableHotbarSlot()
+  METHOD int getTimesChanged()
+  METHOD static boolean isHotbarSlot(int)
+  METHOD static boolean isUsableForCrafting(ItemStack)
+  METHOD static int getSelectionSize()
+  METHOD void addAndPickItem(ItemStack)
+  METHOD void clearContent()
+  METHOD void dropAll()
+  METHOD void fillStackedContents(StackedItemContents)
+  METHOD void load(TypedInputList)
+  METHOD void pickSlot(int)
+  METHOD void placeItemBackInInventory(ItemStack)
+  METHOD void placeItemBackInInventory(ItemStack, boolean)
+  METHOD void removeItem(ItemStack)
+  METHOD void replaceWith(Inventory)
+  METHOD void save(TypedOutputList)
+  METHOD void setChanged()
+  METHOD void setItem(int, ItemStack)
+  METHOD void setSelectedSlot(int)
+  METHOD void tick()
+
+=== net.minecraft.world.item.BlockItem ===
+  extends net.minecraft.world.item.Item
+  CTOR Block, Properties
+  FIELD static Codec CODEC
+  FIELD static Identifier BASE_ATTACK_DAMAGE_ID
+  FIELD static Identifier BASE_ATTACK_SPEED_ID
+  FIELD static Map BY_BLOCK
+  FIELD static Set FILTERED_REGISTRIES
+  FIELD static StreamCodec STREAM_CODEC
+  FIELD static int ABSOLUTE_MAX_STACK_SIZE
+  FIELD static int DEFAULT_MAX_STACK_SIZE
+  FIELD static int MAX_BAR_WIDTH
+  METHOD Block getBlock()
+  METHOD BlockPlaceContext updatePlacementContext(BlockPlaceContext)
+  METHOD Component getName()
+  METHOD Component getName(ItemStack)
+  METHOD DamageSource getItemDamageSource(LivingEntity)
+  METHOD DataComponentMap components()
+  METHOD FeatureFlagSet requiredFeatures()
+  METHOD InteractionResult interactLivingEntity(ItemStack, Player, LivingEntity, InteractionHand)
+  METHOD InteractionResult place(BlockPlaceContext)
+  METHOD InteractionResult use(Level, Player, InteractionHand)
+  METHOD InteractionResult useOn(UseOnContext)
+  METHOD Item asItem()
+  METHOD ItemStack finishUsingItem(ItemStack, Level, LivingEntity)
+  METHOD ItemStack getCraftingRemainder()
+  METHOD ItemStack getDefaultInstance()
+  METHOD ItemUseAnimation getUseAnimation(ItemStack)
+  METHOD Optional getTooltipImage(ItemStack)
+  METHOD Reference builtInRegistryHolder()
+  METHOD String getDescriptionId()
+  METHOD String toString()
+  METHOD boolean canDestroyBlock(ItemStack, BlockState, Level, BlockPos, LivingEntity)
+  METHOD boolean canFitInsideContainerItems()
+  METHOD boolean isBarVisible(ItemStack)
+  METHOD boolean isCorrectToolForDrops(ItemStack, BlockState)
+  METHOD boolean isFoil(ItemStack)
+  METHOD boolean mineBlock(ItemStack, Level, BlockState, BlockPos, LivingEntity)
+  METHOD boolean overrideOtherStackedOnMe(ItemStack, ItemStack, Slot, ClickAction, Player, SlotAccess)
+  METHOD boolean overrideStackedOnOther(ItemStack, Slot, ClickAction, Player)
+  METHOD boolean releaseUsing(ItemStack, Level, LivingEntity, int)
+  METHOD boolean shouldPrintOpWarning(ItemStack, Player)
+  METHOD boolean useOnRelease(ItemStack)
+  METHOD default ItemStack getRecipeRemainder(ItemStack)
+  METHOD default String getCreatorNamespace(ItemStack)
+  METHOD default boolean allowComponentsUpdateAnimation(Player, InteractionHand, ItemStack, ItemStack)
+  METHOD default boolean allowContinuingBlockBreaking(Player, ItemStack, ItemStack)
+  METHOD default boolean canBeEnchantedWith(ItemStack, Holder, EnchantingContext)
+  METHOD default boolean isEnabled(FeatureFlagSet)
+  METHOD float getAttackDamageBonus(Entity, float, DamageSource)
+  METHOD float getDestroySpeed(ItemStack, BlockState)
+  METHOD int getBarColor(ItemStack)
+  METHOD int getBarWidth(ItemStack)
+  METHOD int getDefaultMaxStackSize()
+  METHOD int getUseDuration(ItemStack, LivingEntity)
+  METHOD static Item byBlock(Block)
+  METHOD static Item byId(int)
+  METHOD static boolean updateCustomBlockEntityTag(Level, Player, BlockPos, ItemStack)
+  METHOD static int getId(Item)
+  METHOD static void setBlockEntityData(ItemStack, BlockEntityType, TagValueOutput)
+  METHOD void appendHoverText(ItemStack, TooltipContext, TooltipDisplay, Consumer, TooltipFlag)
+  METHOD void hurtEnemy(ItemStack, LivingEntity, LivingEntity)
+  METHOD void inventoryTick(ItemStack, ServerLevel, Entity, EquipmentSlot)
+  METHOD void onCraftedBy(ItemStack, Player)
+  METHOD void onCraftedPostProcess(ItemStack, Level)
+  METHOD void onDestroyed(ItemEntity)
+  METHOD void onUseTick(Level, LivingEntity, ItemStack, int)
+  METHOD void postHurtEnemy(ItemStack, LivingEntity, LivingEntity)
+  METHOD void registerBlocks(Map, Item)
+
+=== net.minecraft.world.item.ItemStack ===
+  implements net.minecraft.core.component.DataComponentHolder
+  implements net.fabricmc.fabric.api.item.v1.FabricItemStack
+  CTOR ItemLike, int, PatchedDataComponentMap
+  CTOR ItemLike
+  CTOR Holder, int
+  CTOR Holder, int, DataComponentPatch
+  CTOR Holder
+  CTOR Void
+  CTOR ItemLike, int
+  FIELD static Codec CODEC
+  FIELD static Codec OPTIONAL_CODEC
+  FIELD static Codec SIMPLE_ITEM_CODEC
+  FIELD static Codec SINGLE_ITEM_CODEC
+  FIELD static Codec STRICT_CODEC
+  FIELD static Codec STRICT_SINGLE_ITEM_CODEC
+  FIELD static ItemStack EMPTY
+  FIELD static MapCodec MAP_CODEC
+  FIELD static StreamCodec OPTIONAL_LIST_STREAM_CODEC
+  FIELD static StreamCodec OPTIONAL_STREAM_CODEC
+  FIELD static StreamCodec OPTIONAL_UNTRUSTED_STREAM_CODEC
+  FIELD static StreamCodec STREAM_CODEC
+  METHOD Component getCustomName()
+  METHOD Component getDisplayName()
+  METHOD Component getHoverName()
+  METHOD Component getItemName()
+  METHOD Component getStyledHoverName()
+  METHOD DamageSource getDamageSource(LivingEntity, Supplier)
+  METHOD DataComponentMap getComponents()
+  METHOD DataComponentMap getPrototype()
+  METHOD DataComponentMap immutableComponents()
+  METHOD DataComponentPatch getComponentsPatch()
+  METHOD Entity getEntityRepresentation()
+  METHOD Holder getItemHolder()
+  METHOD InteractionResult interactLivingEntity(Player, LivingEntity, InteractionHand)
+  METHOD InteractionResult use(Level, Player, InteractionHand)
+  METHOD InteractionResult useOn(UseOnContext)
+  METHOD Item getItem()
+  METHOD ItemEnchantments getEnchantments()
+  METHOD ItemFrame getFrame()
+  METHOD ItemStack consumeAndReturn(int, LivingEntity)
+  METHOD ItemStack copy()
+  METHOD ItemStack copyAndClear()
+  METHOD ItemStack copyWithCount(int)
+  METHOD ItemStack finishUsingItem(Level, LivingEntity)
+  METHOD ItemStack hurtAndConvertOnBreak(int, ItemLike, LivingEntity, EquipmentSlot)
+  METHOD ItemStack split(int)
+  METHOD ItemStack transmuteCopy(ItemLike)
+  METHOD ItemStack transmuteCopy(ItemLike, int)
+  METHOD ItemUseAnimation getUseAnimation()
+  METHOD List getTooltipLines(TooltipContext, Player, TooltipFlag)
+  METHOD Object remove(DataComponentType)
+  METHOD Object set(DataComponentType, Object)
+  METHOD Object set(TypedDataComponent)
+  METHOD Object update(DataComponentType, Object, Object, BiFunction)
+  METHOD Object update(DataComponentType, Object, UnaryOperator)
+  METHOD Optional getTooltipImage()
+  METHOD Rarity getRarity()
+  METHOD Stream getTags()
+  METHOD String toString()
+  METHOD SwingAnimation getSwingAnimation()
+  METHOD boolean canBeHurtBy(DamageSource)
+  METHOD boolean canBreakBlockInAdventureMode(BlockInWorld)
+  METHOD boolean canDestroyBlock(BlockState, Level, BlockPos, Player)
+  METHOD boolean canPlaceOnBlockInAdventureMode(BlockInWorld)
+  METHOD boolean hasFoil()
+  METHOD boolean hasNonDefault(DataComponentType)
+  METHOD boolean hurtEnemy(LivingEntity, LivingEntity)
+  METHOD boolean is(Holder)
+  METHOD boolean is(HolderSet)
+  METHOD boolean is(Item)
+  METHOD boolean is(Predicate)
+  METHOD boolean is(TagKey)
+  METHOD boolean isBarVisible()
+  METHOD boolean isBroken()
+  METHOD boolean isCorrectToolForDrops(BlockState)
+  METHOD boolean isDamageableItem()
+  METHOD boolean isDamaged()
+  METHOD boolean isEmpty()
+  METHOD boolean isEnchantable()
+  METHOD boolean isEnchanted()
+  METHOD boolean isFramed()
+  METHOD boolean isItemEnabled(FeatureFlagSet)
+  METHOD boolean isStackable()
+  METHOD boolean isValidRepairItem(ItemStack)
+  METHOD boolean nextDamageWillBreak()
+  METHOD boolean overrideOtherStackedOnMe(ItemStack, Slot, ClickAction, Player, SlotAccess)
+  METHOD boolean overrideStackedOnOther(Slot, ClickAction, Player)
+  METHOD boolean useOnRelease()
+  METHOD default ItemStack getRecipeRemainder()
+  METHOD default Object get(DataComponentType)
+  METHOD default Object getOrDefault(DataComponentType, Object)
+  METHOD default Stream getAllOfType(Class)
+  METHOD default String getCreatorNamespace()
+  METHOD default TypedDataComponent getTyped(DataComponentType)
+  METHOD default boolean canBeEnchantedWith(Holder, EnchantingContext)
+  METHOD default boolean has(DataComponentType)
+  METHOD float getDestroySpeed(BlockState)
+  METHOD int getBarColor()
+  METHOD int getBarWidth()
+  METHOD int getCount()
+  METHOD int getDamageValue()
+  METHOD int getMaxDamage()
+  METHOD int getMaxStackSize()
+  METHOD int getPopTime()
+  METHOD int getUseDuration(LivingEntity)
+  METHOD static DataResult validateComponents(DataComponentMap)
+  METHOD static DataResult validateStrict(ItemStack)
+  METHOD static MapCodec lenientOptionalFieldOf(String)
+  METHOD static StreamCodec validatedStreamCodec(StreamCodec)
+  METHOD static boolean isSameItem(ItemStack, ItemStack)
+  METHOD static boolean isSameItemSameComponents(ItemStack, ItemStack)
+  METHOD static boolean listMatches(List, List)
+  METHOD static boolean matches(ItemStack, ItemStack)
+  METHOD static boolean matchesIgnoringComponents(ItemStack, ItemStack, Predicate)
+  METHOD static int hashItemAndComponents(ItemStack)
+  METHOD static int hashStackList(List)
+  METHOD void addDetailsToTooltip(TooltipContext, TooltipDisplay, Player, TooltipFlag, Consumer)
+  METHOD void addToTooltip(DataComponentType, TooltipContext, TooltipDisplay, Consumer, TooltipFlag)
+  METHOD void applyComponents(DataComponentMap)
+  METHOD void applyComponents(DataComponentPatch)
+  METHOD void applyComponentsAndValidate(DataComponentPatch)
+  METHOD void causeUseVibration(Entity, Reference)
+  METHOD void consume(int, LivingEntity)
+  METHOD void copyFrom(DataComponentType, DataComponentGetter)
+  METHOD void enchant(Holder, int)
+  METHOD void forEachModifier(EquipmentSlot, BiConsumer)
+  METHOD void forEachModifier(EquipmentSlotGroup, TriConsumer)
+  METHOD void grow(int)
+  METHOD void hurtAndBreak(int, LivingEntity, EquipmentSlot)
+  METHOD void hurtAndBreak(int, LivingEntity, InteractionHand)
+  METHOD void hurtAndBreak(int, ServerLevel, ServerPlayer, Consumer)
+  METHOD void hurtWithoutBreaking(int, Player)
+  METHOD void inventoryTick(Level, Entity, EquipmentSlot)
+  METHOD void limitSize(int)
+  METHOD void mineBlock(Level, BlockState, BlockPos, Player)
+  METHOD void onCraftedBy(Player, int)
+  METHOD void onCraftedBySystem(Level)
+  METHOD void onDestroyed(ItemEntity)
+  METHOD void onUseTick(Level, LivingEntity, int)
+  METHOD void postHurtEnemy(LivingEntity, LivingEntity)
+  METHOD void releaseUsing(Level, LivingEntity, int)
+  METHOD void setCount(int)
+  METHOD void setDamageValue(int)
+  METHOD void setEntityRepresentation(Entity)
+  METHOD void setPopTime(int)
+  METHOD void shrink(int)
+
+=== net.minecraft.world.level.Level ===
+  implements net.minecraft.world.level.LevelAccessor
+  implements java.lang.AutoCloseable
+  implements net.fabricmc.fabric.api.attachment.v1.AttachmentTarget
+  CTOR WritableLevelData, ResourceKey, RegistryAccess, Holder, boolean, boolean, long, int
+  FIELD RandomSource random
+  FIELD static Codec RESOURCE_KEY_CODEC
+  FIELD static Direction[] DIRECTIONS
+  FIELD static ResourceKey END
+  FIELD static ResourceKey NETHER
+  FIELD static ResourceKey OVERWORLD
+  FIELD static String NBT_ATTACHMENT_KEY
+  FIELD static int LONG_PARTICLE_CLIP_RANGE
+  FIELD static int MAX_BRIGHTNESS
+  FIELD static int MAX_ENTITY_SPAWN_Y
+  FIELD static int MAX_LEVEL_SIZE
+  FIELD static int MIN_ENTITY_SPAWN_Y
+  FIELD static int SHORT_PARTICLE_CLIP_RANGE
+  METHOD BiomeManager getBiomeManager()
+  METHOD BlockEntity getBlockEntity(BlockPos)
+  METHOD BlockGetter getChunkForCollisions(int, int)
+  METHOD BlockPos getBlockRandomPos(int, int, int, int)
+  METHOD BlockState getBlockState(BlockPos)
+  METHOD ChunkAccess getChunk(int, int)
+  METHOD ChunkAccess getChunk(int, int, ChunkStatus, boolean)
+  METHOD CrashReportCategory fillReportDetails(CrashReport)
+  METHOD DamageSources damageSources()
+  METHOD DimensionType dimensionType()
+  METHOD Entity getEntity(UUID)
+  METHOD Entity getEntityInAnyDimension(UUID)
+  METHOD EnvironmentAttributeReader environmentAttributes()
+  METHOD FluidState getFluidState(BlockPos)
+  METHOD Holder dimensionTypeRegistration()
+  METHOD LevelChunk getChunk(int, int)
+  METHOD LevelChunk getChunkAt(BlockPos)
+  METHOD LevelData getLevelData()
+  METHOD LevelLightEngine getLightEngine()
+  METHOD List getEntities(Entity, AABB, Predicate)
+  METHOD List getEntities(EntityTypeTest, AABB, Predicate)
+  METHOD List getPushableEntities(Entity, AABB)
+  METHOD MinecraftServer getServer()
+  METHOD PalettedContainerFactory palettedContainerFactory()
+  METHOD Player getPlayerInAnyDimension(UUID)
+  METHOD Precipitation precipitationAt(BlockPos)
+  METHOD RandomSource getRandom()
+  METHOD RegistryAccess registryAccess()
+  METHOD ResourceKey dimension()
+  METHOD RespawnData getWorldBorderAdjustedRespawnData(RespawnData)
+  METHOD abstract ChunkSource getChunkSource()
+  METHOD abstract Collection dragonParts()
+  METHOD abstract Entity getEntity(int)
+  METHOD abstract EnvironmentAttributeSystem environmentAttributes()
+  METHOD abstract FeatureFlagSet enabledFeatures()
+  METHOD abstract FuelValues fuelValues()
+  METHOD abstract Holder getUncachedNoiseBiome(int, int, int)
+  METHOD abstract LevelTickAccess getBlockTicks()
+  METHOD abstract LevelTickAccess getFluidTicks()
+  METHOD abstract List players()
+  METHOD abstract MapItemSavedData getMapData(MapId)
+  METHOD abstract PotionBrewing potionBrewing()
+  METHOD abstract RecipeAccess recipeAccess()
+  METHOD abstract RespawnData getRespawnData()
+  METHOD abstract Scoreboard getScoreboard()
+  METHOD abstract String gatherChunkSourceStats()
+  METHOD abstract TickRateManager tickRateManager()
+  METHOD abstract WorldBorder getWorldBorder()
+  METHOD abstract float getShade(Direction, boolean)
+  METHOD abstract int getSeaLevel()
+  METHOD abstract void destroyBlockProgress(int, BlockPos, int)
+  METHOD abstract void explode(Entity, DamageSource, ExplosionDamageCalculator, double, double, double, float, boolean, ExplosionInteraction, ParticleOptions, ParticleOptions, WeightedList, Holder)
+  METHOD abstract void gameEvent(Holder, Vec3, Context)
+  METHOD abstract void levelEvent(Entity, int, BlockPos, int)
+  METHOD abstract void playSeededSound(Entity, Entity, Holder, SoundSource, float, float, long)
+  METHOD abstract void playSeededSound(Entity, double, double, double, Holder, SoundSource, float, float, long)
+  METHOD abstract void sendBlockUpdated(BlockPos, BlockState, BlockState, int)
+  METHOD abstract void setRespawnData(RespawnData)
+  METHOD boolean canHaveWeather()
+  METHOD boolean destroyBlock(BlockPos, boolean, Entity, int)
+  METHOD boolean hasEntities(EntityTypeTest, AABB, Predicate)
+  METHOD boolean isBrightOutside()
+  METHOD boolean isClientSide()
+  METHOD boolean isDarkOutside()
+  METHOD boolean isDebug()
+  METHOD boolean isFluidAtPosition(BlockPos, Predicate)
+  METHOD boolean isInValidBounds(BlockPos)
+  METHOD boolean isInWorldBounds(BlockPos)
+  METHOD boolean isLoaded(BlockPos)
+  METHOD boolean isRaining()
+  METHOD boolean isRainingAt(BlockPos)
+  METHOD boolean isStateAtPosition(BlockPos, Predicate)
+  METHOD boolean isThundering()
+  METHOD boolean loadedAndEntityCanStandOn(BlockPos, Entity)
+  METHOD boolean loadedAndEntityCanStandOnFace(BlockPos, Entity, Direction)
+  METHOD boolean mayInteract(Entity, BlockPos)
+  METHOD boolean noSave()
+  METHOD boolean removeBlock(BlockPos, boolean)
+  METHOD boolean setBlock(BlockPos, BlockState, int)
+  METHOD boolean setBlock(BlockPos, BlockState, int, int)
+  METHOD boolean setBlockAndUpdate(BlockPos, BlockState)
+  METHOD boolean shouldTickBlocksAt(BlockPos)
+  METHOD boolean shouldTickBlocksAt(long)
+  METHOD boolean shouldTickDeath(Entity)
+  METHOD default BlockHitResult clip(ClipContext)
+  METHOD default BlockHitResult clipIncludingBorder(ClipContext)
+  METHOD default BlockHitResult clipWithInteractionOverride(Vec3, Vec3, BlockPos, VoxelShape, BlockState)
+  METHOD default BlockHitResult isBlockInLine(ClipBlockStateContext)
+  METHOD default BlockPos getHeightmapPos(Types, BlockPos)
+  METHOD default ChunkAccess getChunk(BlockPos)
+  METHOD default ChunkAccess getChunk(int, int, ChunkStatus)
+  METHOD default Difficulty getDifficulty()
+  METHOD default Event onAttachedSet(AttachmentType)
+  METHOD default Holder getBiome(BlockPos)
+  METHOD default Holder getBiomeFabric(BlockPos)
+  METHOD default Holder getNoiseBiome(int, int, int)
+  METHOD default HolderLookup holderLookup(ResourceKey)
+  METHOD default Iterable getBlockAndLiquidCollisions(Entity, AABB)
+  METHOD default Iterable getBlockCollisions(Entity, AABB)
+  METHOD default Iterable getCollisions(Entity, AABB)
+  METHOD default Iterable getPreMoveCollisions(Entity, AABB, Vec3)
+  METHOD default List getEntities(Entity, AABB)
+  METHOD default List getEntitiesOfClass(Class, AABB)
+  METHOD default List getEntitiesOfClass(Class, AABB, Predicate)
+  METHOD default List getEntityCollisions(Entity, AABB)
+  METHOD default Object getAttached(AttachmentType)
+  METHOD default Object getAttachedOrCreate(AttachmentType)
+  METHOD default Object getAttachedOrCreate(AttachmentType, Supplier)
+  METHOD default Object getAttachedOrElse(AttachmentType, Object)
+  METHOD default Object getAttachedOrGet(AttachmentType, Supplier)
+  METHOD default Object getAttachedOrSet(AttachmentType, Object)
+  METHOD default Object getAttachedOrThrow(AttachmentType)
+  METHOD default Object getBlockEntityRenderData(BlockPos)
+  METHOD default Object modifyAttached(AttachmentType, UnaryOperator)
+  METHOD default Object removeAttached(AttachmentType)
+  METHOD default Object setAttached(AttachmentType, Object)
+  METHOD default Optional findFreePosition(Entity, VoxelShape, Vec3, double, double, double)
+  METHOD default Optional findSupportingBlock(Entity, AABB)
+  METHOD default Optional getBlockEntity(BlockPos, BlockEntityType)
+  METHOD default Player getNearestPlayer(Entity, double)
+  METHOD default Player getNearestPlayer(double, double, double, double, Predicate)
+  METHOD default Player getNearestPlayer(double, double, double, double, boolean)
+  METHOD default Player getPlayerByUUID(UUID)
+  METHOD default ScheduledTick createTick(BlockPos, Object, int)
+  METHOD default ScheduledTick createTick(BlockPos, Object, int, TickPriority)
+  METHOD default Stream getBlockStates(AABB)
+  METHOD default Stream getBlockStatesIfLoaded(AABB)
+  METHOD default boolean addFreshEntity(Entity)
+  METHOD default boolean canSeeSky(BlockPos)
+  METHOD default boolean canSeeSkyFromBelowWater(BlockPos)
+  METHOD default boolean collidesWithSuffocatingBlock(Entity, AABB)
+  METHOD default boolean containsAnyLiquid(AABB)
+  METHOD default boolean destroyBlock(BlockPos, boolean)
+  METHOD default boolean destroyBlock(BlockPos, boolean, Entity)
+  METHOD default boolean hasAttached(AttachmentType)
+  METHOD default boolean hasBiomes()
+  METHOD default boolean hasChunk(int, int)
+  METHOD default boolean hasChunkAt(BlockPos)
+  METHOD default boolean hasChunkAt(int, int)
+  METHOD default boolean hasChunksAt(BlockPos, BlockPos)
+  METHOD default boolean hasChunksAt(int, int, int, int)
+  METHOD default boolean hasChunksAt(int, int, int, int, int, int)
+  METHOD default boolean hasNearbyAlivePlayer(double, double, double, double)
+  METHOD default boolean hasNeighborSignal(BlockPos)
+  METHOD default boolean hasSignal(BlockPos, Direction)
+  METHOD default boolean isEmptyBlock(BlockPos)
+  METHOD default boolean isInsideBuildHeight(int)
+  METHOD default boolean isOutsideBuildHeight(BlockPos)
+  METHOD default boolean isOutsideBuildHeight(int)
+  METHOD default boolean isUnobstructed(BlockState, BlockPos, CollisionContext)
+  METHOD default boolean isUnobstructed(Entity)
+  METHOD default boolean isUnobstructed(Entity, VoxelShape)
+  METHOD default boolean isWaterAt(BlockPos)
+  METHOD default boolean noBlockCollision(Entity, AABB)
+  METHOD default boolean noBlockCollision(Entity, AABB, boolean)
+  METHOD default boolean noBorderCollision(Entity, AABB)
+  METHOD default boolean noCollision(AABB)
+  METHOD default boolean noCollision(Entity)
+  METHOD default boolean noCollision(Entity, AABB)
+  METHOD default boolean noCollision(Entity, AABB, boolean)
+  METHOD default boolean noEntityCollision(Entity, AABB)
+  METHOD default double getBlockFloorHeight(BlockPos)
+  METHOD default double getBlockFloorHeight(VoxelShape, Supplier)
+  METHOD default float getLightLevelDependentMagicValue(BlockPos)
+  METHOD default float getPathfindingCostFromLightLevels(BlockPos)
+  METHOD default int getBestNeighborSignal(BlockPos)
+  METHOD default int getBlockTint(BlockPos, ColorResolver)
+  METHOD default int getBrightness(LightLayer, BlockPos)
+  METHOD default int getControlInputSignal(BlockPos, Direction, boolean)
+  METHOD default int getDirectSignal(BlockPos, Direction)
+  METHOD default int getDirectSignalTo(BlockPos)
+  METHOD default int getHeight()
+  METHOD default int getHeight(Types, BlockPos)
+  METHOD default int getLightEmission(BlockPos)
+  METHOD default int getMaxLocalRawBrightness(BlockPos)
+  METHOD default int getMaxLocalRawBrightness(BlockPos, int)
+  METHOD default int getMaxSectionY()
+  METHOD default int getMaxY()
+  METHOD default int getMinSectionY()
+  METHOD default int getMinY()
+  METHOD default int getRawBrightness(BlockPos, int)
+  METHOD default int getSectionIndex(int)
+  METHOD default int getSectionIndexFromSectionY(int)
+  METHOD default int getSectionYFromSectionIndex(int)
+  METHOD default int getSectionsCount()
+  METHOD default int getSignal(BlockPos, Direction)
+  METHOD default long getGameTime()
+  METHOD default void gameEvent(Entity, Holder, BlockPos)
+  METHOD default void gameEvent(Entity, Holder, Vec3)
+  METHOD default void gameEvent(Holder, BlockPos, Context)
+  METHOD default void gameEvent(ResourceKey, BlockPos, Context)
+  METHOD default void levelEvent(int, BlockPos, int)
+  METHOD default void playSound(Entity, BlockPos, SoundEvent, SoundSource)
+  METHOD default void scheduleTick(BlockPos, Block, int)
+  METHOD default void scheduleTick(BlockPos, Block, int, TickPriority)
+  METHOD default void scheduleTick(BlockPos, Fluid, int)
+  METHOD default void scheduleTick(BlockPos, Fluid, int, TickPriority)
+  METHOD default void updateNeighborsAt(BlockPos, Block)
+  METHOD float getRainLevel(float)
+  METHOD float getThunderLevel(float)
+  METHOD int getClientLeafTintColor(BlockPos)
+  METHOD int getHeight(Types, int, int)
+  METHOD int getSkyDarken()
+  METHOD long getDayTime()
+  METHOD long nextSubTickCount()
+  METHOD static boolean isInSpawnableBounds(BlockPos)
+  METHOD void addAlwaysVisibleParticle(ParticleOptions, boolean, double, double, double, double, double, double)
+  METHOD void addAlwaysVisibleParticle(ParticleOptions, double, double, double, double, double, double)
+  METHOD void addBlockEntityTicker(TickingBlockEntity)
+  METHOD void addDestroyBlockEffect(BlockPos, BlockState)
+  METHOD void addParticle(ParticleOptions, boolean, boolean, double, double, double, double, double, double)
+  METHOD void addParticle(ParticleOptions, double, double, double, double, double, double)
+  METHOD void blockEntityChanged(BlockPos)
+  METHOD void blockEvent(BlockPos, Block, int, int)
+  METHOD void broadcastDamageEvent(Entity, DamageSource)
+  METHOD void broadcastEntityEvent(Entity, byte)
+  METHOD void close()
+  METHOD void createFireworks(double, double, double, double, double, double, List)
+  METHOD void explode(Entity, DamageSource, ExplosionDamageCalculator, Vec3, float, boolean, ExplosionInteraction)
+  METHOD void explode(Entity, DamageSource, ExplosionDamageCalculator, double, double, double, float, boolean, ExplosionInteraction)
+  METHOD void explode(Entity, double, double, double, float, ExplosionInteraction)
+  METHOD void explode(Entity, double, double, double, float, boolean, ExplosionInteraction)
+  METHOD void getEntities(EntityTypeTest, AABB, Predicate, List)
+  METHOD void getEntities(EntityTypeTest, AABB, Predicate, List, int)
+  METHOD void globalLevelEvent(int, BlockPos, int)
+  METHOD void guardEntityTick(Consumer, Entity)
+  METHOD void neighborChanged(BlockPos, Block, Orientation)
+  METHOD void neighborChanged(BlockState, BlockPos, Block, Orientation, boolean)
+  METHOD void neighborShapeChanged(Direction, BlockPos, BlockPos, BlockState, int, int)
+  METHOD void onBlockEntityAdded(BlockEntity)
+  METHOD void playLocalSound(BlockPos, SoundEvent, SoundSource, float, float, boolean)
+  METHOD void playLocalSound(Entity, SoundEvent, SoundSource, float, float)
+  METHOD void playLocalSound(double, double, double, SoundEvent, SoundSource, float, float, boolean)
+  METHOD void playPlayerSound(SoundEvent, SoundSource, float, float)
+  METHOD void playSeededSound(Entity, double, double, double, SoundEvent, SoundSource, float, float, long)
+  METHOD void playSound(Entity, BlockPos, SoundEvent, SoundSource, float, float)
+  METHOD void playSound(Entity, Entity, SoundEvent, SoundSource, float, float)
+  METHOD void playSound(Entity, double, double, double, Holder, SoundSource, float, float)
+  METHOD void playSound(Entity, double, double, double, SoundEvent, SoundSource)
+  METHOD void playSound(Entity, double, double, double, SoundEvent, SoundSource, float, float)
+  METHOD void removeBlockEntity(BlockPos)
+  METHOD void sendPacketToServer(Packet)
+  METHOD void setBlockEntity(BlockEntity)
+  METHOD void setBlocksDirty(BlockPos, BlockState, BlockState)
+  METHOD void setRainLevel(float)
+  METHOD void setSkyFlashTime(int)
+  METHOD void setSpawnSettings(boolean)
+  METHOD void setThunderLevel(float)
+  METHOD void tickBlockEntities()
+  METHOD void updateNeighborsAt(BlockPos, Block, Orientation)
+  METHOD void updateNeighborsAtExceptFromFacing(BlockPos, Block, Direction, Orientation)
+  METHOD void updateNeighbourForOutputSignal(BlockPos, Block)
+  METHOD void updatePOIOnBlockStateChange(BlockPos, BlockState, BlockState)
+  METHOD void updateSkyBrightness()
+
+=== net.minecraft.world.level.block.Mirror ===
+  extends java.lang.Enum
+  implements net.minecraft.util.StringRepresentable
+  CTOR String, int, String, OctahedralGroup
+  FIELD static Codec CODEC
+  FIELD static Codec LEGACY_CODEC
+  FIELD static Mirror FRONT_BACK
+  FIELD static Mirror LEFT_RIGHT
+  FIELD static Mirror NONE
+  FIELD static int PRE_BUILT_MAP_THRESHOLD
+  METHOD Class getDeclaringClass()
+  METHOD Component symbol()
+  METHOD Direction mirror(Direction)
+  METHOD OctahedralGroup rotation()
+  METHOD Optional describeConstable()
+  METHOD Rotation getRotation(Direction)
+  METHOD String getSerializedName()
+  METHOD String name()
+  METHOD String toString()
+  METHOD boolean equals(Object)
+  METHOD int compareTo(Enum)
+  METHOD int compareTo(Object)
+  METHOD int hashCode()
+  METHOD int mirror(int, int)
+  METHOD int ordinal()
+  METHOD static Enum valueOf(Class, String)
+  METHOD static Mirror valueOf(String)
+  METHOD static Mirror[] values()
+
+=== net.minecraft.world.level.block.Rotation ===
+  extends java.lang.Enum
+  implements net.minecraft.util.StringRepresentable
+  CTOR String, int, int, String, OctahedralGroup
+  FIELD static Codec CODEC
+  FIELD static Codec LEGACY_CODEC
+  FIELD static IntFunction BY_ID
+  FIELD static Rotation CLOCKWISE_180
+  FIELD static Rotation CLOCKWISE_90
+  FIELD static Rotation COUNTERCLOCKWISE_90
+  FIELD static Rotation NONE
+  FIELD static StreamCodec STREAM_CODEC
+  FIELD static int PRE_BUILT_MAP_THRESHOLD
+  METHOD Class getDeclaringClass()
+  METHOD Direction rotate(Direction)
+  METHOD OctahedralGroup rotation()
+  METHOD Optional describeConstable()
+  METHOD Rotation getRotated(Rotation)
+  METHOD String getSerializedName()
+  METHOD String name()
+  METHOD String toString()
+  METHOD boolean equals(Object)
+  METHOD int compareTo(Enum)
+  METHOD int compareTo(Object)
+  METHOD int hashCode()
+  METHOD int ordinal()
+  METHOD int rotate(int, int)
+  METHOD static Enum valueOf(Class, String)
+  METHOD static List getShuffled(RandomSource)
+  METHOD static Rotation getRandom(RandomSource)
+  METHOD static Rotation valueOf(String)
+  METHOD static Rotation[] values()
+
+=== net.minecraft.world.level.block.state.BlockState ===
+  extends net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase
+  implements net.fabricmc.fabric.api.block.v1.FabricBlockState
+  CTOR Block, Reference2ObjectArrayMap, MapCodec
+  FIELD static Codec CODEC
+  FIELD static String NAME_TAG
+  FIELD static String PROPERTIES_TAG
+  METHOD Block getBlock()
+  METHOD BlockEntityTicker getTicker(Level, BlockEntityType)
+  METHOD BlockState mirror(Mirror)
+  METHOD BlockState rotate(Rotation)
+  METHOD BlockState updateShape(LevelReader, ScheduledTickAccess, BlockPos, Direction, BlockPos, BlockState, RandomSource)
+  METHOD Collection getProperties()
+  METHOD Comparable getValue(Property)
+  METHOD Comparable getValueOrElse(Property, Comparable)
+  METHOD FluidState getFluidState()
+  METHOD Holder getBlockHolder()
+  METHOD InteractionResult useItemOn(ItemStack, Level, Player, InteractionHand, BlockHitResult)
+  METHOD InteractionResult useWithoutItem(Level, Player, BlockHitResult)
+  METHOD ItemStack getCloneItemStack(LevelReader, BlockPos, boolean)
+  METHOD List getDrops(Builder)
+  METHOD Map getValues()
+  METHOD MapColor getMapColor(BlockGetter, BlockPos)
+  METHOD MenuProvider getMenuProvider(Level, BlockPos)
+  METHOD NoteBlockInstrument instrument()
+  METHOD Object cycle(Property)
+  METHOD Object setValue(Property, Comparable)
+  METHOD Object trySetValue(Property, Comparable)
+  METHOD Optional getOptionalValue(Property)
+  METHOD PushReaction getPistonPushReaction()
+  METHOD RenderShape getRenderShape()
+  METHOD SoundType getSoundType()
+  METHOD Stream getTags()
+  METHOD String toString()
+  METHOD Vec3 getOffset(BlockPos)
+  METHOD VoxelShape getBlockSupportShape(BlockGetter, BlockPos)
+  METHOD VoxelShape getCollisionShape(BlockGetter, BlockPos)
+  METHOD VoxelShape getCollisionShape(BlockGetter, BlockPos, CollisionContext)
+  METHOD VoxelShape getEntityInsideCollisionShape(BlockGetter, BlockPos, Entity)
+  METHOD VoxelShape getFaceOcclusionShape(Direction)
+  METHOD VoxelShape getInteractionShape(BlockGetter, BlockPos)
+  METHOD VoxelShape getOcclusionShape()
+  METHOD VoxelShape getShape(BlockGetter, BlockPos)
+  METHOD VoxelShape getShape(BlockGetter, BlockPos, CollisionContext)
+  METHOD VoxelShape getVisualShape(BlockGetter, BlockPos, CollisionContext)
+  METHOD boolean blocksMotion()
+  METHOD boolean canBeReplaced()
+  METHOD boolean canBeReplaced(BlockPlaceContext)
+  METHOD boolean canBeReplaced(Fluid)
+  METHOD boolean canOcclude()
+  METHOD boolean canSurvive(LevelReader, BlockPos)
+  METHOD boolean emissiveRendering(BlockGetter, BlockPos)
+  METHOD boolean entityCanStandOn(BlockGetter, BlockPos, Entity)
+  METHOD boolean entityCanStandOnFace(BlockGetter, BlockPos, Entity, Direction)
+  METHOD boolean equals(Object)
+  METHOD boolean hasAnalogOutputSignal()
+  METHOD boolean hasBlockEntity()
+  METHOD boolean hasLargeCollisionShape()
+  METHOD boolean hasOffsetFunction()
+  METHOD boolean hasPostProcess(BlockGetter, BlockPos)
+  METHOD boolean hasProperty(Property)
+  METHOD boolean ignitedByLava()
+  METHOD boolean is(Block)
+  METHOD boolean is(Holder)
+  METHOD boolean is(HolderSet)
+  METHOD boolean is(ResourceKey)
+  METHOD boolean is(TagKey)
+  METHOD boolean is(TagKey, Predicate)
+  METHOD boolean isAir()
+  METHOD boolean isCollisionShapeFullBlock(BlockGetter, BlockPos)
+  METHOD boolean isFaceSturdy(BlockGetter, BlockPos, Direction)
+  METHOD boolean isFaceSturdy(BlockGetter, BlockPos, Direction, SupportType)
+  METHOD boolean isPathfindable(PathComputationType)
+  METHOD boolean isRandomlyTicking()
+  METHOD boolean isRedstoneConductor(BlockGetter, BlockPos)
+  METHOD boolean isSignalSource()
+  METHOD boolean isSolid()
+  METHOD boolean isSolidRender()
+  METHOD boolean isSuffocating(BlockGetter, BlockPos)
+  METHOD boolean isValidSpawn(BlockGetter, BlockPos, EntityType)
+  METHOD boolean isViewBlocking(BlockGetter, BlockPos)
+  METHOD boolean liquid()
+  METHOD boolean propagatesSkylightDown()
+  METHOD boolean requiresCorrectToolForDrops()
+  METHOD boolean shouldChangedStateKeepBlockEntity(BlockState)
+  METHOD boolean shouldSpawnTerrainParticles()
+  METHOD boolean skipRendering(BlockState, Direction)
+  METHOD boolean triggerEvent(Level, BlockPos, int, int)
+  METHOD boolean useShapeForLightOcclusion()
+  METHOD default BlockState getAppearance(BlockAndTintGetter, BlockPos, Direction, BlockState, BlockPos)
+  METHOD float getDestroyProgress(Player, BlockGetter, BlockPos)
+  METHOD float getDestroySpeed(BlockGetter, BlockPos)
+  METHOD float getShadeBrightness(BlockGetter, BlockPos)
+  METHOD int getAnalogOutputSignal(Level, BlockPos, Direction)
+  METHOD int getDirectSignal(BlockGetter, BlockPos, Direction)
+  METHOD int getLightBlock()
+  METHOD int getLightEmission()
+  METHOD int getSignal(BlockGetter, BlockPos, Direction)
+  METHOD int hashCode()
+  METHOD long getSeed(BlockPos)
+  METHOD void affectNeighborsAfterRemoval(ServerLevel, BlockPos, boolean)
+  METHOD void attack(Level, BlockPos, Player)
+  METHOD void entityInside(Level, BlockPos, Entity, InsideBlockEffectApplier, boolean)
+  METHOD void handleNeighborChanged(Level, BlockPos, Block, Orientation, boolean)
+  METHOD void initCache()
+  METHOD void onExplosionHit(ServerLevel, BlockPos, Explosion, BiConsumer)
+  METHOD void onPlace(Level, BlockPos, BlockState, boolean)
+  METHOD void onProjectileHit(Level, BlockState, BlockHitResult, Projectile)
+  METHOD void populateNeighbours(Map)
+  METHOD void randomTick(ServerLevel, BlockPos, RandomSource)
+  METHOD void spawnAfterBreak(ServerLevel, BlockPos, ItemStack, boolean)
+  METHOD void tick(ServerLevel, BlockPos, RandomSource)
+  METHOD void updateIndirectNeighbourShapes(LevelAccessor, BlockPos, int)
+  METHOD void updateIndirectNeighbourShapes(LevelAccessor, BlockPos, int, int)
+  METHOD void updateNeighbourShapes(LevelAccessor, BlockPos, int)
+  METHOD void updateNeighbourShapes(LevelAccessor, BlockPos, int, int)
+
+=== net.minecraft.world.level.block.state.properties.Property ===
+  CTOR String, Class
+  METHOD Class getValueClass()
+  METHOD Codec codec()
+  METHOD Codec valueCodec()
+  METHOD DataResult parseValue(DynamicOps, StateHolder, Object)
+  METHOD Stream getAllValues()
+  METHOD String getName()
+  METHOD String toString()
+  METHOD Value value(Comparable)
+  METHOD Value value(StateHolder)
+  METHOD abstract List getPossibleValues()
+  METHOD abstract Optional getValue(String)
+  METHOD abstract String getName(Comparable)
+  METHOD abstract int getInternalIndex(Comparable)
+  METHOD boolean equals(Object)
+  METHOD int generateHashCode()
+  METHOD int hashCode()
+
+=== net.minecraft.world.phys.AABB ===
+  CTOR Vec3, Vec3
+  CTOR BlockPos
+  CTOR double, double, double, double, double, double
+  FIELD double maxX
+  FIELD double maxY
+  FIELD double maxZ
+  FIELD double minX
+  FIELD double minY
+  FIELD double minZ
+  METHOD AABB contract(double, double, double)
+  METHOD AABB deflate(double)
+  METHOD AABB deflate(double, double, double)
+  METHOD AABB expandTowards(Vec3)
+  METHOD AABB expandTowards(double, double, double)
+  METHOD AABB inflate(double)
+  METHOD AABB inflate(double, double, double)
+  METHOD AABB intersect(AABB)
+  METHOD AABB minmax(AABB)
+  METHOD AABB move(BlockPos)
+  METHOD AABB move(Vec3)
+  METHOD AABB move(Vector3f)
+  METHOD AABB move(double, double, double)
+  METHOD AABB setMaxX(double)
+  METHOD AABB setMaxY(double)
+  METHOD AABB setMaxZ(double)
+  METHOD AABB setMinX(double)
+  METHOD AABB setMinY(double)
+  METHOD AABB setMinZ(double)
+  METHOD Optional clip(Vec3, Vec3)
+  METHOD String toString()
+  METHOD Vec3 getBottomCenter()
+  METHOD Vec3 getCenter()
+  METHOD Vec3 getMaxPosition()
+  METHOD Vec3 getMinPosition()
+  METHOD boolean collidedAlongVector(Vec3, List)
+  METHOD boolean contains(Vec3)
+  METHOD boolean contains(double, double, double)
+  METHOD boolean equals(Object)
+  METHOD boolean hasNaN()
+  METHOD boolean intersects(AABB)
+  METHOD boolean intersects(BlockPos)
+  METHOD boolean intersects(Vec3, Vec3)
+  METHOD boolean intersects(double, double, double, double, double, double)
+  METHOD double distanceToSqr(AABB)
+  METHOD double distanceToSqr(Vec3)
+  METHOD double getSize()
+  METHOD double getXsize()
+  METHOD double getYsize()
+  METHOD double getZsize()
+  METHOD double max(Axis)
+  METHOD double min(Axis)
+  METHOD int hashCode()
+  METHOD static AABB encapsulatingFullBlocks(BlockPos, BlockPos)
+  METHOD static AABB of(BoundingBox)
+  METHOD static AABB ofSize(Vec3, double, double, double)
+  METHOD static AABB unitCubeFromLowerCorner(Vec3)
+  METHOD static BlockHitResult clip(Iterable, Vec3, Vec3, BlockPos)
+  METHOD static Optional clip(double, double, double, double, double, double, Vec3, Vec3)
+
