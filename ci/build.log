@@ -21,7 +21,7 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :remapSourcesJar
 > Task :assemble
 > Task :build
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1795865156900.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1795865598732.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/BuildVision/BuildVision/build/reports/problems/problems-report.html
 
@@ -34,8 +34,8 @@ For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/comman
 BUILD SUCCESSFUL in 7s
 7 actionable tasks: 7 executed
 --- build/libs ---
-total 80
-drwxr-xr-x  2 runner runner  4096 Nov 28 11:26 .
-drwxr-xr-x 11 runner runner  4096 Nov 28 11:26 ..
--rw-r--r--  1 runner runner 26477 Nov 28 11:26 buildvision-1.0.0-sources.jar
--rw-r--r--  1 runner runner 43629 Nov 28 11:26 buildvision-1.0.0.jar
+total 232
+drwxr-xr-x  2 runner runner   4096 Nov 28 11:33 .
+drwxr-xr-x 11 runner runner   4096 Nov 28 11:33 ..
+-rw-r--r--  1 runner runner  79663 Nov 28 11:33 buildvision-1.0.0-sources.jar
+-rw-r--r--  1 runner runner 147185 Nov 28 11:33 buildvision-1.0.0.jar
