@@ -1,6 +1,7 @@
 package com.nort8985.buildvision.ui;
 
 import com.nort8985.buildvision.BuildVisionClient;
+import com.nort8985.buildvision.util.Guard;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
@@ -82,20 +83,29 @@ public abstract class BvScreen extends Screen {
 	}
 
 	/**
-	 * The panel is drawn from {@link #renderBackground} on purpose: since 1.21.9 the vanilla background blurs the
-	 * world, and blurring twice in one frame throws {@code Can only blur once per frame}. Drawing the panel here
-	 * keeps a single background pass while still placing the panel underneath the widgets.
+	 * Draws the dimmed backdrop and the panel. Deliberately does <b>not</b> call {@code super.renderBackground}:
+	 * since 1.21.9 that method blurs the world, and a second blur in the same frame throws
+	 * {@code Can only blur once per frame}. Our screens do not need the blur at all, so skipping it removes that
+	 * whole failure mode while staying visually consistent.
 	 */
 	@Override
 	public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-		super.renderBackground(graphics, mouseX, mouseY, partialTick);
+		this.renderTransparentBackground(graphics);
 		this.drawPanel(graphics);
 	}
 
 	@Override
 	public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-		// super.render() runs the background (and therefore our panel) exactly once, then the widgets
-		super.render(graphics, mouseX, mouseY, partialTick);
+		try {
+			// runs the background (and therefore the panel) once, then the widgets
+			super.render(graphics, mouseX, mouseY, partialTick);
+		} catch (Throwable throwable) {
+			// never let a broken screen take the whole interface with it
+			Guard.report("screen " + this.getClass().getSimpleName(), throwable);
+			if (this.minecraft != null) {
+				this.minecraft.setScreen(null);
+			}
+		}
 	}
 
 	@Override
