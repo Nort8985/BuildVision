@@ -71,7 +71,7 @@ TransformMathTest > clockwiseRotationMatchesVanillaConvention() PASSED
 > Task :validateAccessWidener NO-SOURCE
 > Task :check
 > Task :build
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1795898047609.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1795898298331.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/BuildVision/BuildVision/build/reports/problems/problems-report.html
 
@@ -81,11 +81,11 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 14s
+BUILD SUCCESSFUL in 10s
 9 actionable tasks: 9 executed
 --- build/libs ---
 total 256
-drwxr-xr-x  2 runner runner   4096 Nov 28 20:34 .
-drwxr-xr-x 12 runner runner   4096 Nov 28 20:34 ..
--rw-r--r--  1 runner runner  89043 Nov 28 20:34 buildvision-1.0.4-sources.jar
--rw-r--r--  1 runner runner 162819 Nov 28 20:34 buildvision-1.0.4.jar
+drwxr-xr-x  2 runner runner   4096 Nov 28 20:38 .
+drwxr-xr-x 12 runner runner   4096 Nov 28 20:38 ..
+-rw-r--r--  1 runner runner  89043 Nov 28 20:38 buildvision-1.0.4-sources.jar
+-rw-r--r--  1 runner runner 162819 Nov 28 20:38 buildvision-1.0.4.jar
