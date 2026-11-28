@@ -228,8 +228,8 @@ public final class GhostBlockRenderer {
 
 	private static double sectionWorldX(long key, SchematicPlacement placement, int sizeX, int sizeZ) {
 		return placement.minX() + TransformMath.rotateX(placement.rotation(),
-				TransformMath.mirrorX(placement.mirrorOrDefault(), BlockIndex.sectionCenterX(key), sizeX),
-				TransformMath.mirrorZ(placement.mirrorOrDefault(), BlockIndex.sectionCenterZ(key), sizeZ), sizeX, sizeZ) + 0.5D;
+				TransformMath.mirrorX(placement.mirrorOrDefault(), (int) BlockIndex.sectionCenterX(key), sizeX),
+				TransformMath.mirrorZ(placement.mirrorOrDefault(), (int) BlockIndex.sectionCenterZ(key), sizeZ), sizeX, sizeZ) + 0.5D;
 	}
 
 	private static double sectionWorldY(long key, SchematicPlacement placement) {
@@ -238,7 +238,7 @@ public final class GhostBlockRenderer {
 
 	private static double sectionWorldZ(long key, SchematicPlacement placement, int sizeX, int sizeZ) {
 		return placement.minZ() + TransformMath.rotateZ(placement.rotation(),
-				TransformMath.mirrorX(placement.mirrorOrDefault(), BlockIndex.sectionCenterX(key), sizeX),
-				TransformMath.mirrorZ(placement.mirrorOrDefault(), BlockIndex.sectionCenterZ(key), sizeZ), sizeX, sizeZ) + 0.5D;
+				TransformMath.mirrorX(placement.mirrorOrDefault(), (int) BlockIndex.sectionCenterX(key), sizeX),
+				TransformMath.mirrorZ(placement.mirrorOrDefault(), (int) BlockIndex.sectionCenterZ(key), sizeZ), sizeX, sizeZ) + 0.5D;
 	}
 }
